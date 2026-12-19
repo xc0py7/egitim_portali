@@ -1,1178 +1,605 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BGYS Deneme Sınavı 02 — Etkileşimli Test</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deneme Sınavı 02 – MSÜ Alparslan Savunma Bilimleri ve Millî Güvenlik Enstitüsü</title>
   <style>
     :root {
-      --bg: #f4f6fa;
+      --bg: #f4f6f9;
       --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --text-soft: #64748b;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --green: #16a34a;
-      --green-bg: #dcfce7;
-      --green-border: #22c55e;
-      --green-text: #14532d;
-      --red: #dc2626;
-      --red-bg: #fee2e2;
-      --red-border: #ef4444;
-      --red-text: #7f1d1d;
-      --amber: #d97706;
-      --amber-bg: #fef3c7;
-      --amber-text: #78350f;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
-      --radius: 14px;
+      --surface-alt: #f0f3f7;
+      --text: #1a202c;
+      --text-muted: #4a5568;
+      --border: #d5dce6;
+      --primary: #1e3a5f;
+      --primary-hover: #152b47;
+      --accent: #2b6cb0;
+      --success-bg: #e6f4ea;
+      --success-border: #2e7d32;
+      --success-text: #1b5e20;
+      --error-bg: #fce8e6;
+      --error-border: #c62828;
+      --error-text: #8e1c1c;
+      --trap-bg: #fff8e1;
+      --trap-border: #f59e0b;
+      --trap-text: #78350f;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     }
 
     body.dark {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --surface-alt: #18233c;
-      --border: #253352;
-      --border-strong: #33456b;
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273549;
       --text: #f1f5f9;
-      --text-muted: #cbd5e1;
-      --text-soft: #94a3b8;
-      --accent: #3b82f6;
-      --accent-hover: #60a5fa;
-      --accent-soft: rgba(59, 130, 246, 0.16);
-      --green: #22c55e;
-      --green-bg: rgba(34, 197, 94, 0.18);
-      --green-border: #22c55e;
-      --green-text: #bbf7d0;
-      --red: #ef4444;
-      --red-bg: rgba(239, 68, 68, 0.18);
-      --red-border: #ef4444;
-      --red-text: #fecaca;
-      --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.16);
-      --amber-text: #fde68a;
-      --shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #60a5fa;
+      --success-bg: #064e3b;
+      --success-border: #10b981;
+      --success-text: #d1fae5;
+      --error-bg: #7f1d1d;
+      --error-border: #ef4444;
+      --error-text: #fee2e2;
+      --trap-bg: #451a03;
+      --trap-border: #f59e0b;
+      --trap-text: #fef3c7;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
     }
 
-    * {
-      box-sizing: border-box;
+    * { box-sizing: border-box; }
+    body {
       margin: 0;
-      padding: 0;
-    }
-
-    html, body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.55;
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      transition: background 0.2s, color 0.2s;
     }
 
-    button {
-      font-family: inherit;
-      cursor: pointer;
-    }
-
-    .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
+    header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
-    }
-
-    .header-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 12px 16px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--text-soft);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 13px;
-      font-size: 13px;
-      font-weight: 600;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
-    }
-
-    .btn:hover:not(:disabled) {
-      background: var(--surface-alt);
-      border-color: var(--text-soft);
-    }
-
-    .btn:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-
-    .btn-icon {
-      padding: 8px;
-      width: 34px;
-      height: 34px;
-    }
-
-    .mode-switch {
-      display: inline-flex;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 2px;
-    }
-
-    .mode-btn {
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      border: none;
-      background: transparent;
-      color: var(--text-soft);
-      border-radius: 8px;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .mode-btn.active {
-      background: var(--surface);
-      color: var(--text);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
-    }
-
-    .stats-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-
-    .stat-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-    }
-
-    .stat-pill.correct {
-      background: var(--green-bg);
-      border-color: transparent;
-      color: var(--green-text);
-    }
-
-    .stat-pill.wrong {
-      background: var(--red-bg);
-      border-color: transparent;
-      color: var(--red-text);
-    }
-
-    .progress-wrap {
-      flex: 1;
-      min-width: 120px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .progress-track {
-      flex: 1;
-      height: 8px;
-      background: var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--accent);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    .progress-text {
-      font-size: 12px;
-      color: var(--text-soft);
-      white-space: nowrap;
-      min-width: 58px;
-      text-align: right;
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 20px 16px 60px;
-    }
-
-    .palette-toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .hint-text {
-      font-size: 12px;
-      color: var(--text-soft);
-    }
-
-    .palette-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
       box-shadow: var(--shadow);
     }
 
-    .palette-panel.hidden {
-      display: none;
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
-    .palette-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
-      gap: 6px;
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+    body.dark .title-group h1 { color: var(--accent); }
+    .title-group p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
     }
 
-    .p-dot {
-      height: 34px;
-      border-radius: 8px;
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    button {
+      cursor: pointer;
       border: 1px solid var(--border);
       background: var(--surface-alt);
-      color: var(--text-muted);
-      font-size: 12px;
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.88rem;
       font-weight: 600;
-      transition: transform 0.08s ease, border-color 0.15s ease;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { border-color: var(--accent); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .container {
+      max-width: 1400px;
+      margin: 20px auto;
+      padding: 0 20px 60px;
     }
 
-    .p-dot:hover {
-      border-color: var(--accent);
+    .glossary-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
     }
-
-    .p-dot.current {
-      outline: 2px solid var(--accent);
-      outline-offset: 1px;
-      color: var(--accent);
+    .glossary-box summary {
+      padding: 12px 16px;
       font-weight: 700;
+      cursor: pointer;
+      background: var(--surface-alt);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .glossary-box summary::-webkit-details-marker { display: none; }
+    .glossary-content {
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+    .glossary-item {
+      background: var(--surface-alt);
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
     }
 
-    .p-dot.correct {
-      background: var(--green-bg);
-      border-color: var(--green-border);
-      color: var(--green-text);
+    .passage-section {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 20px;
+      margin-bottom: 32px;
+      align-items: start;
     }
 
-    .p-dot.wrong {
-      background: var(--red-bg);
-      border-color: var(--red-border);
-      color: var(--red-text);
+    @media (max-width: 960px) {
+      .passage-section {
+        grid-template-columns: 1fr;
+      }
+      .passage-card {
+        position: static !important;
+      }
     }
 
     .passage-card {
-      background: var(--surface-alt);
-      border: 1px solid var(--border-strong);
-      border-left: 4px solid var(--accent);
-      border-radius: 12px;
-      padding: 14px 16px;
-      margin-bottom: 16px;
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: var(--text-muted);
-      white-space: pre-wrap;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 18px 20px;
+      position: sticky;
+      top: 86px;
+      box-shadow: var(--shadow);
     }
+    body.dark .passage-card { border-left-color: var(--accent); }
+    .passage-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+    body.dark .passage-card h2 { color: var(--accent); }
+    .passage-card p {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      text-align: justify;
+    }
+    .passage-card p:last-child { margin-bottom: 0; }
 
-    .passage-title {
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--accent);
-      margin-bottom: 6px;
+    .env-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 12px;
+      font-size: 0.85rem;
+    }
+    .env-table th, .env-table td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+    }
+    .env-table th { background: var(--surface-alt); }
+
+    .questions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
     .question-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
+      border-radius: 10px;
+      padding: 16px 18px;
       box-shadow: var(--shadow);
-      margin-bottom: 18px;
     }
 
-    .q-meta {
+    .question-header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
       gap: 8px;
-      margin-bottom: 12px;
     }
-
-    .q-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
+    .q-number {
       font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
+      color: var(--primary);
+      font-size: 0.95rem;
     }
-
-    .q-orig {
-      font-size: 11.5px;
-      color: var(--text-soft);
+    body.dark .q-number { color: var(--accent); }
+    .q-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
     }
 
     .q-text {
-      font-size: 16.5px;
+      margin: 0 0 12px;
       font-weight: 600;
-      color: var(--text);
-      margin-bottom: 18px;
-      line-height: 1.58;
-      white-space: pre-wrap;
-      word-break: break-word;
+      font-size: 0.97rem;
     }
 
-    .options-list {
+    .options {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .option-btn {
-      width: 100%;
       text-align: left;
       display: flex;
       align-items: flex-start;
-      gap: 12px;
-      padding: 13px 15px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: var(--surface-alt);
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
       color: var(--text);
-      font-size: 14.5px;
-      line-height: 1.48;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+      font-weight: 500;
+      font-size: 0.93rem;
+      line-height: 1.45;
+      transition: border-color 0.15s, background 0.15s;
     }
-
     .option-btn:hover:not(:disabled) {
+      background: var(--surface-alt);
       border-color: var(--accent);
-      background: var(--accent-soft);
     }
-
-    .option-btn:active:not(:disabled) {
-      transform: scale(0.995);
-    }
-
-    .option-btn:disabled {
-      cursor: default;
-    }
+    .option-btn:disabled { cursor: default; }
 
     .opt-letter {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text-muted);
-      font-size: 13px;
       font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .opt-label {
-      flex: 1;
-      padding-top: 3px;
-    }
-
-    .opt-tag {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-      align-self: center;
+      min-width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      justify-content: center;
+      font-size: 0.85rem;
       flex-shrink: 0;
     }
 
-    .option-btn.is-correct {
-      background: var(--green-bg);
-      border-color: var(--green-border);
-      color: var(--green-text);
-      font-weight: 600;
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+    .option-btn.correct .opt-letter {
+      background: var(--success-border);
+      color: #fff;
+      border-color: var(--success-border);
     }
 
-    .option-btn.is-correct .opt-letter {
-      background: var(--green);
-      border-color: var(--green);
-      color: #ffffff;
+    .option-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+    .option-btn.wrong .opt-letter {
+      background: var(--error-border);
+      color: #fff;
+      border-color: var(--error-border);
     }
 
-    .option-btn.is-correct .opt-tag {
-      background: var(--green);
-      color: #ffffff;
+    .feedback {
+      margin-top: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .feedback.show { display: flex; }
+
+    .rationale-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      border-left: 4px solid var(--success-border);
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+    .rationale-box.is-wrong {
+      border-left-color: var(--error-border);
+      background: var(--error-bg);
+      color: var(--error-text);
     }
 
-    .option-btn.is-wrong {
-      background: var(--red-bg);
-      border-color: var(--red-border);
-      color: var(--red-text);
-      font-weight: 600;
-    }
-
-    .option-btn.is-wrong .opt-letter {
-      background: var(--red);
-      border-color: var(--red);
-      color: #ffffff;
-    }
-
-    .option-btn.is-wrong .opt-tag {
-      background: var(--red);
-      color: #ffffff;
-    }
-
-    .option-btn.is-dimmed {
-      opacity: 0.62;
-    }
-
-    .feedback-box {
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      border-left: 4px solid var(--green);
-      background: var(--surface-alt);
-      font-size: 14px;
-      line-height: 1.55;
-      color: var(--text-muted);
-      animation: fadeIn 0.2s ease;
-    }
-
-    .feedback-box.wrong {
-      border-left-color: var(--red);
-    }
-
-    .feedback-head {
-      font-weight: 700;
-      margin-bottom: 5px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .feedback-box.correct .feedback-head {
-      color: var(--green);
-    }
-
-    .feedback-box.wrong .feedback-head {
-      color: var(--red);
-    }
-
-    .feedback-correct-answer {
-      margin-bottom: 6px;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 13.5px;
-    }
-
-    .nav-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .nav-row .btn {
-      padding: 10px 18px;
-      font-size: 14px;
+    .trap-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      border-left: 4px solid var(--trap-border);
+      background: var(--trap-bg);
+      color: var(--trap-text);
     }
 
     .summary-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px 22px;
-      text-align: center;
+      border-radius: 10px;
+      padding: 20px;
       box-shadow: var(--shadow);
-      margin-bottom: 18px;
+      margin-top: 24px;
+      text-align: center;
     }
-
-    .summary-score {
-      font-size: 46px;
-      font-weight: 800;
-      color: var(--accent);
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      margin: 6px 0;
+    .summary-card h2 {
+      margin: 0 0 8px;
+      color: var(--primary);
     }
-
-    .summary-title {
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .summary-sub {
-      color: var(--text-soft);
-      font-size: 14px;
-      margin-bottom: 18px;
-    }
-
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      max-width: 440px;
-      margin: 0 auto 22px;
-    }
-
-    .summary-box {
-      padding: 12px 8px;
-      border-radius: 12px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-    }
-
-    .summary-box .num {
-      font-size: 22px;
-      font-weight: 800;
-    }
-
-    .summary-box .lbl {
-      font-size: 12px;
-      color: var(--text-soft);
-      font-weight: 600;
-    }
-
-    .summary-box.c .num { color: var(--green); }
-    .summary-box.w .num { color: var(--red); }
-
-    .summary-actions {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--text);
-      color: var(--surface);
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 60;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 600px) {
-      .question-card {
-        padding: 16px;
-      }
-      .q-text {
-        font-size: 15.5px;
-      }
-      .option-btn {
-        padding: 11px 12px;
-        font-size: 14px;
-      }
-      .brand-title {
-        font-size: 15px;
-      }
-      .opt-tag {
-        display: none;
-      }
-    }
+    body.dark .summary-card h2 { color: var(--accent); }
+    .summary-card p { margin: 4px 0; }
   </style>
 </head>
 <body>
-  <header class="app-header">
+  <header>
     <div class="header-inner">
-      <div class="header-top">
-        <div class="brand">
-          <div class="brand-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              <path d="m9 12 2 2 4-4"/>
-            </svg>
-          </div>
-          <div>
-            <div class="brand-title">BGYS Deneme Sınavı 02</div>
-            <div class="brand-sub" id="modeSubtitle">20 soru • Her yeniden çözümde sorular ve şıklar karışır</div>
-          </div>
-        </div>
-        <div class="header-actions">
-          <div class="mode-switch" role="group" aria-label="Görünüm modu">
-            <button type="button" class="mode-btn active" id="btnModeSingle">Tek Tek</button>
-            <button type="button" class="mode-btn" id="btnModeList">Tümü</button>
-          </div>
-          <button type="button" class="btn btn-primary" id="btnRestart" title="Soruların ve şıkların yerini karıştırarak baştan başla">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
-              <path d="M21 3v5h-5"/>
-            </svg>
-            Yeniden Çöz
-          </button>
-          <button type="button" class="btn btn-icon" id="btnTheme" title="Koyu / Açık tema" aria-label="Tema değiştir">
-            <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
-              <circle cx="12" cy="12" r="4"/>
-              <path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-14.07 7.07 1.41-1.41M17.66 6.34l1.41-1.41"/>
-            </svg>
-            <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-            </svg>
-          </button>
-        </div>
+      <div class="title-group">
+        <h1>Deneme Sınavı 02 – Demirkale Savunma Sistemleri A.Ş.</h1>
+        <p>MSÜ Alparslan Savunma Bilimleri ve Millî Güvenlik Enstitüsü · Bilgi Güvenliği Yönetimi (Hafta 1–6)</p>
       </div>
-
-      <div class="stats-bar">
-        <span class="stat-pill correct" id="statCorrect">Doğru: 0</span>
-        <span class="stat-pill wrong" id="statWrong">Yanlış: 0</span>
-        <span class="stat-pill" id="statLeft">Kalan: 20</span>
-        <button type="button" class="btn" id="btnRetryWrong" style="display:none; padding: 3px 10px; font-size: 12px; border-radius: 999px;">
-          Yanlışları Çöz
-        </button>
-        <div class="progress-wrap">
-          <div class="progress-track">
-            <div class="progress-fill" id="progressFill"></div>
-          </div>
-          <div class="progress-text" id="progressText">0 / 20</div>
-        </div>
+      <div class="controls">
+        <span class="stat-pill" id="timer">Süre: 40:00</span>
+        <span class="stat-pill" id="score">Puan: 0 / 100</span>
+        <span class="stat-pill" id="progress">Cevaplanan: 0 / 20</span>
+        <button id="themeToggle" type="button">Koyu Tema</button>
+        <button id="resetBtn" class="btn-primary" type="button">Sıfırla</button>
       </div>
     </div>
   </header>
 
-  <main class="container" id="mainContainer"></main>
+  <main class="container">
+    <details class="glossary-box">
+      <summary>
+        <span>Kısaltmalar Sözlüğü (Açmak / kapatmak için tıklayın)</span>
+        <span>▼</span>
+      </summary>
+      <div class="glossary-content">
+        <div class="glossary-item"><strong>BT:</strong> Bilgi Teknolojileri</div>
+        <div class="glossary-item"><strong>İK:</strong> İnsan Kaynakları</div>
+        <div class="glossary-item"><strong>Ar-Ge:</strong> Araştırma-Geliştirme</div>
+        <div class="glossary-item"><strong>CISO:</strong> Bilgi Güvenliği Yöneticisi</div>
+        <div class="glossary-item"><strong>PLM:</strong> Ürün Yaşam Döngüsü Yönetimi Sistemi</div>
+        <div class="glossary-item"><strong>CRM:</strong> Müşteri İlişkileri Yönetimi Sistemi</div>
+        <div class="glossary-item"><strong>VPN:</strong> Uzaktan Erişim (Sanal Özel Ağ)</div>
+        <div class="glossary-item"><strong>CVSS:</strong> Ortak Zafiyet Puanlama Sistemi</div>
+        <div class="glossary-item"><strong>USB:</strong> Taşınabilir Bellek</div>
+        <div class="glossary-item"><strong>IP:</strong> İnternet Protokolü (ağ adresi)</div>
+      </div>
+    </details>
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div id="examRoot"></div>
+
+    <div class="summary-card" id="summaryCard">
+      <h2>Sınav Değerlendirmesi</h2>
+      <p id="summaryText">Henüz tüm soruları yanıtlamadınız. Her doğru yanıt 5 puandır; yanlış yanıt doğruyu götürmez.</p>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-top:8px;">
+        <strong>Ölçüt:</strong> 80 ve üzeri: hazırsınız · 60–75: yanlış yaptığınız soruların haftasını tekrar edin · 60 altı: haftaların Kavram Kartlarına dönün.
+      </p>
+    </div>
+  </main>
 
   <script>
-    const RAW_QUESTIONS = [{"id": 1, "passageTitle": "Okuma Parçası 1 - Envanter gözden geçirme notları", "passage": "Envanter satırı: \"V-14 - CRM'deki ihracat müşterisi kayıtları ve teklifler - Varlık sahibi: BT Müdürlüğü - Koruyucu: BT Müdürlüğü.\"\nBT'nin notu: \"Polatlı test sahasındaki veri kaydedici sunucuyu ve ölçüm bilgisayarlarını listeye almadık. Saha iki konteynerden ibaret; orada kritik bir şey yok.\"\nYönetim Kurulu gündem notu: \"CISO'nun BT Müdürü'ne bağlanması önerilmektedir. Gerekçe: Güvenlik işlerinin çoğu tekniktir; BT Müdürü bu işleri yıllardır yürütmektedir.\"\nEk bilgi: CRM'i Satış ve İhracat birimi kullanır ve kayıtlara kimin erişeceğine bu birim karar verir; CRM sunucusunu BT işletir. Polatlı'daki sunucu, test verisini Ankara'daki arşive gönderir.", "question": "1. V-14 için en doğru sahip-koruyucu eşleştirmesi hangisidir?", "options": ["Sahibi: BT Müdürlüğü - Koruyucu: Satış ve İhracat", "Sahibi: CISO - Koruyucu: BT Müdürlüğü", "Sahibi: Satış ve İhracat - Koruyucu: BT Müdürlüğü", "Sahibi: Hukuk Müşavirliği - Koruyucu: CISO"], "correctIndex": 2, "explanation": "Kayıtların değerine ve erişimine Satış ve İhracat karar verir (sahip); sunucuyu BT işletir (koruyucu)."}, {"id": 2, "passageTitle": "Okuma Parçası 1 - Envanter gözden geçirme notları", "passage": "Envanter satırı: \"V-14 - CRM'deki ihracat müşterisi kayıtları ve teklifler - Varlık sahibi: BT Müdürlüğü - Koruyucu: BT Müdürlüğü.\"\nBT'nin notu: \"Polatlı test sahasındaki veri kaydedici sunucuyu ve ölçüm bilgisayarlarını listeye almadık. Saha iki konteynerden ibaret; orada kritik bir şey yok.\"\nYönetim Kurulu gündem notu: \"CISO'nun BT Müdürü'ne bağlanması önerilmektedir. Gerekçe: Güvenlik işlerinin çoğu tekniktir; BT Müdürü bu işleri yıllardır yürütmektedir.\"\nEk bilgi: CRM'i Satış ve İhracat birimi kullanır ve kayıtlara kimin erişeceğine bu birim karar verir; CRM sunucusunu BT işletir. Polatlı'daki sunucu, test verisini Ankara'daki arşive gönderir.", "question": "2. BT'nin Polatlı hakkındaki notu için hangisi doğrudur?", "options": ["Yanlıştır; saha küçük olsa da test verisini üretip Ankara'ya gönderir. Varlıklar envantere girmeli, sahip atanmalıdır.", "Doğrudur; envantere yalnızca genel müdürlükteki sunucu odasında bulunan sistemler yazılır, saha cihazları yazılmaz.", "Doğrudur; Polatlı kiralık bir saha olduğu için oradaki sunucu ve bilgisayarlar Demirkale'nin varlığı sayılmaz.", "Kısmen doğrudur; yalnızca sunucu yazılmalı, ölçüm bilgisayarları taşınabilir oldukları için envanter dışında kalmalıdır."], "correctIndex": 0, "explanation": "Envanterde yer almayan varlık yönetilmeyen bir risktir; önem taşıdığı bilgi ve bağlantılara bağlıdır."}, {"id": 3, "passageTitle": "Okuma Parçası 1 - Envanter gözden geçirme notları", "passage": "Envanter satırı: \"V-14 - CRM'deki ihracat müşterisi kayıtları ve teklifler - Varlık sahibi: BT Müdürlüğü - Koruyucu: BT Müdürlüğü.\"\nBT'nin notu: \"Polatlı test sahasındaki veri kaydedici sunucuyu ve ölçüm bilgisayarlarını listeye almadık. Saha iki konteynerden ibaret; orada kritik bir şey yok.\"\nYönetim Kurulu gündem notu: \"CISO'nun BT Müdürü'ne bağlanması önerilmektedir. Gerekçe: Güvenlik işlerinin çoğu tekniktir; BT Müdürü bu işleri yıllardır yürütmektedir.\"\nEk bilgi: CRM'i Satış ve İhracat birimi kullanır ve kayıtlara kimin erişeceğine bu birim karar verir; CRM sunucusunu BT işletir. Polatlı'daki sunucu, test verisini Ankara'daki arşive gönderir.", "question": "3. Yönetim Kurulu gündemindeki öneri için en doğru değerlendirme hangisidir?", "options": ["Uygundur; güvenlik işlerinin çoğu teknik olduğuna göre CISO'nun teknik birimin yöneticisine bağlanması doğaldır.", "Uygundur; ISO/IEC 27001, bilgi güvenliği yöneticisinin BT biriminin içinde görev yapmasını şart koşmaktadır.", "Sakıncalıdır; çünkü CISO yalnızca Kalite Müdürlüğü'ne bağlanabilir, başka bir birime bağlanması denetimde bulgu olur.", "Sakıncalıdır; CISO BT'nin işlettiği kontrolleri gözetir. Amirinin işini değerlendirmesi çıkar çatışması doğurur."], "correctIndex": 3, "explanation": "CISO (2. hat) BT'nin (1. hat) kontrollerini gözetir; BT'ye bağlılık bağımsızlığı zayıflatır."}, {"id": 4, "passageTitle": "Okuma Parçası 2 - Risk kaydından bir satır", "passage": "R-06\nRisk cümlesi: \"Devlet destekli bir saldırgan grubun hedefli oltalama e-postaları nedeniyle, Ar-Ge çalışanları sahte e-postaları tanıyamadığı ve şüpheli iletileri bildirecek bir kanal bulunmadığı için, PLM'deki DKŞ-40 tasarım verisi kurum dışına sızabilir ve ihracat sözleşmesi tehlikeye girer.\"\nOlasılık: 4. Etki: 4 | Kabul eşiği: 8 ve altı (1-4 Düşük, 5-8 Orta, 9-14 Yüksek, 15-25 Çok yüksek)\nÖnerilen risk işleme: Oltalama tatbikatı ve eğitim; şüpheli e-postayı bildirme düğmesi; e-posta ekleri için ek filtre. Önlem sonrası beklenen: Olasılık 2, Etki 4.\nRisk sahibi: CISO Selin Aydemir | Artık risk kabulü: (boş)", "question": "4. Risk cümlesindeki \"devlet destekli bir saldırgan grubun hedefli oltalama e-postaları\" ifadesi riskin hangi öğesidir?", "options": ["Zafiyet", "Tehdit", "Varlık", "Etki (sonuç)"], "correctIndex": 1, "explanation": "Saldırgan grup ve hedefli oltalama tehdittir; zafiyet çalışanların sahte e-postayı tanıyamaması ve bildirim kanalının olmamasıdır."}, {"id": 5, "passageTitle": "Okuma Parçası 2 - Risk kaydından bir satır", "passage": "R-06\nRisk cümlesi: \"Devlet destekli bir saldırgan grubun hedefli oltalama e-postaları nedeniyle, Ar-Ge çalışanları sahte e-postaları tanıyamadığı ve şüpheli iletileri bildirecek bir kanal bulunmadığı için, PLM'deki DKŞ-40 tasarım verisi kurum dışına sızabilir ve ihracat sözleşmesi tehlikeye girer.\"\nOlasılık: 4. Etki: 4 | Kabul eşiği: 8 ve altı (1-4 Düşük, 5-8 Orta, 9-14 Yüksek, 15-25 Çok yüksek)\nÖnerilen risk işleme: Oltalama tatbikatı ve eğitim; şüpheli e-postayı bildirme düğmesi; e-posta ekleri için ek filtre. Önlem sonrası beklenen: Olasılık 2, Etki 4.\nRisk sahibi: CISO Selin Aydemir | Artık risk kabulü: (boş)", "question": "5. Riskin önlem öncesi skoru ve bu skorun anlamı nedir?", "options": ["16 - Çok yüksek; kabul eşiğinin üzerindedir ve işlenmelidir.", "8 - Orta; kabul eşiğinin içindedir, bu nedenle işlem gerekmez.", "12 - Yüksek; eşiğin üzerindedir ancak yalnızca izlemek yeterlidir.", "16 - Çok yüksek; ancak 25'in altında kaldığı için kabul edilebilir."], "correctIndex": 0, "explanation": "4 x 4 = 16 (Çok yüksek). Kabul eşiği 8 olduğuna göre risk işlenmelidir."}, {"id": 6, "passageTitle": "Okuma Parçası 2 - Risk kaydından bir satır", "passage": "R-06\nRisk cümlesi: \"Devlet destekli bir saldırgan grubun hedefli oltalama e-postaları nedeniyle, Ar-Ge çalışanları sahte e-postaları tanıyamadığı ve şüpheli iletileri bildirecek bir kanal bulunmadığı için, PLM'deki DKŞ-40 tasarım verisi kurum dışına sızabilir ve ihracat sözleşmesi tehlikeye girer.\"\nOlasılık: 4. Etki: 4 | Kabul eşiği: 8 ve altı (1-4 Düşük, 5-8 Orta, 9-14 Yüksek, 15-25 Çok yüksek)\nÖnerilen risk işleme: Oltalama tatbikatı ve eğitim; şüpheli e-postayı bildirme düğmesi; e-posta ekleri için ek filtre. Önlem sonrası beklenen: Olasılık 2, Etki 4.\nRisk sahibi: CISO Selin Aydemir | Artık risk kabulü: (boş)", "question": "6. \"Risk sahibi\" satırı için hangisi doğrudur?", "options": ["Doğrudur; risk değerlendirmesini yürüten ve önlemleri öneren kişi CISO olduğuna göre riskin sahibi de odur.", "Yanlıştır; risk sahibi BT Müdürü olmalıdır, çünkü e-posta filtrelerini ve PLM sunucusunu BT işletmektedir.", "Yanlıştır; risk sahibi İK Direktörü olmalıdır, çünkü farkındalık eğitimlerini düzenleyen birim İK'dır.", "Yanlıştır; risk sahibi Ar-Ge Direktörü olmalıdır. CISO süreci yürütür ve önerir; riskin sahibi değildir."], "correctIndex": 3, "explanation": "Risk sahibi, etkilenen iş sürecinin yöneticisidir (tasarım verisi için Ar-Ge Direktörü)."}, {"id": 7, "passageTitle": "Okuma Parçası 2 - Risk kaydından bir satır", "passage": "R-06\nRisk cümlesi: \"Devlet destekli bir saldırgan grubun hedefli oltalama e-postaları nedeniyle, Ar-Ge çalışanları sahte e-postaları tanıyamadığı ve şüpheli iletileri bildirecek bir kanal bulunmadığı için, PLM'deki DKŞ-40 tasarım verisi kurum dışına sızabilir ve ihracat sözleşmesi tehlikeye girer.\"\nOlasılık: 4. Etki: 4 | Kabul eşiği: 8 ve altı (1-4 Düşük, 5-8 Orta, 9-14 Yüksek, 15-25 Çok yüksek)\nÖnerilen risk işleme: Oltalama tatbikatı ve eğitim; şüpheli e-postayı bildirme düğmesi; e-posta ekleri için ek filtre. Önlem sonrası beklenen: Olasılık 2, Etki 4.\nRisk sahibi: CISO Selin Aydemir | Artık risk kabulü: (boş)", "question": "7. Önlemlerden sonra beklenen skor ve yapılması gereken nedir?", "options": ["Skor 8; eşiğin üzerinde sayılır. Risk kabul edilemez ve DKŞ-40 projesi durdurulmalıdır.", "Skor 8; eşiğin içindedir. Risk sahibi artık riski yazılı olarak kabul eder ve risk izlenmeye devam eder.", "Skor 6; eşiğin içindedir. Önlemler uygulandığı için \"Artık risk kabulü\" satırı boş bırakılabilir.", "Skor 8; eşiğin içindedir. Risk bu nedenle risk kaydından silinir ve bir daha değerlendirilmez."], "correctIndex": 1, "explanation": "2 x 4 = 8 eşik içindedir; risk sahibi artık riski yazılı kabul eder ve kayıtta izlenir."}, {"id": 8, "question": "8. Demirkale, çalışanlarının bordro verilerinin neden ve nasıl işleneceğine karar vermektedir. Bulut bordro tedarikçisi Bordrom ise bu verileri Demirkale adına işlemektedir. Tarafların rolleri için hangisi doğrudur?", "options": ["Her iki taraf da veri işleyendir; veri sorumlusu, verileri saklanan çalışanların kendileridir.", "Demirkale veri işleyen, Bordrom veri sorumlusudur; çünkü veriler Bordrom'un sunucularında durmaktadır.", "Demirkale veri sorumlusu, Bordrom veri işleyendir; Demirkale'nin sorumluluğu hizmet dışarıda olsa da sürer.", "Roller önemli değildir; hizmeti kim veriyorsa verilerin korunmasından yalnızca o taraf sorumlu tutulur."], "correctIndex": 2, "explanation": "Amacı ve yöntemi belirleyen veri sorumlusu (Demirkale), adına işleyen veri işleyendir (Bordrom)."}, {"id": 9, "question": "9. Bir çalışanı telefonla arayan kişi kendini BT destek ekibinden tanıtır: \"Hesabınızda sorun var. Parolanızı ve telefonunuza gelen kodu hemen söylerseniz düzeltiriz; yoksa hesabınız bir saat içinde kapanacak.\" Çalışan için en doğru davranış hangisidir?", "options": ["İstenen bilgileri verir; arayan kişi BT'den olduğunu söylediğine ve konu acil olduğuna göre beklemek sakıncalıdır.", "Yalnızca parolasını söyler, telefonuna gelen kodu vermez; kod verilmediği sürece hesap güvende kalır.", "Telefonu kapatır ve konuyu kimseye açmaz; bilgi vermediği için yapılacak başka bir şey kalmamıştır.", "Bilgi vermez; aramayı sonlandırır, BT'yi bildiği numaradan arayarak durumu doğrular ve bildirir."], "correctIndex": 3, "explanation": "Vishing'de parola/kod paylaşılmaz; kimlik bağımsız kanaldan doğrulanır ve girişim bildirilir."}, {"id": 10, "question": "10. Kurumsal web sitesini barındıran firma \"ISO/IEC 27001 belgeliyiz\" diyerek bir belge sunmuştur. Belgenin kapsam satırında \"İstanbul satış ve pazarlama ofisi\" yazmaktadır; barındırma hizmetinin verildiği veri merkezi kapsamda değildir. En doğru değerlendirme hangisidir?", "options": ["Belge yeterlidir; ISO/IEC 27001 belgesi bulunan bir firmanın verdiği bütün hizmetler güvenli kabul edilir.", "Belge geçersizdir; firma yanıltıcı davrandığı için sözleşme başka bir işleme gerek kalmadan feshedilmelidir.", "Belge barındırma hizmetini kapsamıyor; hizmet için ek kanıt (bağımsız rapor veya denetim hakkı) istenmelidir.", "Belgenin kapsamı önemli değildir; asıl önemli olan, belgenin firmanın genel müdürü tarafından imzalanmış olmasıdır."], "correctIndex": 2, "explanation": "Sertifika yalnızca kapsam satırında yazılı alanı güvence altına alır; veri merkezi için ek kanıt gerekir."}, {"id": 11, "question": "11. VPN'de çok faktörlü kimlik doğrulama zorunlu hale getirilecektir. Bir direktör şunu önerir: \"Üst düzey yöneticiler çok seyahat ediyor; onlar için istisna tanımlayalım, yalnızca parolayla girsinler.\" En doğru yanıt hangisidir?", "options": ["Uygun değildir; istisnalar kontrolün en zayıf noktasıdır ve yöneticilerin hesapları en değerli hedeflerdir.", "Uygundur; üst düzey yöneticiler güvenilir kişiler olduğundan hesaplarının ele geçirilmesi olasılığı düşüktür.", "Uygundur; yöneticilerin parolaları diğer çalışanlarınkinden daha uzun seçilirse ikinci adıma gerek kalmaz.", "Uygun değildir; çünkü yöneticilerin kurum dışından sistemlere bağlanması tümüyle yasaklanmalıdır."], "correctIndex": 0, "explanation": "MFA istisnaları en zayıf noktadır; istisna gerekiyorsa onaylı, süreli ve kayıtlı olmalıdır."}, {"id": 12, "question": "12. İç denetçi, Ankara binasının son ayına ait 40 ziyaretçi kaydını incelemiştir. 39 kayıtta giriş-çıkış saati ve refakatçi adı tamdır; 1 kayıtta çıkış saati yazılmamıştır. Ziyaretçi prosedürü yürürlüktedir ve uygulanmaktadır. Bu bulgu nasıl sınıflandırılır?", "options": ["Majör - prosedüre aykırı tek bir kayıt bile sistemin bütünüyle çöktüğünü gösterir.", "Minör - şart genel olarak karşılanmaktadır; tekil ve sınırlı bir sapma vardır.", "Gözlem - kayıtlardaki eksikler hiçbir durumda uygunsuzluk sayılmaz.", "Bulgu değildir - uyum oranı yüksek olduğunda denetçi bulgu yazamaz."], "correctIndex": 1, "explanation": "Süreç işliyor ve tekil bir sapma söz konusuysa uygunsuzluk minör olarak sınıflandırılır."}, {"id": 13, "question": "13. Temizlik firması personelinden birinin kartının sunucu odasının kapısını açtığı tespit edilmiştir. İnceleme, kart yetkilerini fiilen temizlik firmasının tanımladığını göstermiştir. Aşağıdakilerden hangisi bu bulgu için bir düzeltici faaliyettir (yalnızca düzeltme değildir)?", "options": ["Söz konusu karttan sunucu odası yetkisinin bugün kaldırılması.", "Kart yetkisi kararının Demirkale'ye alınması ve yetkilerin üç ayda bir gözden geçirilmesi.", "Temizlik personeline sunucu odasına girmemesinin sözlü olarak söylenmesi.", "Bulgunun rapordan çıkarılması için temizlik firmasıyla bir toplantı yapılması."], "correctIndex": 1, "explanation": "Düzeltme sonucu giderir; düzeltici faaliyet kök nedeni (yetki sahipliği ve gözden geçirme) ortadan kaldırır."}, {"id": 14, "question": "14. Fiziksel güvenlik kontrollerinin (kartlı geçiş, ziyaretçi kabulü, kamera) iç denetimini, bu süreçleri yöneten Güvenlik Müdürü'nün kendisi yapmıştır. Hangisi doğrudur?", "options": ["Tarafsızlık ilkesine aykırıdır; kişi kendi yönettiği süreci denetleyemez, denetimi bağımsız biri yapmalıdır.", "Uygundur; bir süreci en iyi, o süreci her gün yöneten kişi denetler ve eksikleri en hızlı o görür.", "Uygundur; iç denetimi kimin yapacağı konusunda ISO/IEC 27001'de herhangi bir koşul ya da sınırlama bulunmamaktadır.", "Aykrıdır; iç denetimi kurum çalışanları yapamaz, yalnızca belgelendirme kuruluşu yapabilir."], "correctIndex": 0, "explanation": "İç denetçi tarafsız ve bağımsız olmalıdır; kimse kendi yönettiği alanı denetleyemez."}, {"id": 15, "question": "15. Belgelendirme sürecinin Aşama 2 denetiminde denetçi öncelikle neyi arar?", "options": ["Yalnızca dokümanların biçim, numara ve imza yönünden eksiksiz hazırlanmış olduğunu.", "Kurumun, aynı sektördeki rakiplerine kıyasla ne kadar güvenli olduğunu.", "Sistemin sahada gerçekten işlediğini gösteren kayıtları, görüşmeleri ve gözlemleri.", "BT altyapısındaki bütün teknik açıkların tek tek bulunup listelenmesini."], "correctIndex": 2, "explanation": "Aşama 2, BGYS'nin sahada fiilen işlediğini kayıt, görüşme ve gözlemlerle doğrular."}, {"id": 16, "passageTitle": "Okuma Parçası 3 - Bir \"sızma testi\" raporunun özet sayfası", "passage": "\"Demirkale Yıllık Sızma Testi Raporu\" - özet\nKapsam: \"Demirkale IP blokları\" | Yöntem: belirtilmemiş | Test ekibi: belirtilmemiş\nBulgular: 268 bulgu; tamamı bir tarama aracının çıktısıdır. Her bulguda aynı öneri yer almaktadır: \"Üretici yamasını uygulayınız.\" Açıkların kullanılıp kullanılamadığı denenmemiştir.\nBT'nin planı: \"CVSS puanı en yüksek 10 bulguyu kapatırız, kalanları gelecek yıla bırakırız. Kapattıklarımızı da listede 'kapatıldı' diye işaretleriz.\"\nEk bilgi: En yüksek puanlı 10 bulgunun 9'u internete kapalı bir laboratuvar ağındadır. İnternete açık tedarikçi portalındaki bir bulgunun CVSS puanı ise \"orta\" düzeydedir.", "question": "16. Bu rapor için en doğru değerlendirme hangisidir?", "options": ["Bulgu sayısı yüksek olduğu için kapsamlı bir sızma testidir.", "Kapağında \"Sızma Testi Raporu\" yazdığı için denetimde geçerli bir sızma testi kanıtıdır.", "Her bulgu için bir öneri yazıldığına göre nitelikli bir sızma testidir.", "Gerçekte bir zafiyet taramasıdır; saldırganın nereye kadar gidebileceğini göstermez."], "correctIndex": 3, "explanation": "Yöntem ve ekibi belirsiz, doğrulama yapılmamış araç çıktısı zafiyet taramasıdır; sızma testi değildir."}, {"id": 17, "passageTitle": "Okuma Parçası 3 - Bir \"sızma testi\" raporunun özet sayfası", "passage": "\"Demirkale Yıllık Sızma Testi Raporu\" - özet\nKapsam: \"Demirkale IP blokları\" | Yöntem: belirtilmemiş | Test ekibi: belirtilmemiş\nBulgular: 268 bulgu; tamamı bir tarama aracının çıktısıdır. Her bulguda aynı öneri yer almaktadır: \"Üretici yamasını uygulayınız.\" Açıkların kullanılıp kullanılamadığı denenmemiştir.\nBT'nin planı: \"CVSS puanı en yüksek 10 bulguyu kapatırız, kalanları gelecek yıla bırakırız. Kapattıklarımızı da listede 'kapatıldı' diye işaretleriz.\"\nEk bilgi: En yüksek puanlı 10 bulgunun 9'u internete kapalı bir laboratuvar ağındadır. İnternete açık tedarikçi portalındaki bir bulgunun CVSS puanı ise \"orta\" düzeydedir.", "question": "17. BT'nin önceliklendirme planı için hangisi doğrudur?", "options": ["Yalnızca puana göre sıralamak yanlıştır; internete açık ve kritik varlığa giden bulgular bağlamına göre öne alınır.", "Doğrudur; CVSS puanı, bir açığın o kurum için taşıdığı riski doğrudan ve eksiksiz olarak gösterir.", "Doğrudur; laboratuvar ağı internete kapalı olduğu için oradaki açıklar her zaman en tehlikeli açıklardır.", "Yanlıştır; 268 bulgunun tamamı aynı gün kapatılamıyorsa hiçbirine başlanmamalı, yeni rapor beklenmelidir."], "correctIndex": 0, "explanation": "CVSS teknik şiddettir; kurumsal riski bağlam (maruziyet, kritik varlık) belirler."}, {"id": 18, "passageTitle": "Okuma Parçası 3 - Bir \"sızma testi\" raporunun özet sayfası", "passage": "\"Demirkale Yıllık Sızma Testi Raporu\" - özet\nKapsam: \"Demirkale IP blokları\" | Yöntem: belirtilmemiş | Test ekibi: belirtilmemiş\nBulgular: 268 bulgu; tamamı bir tarama aracının çıktısıdır. Her bulguda aynı öneri yer almaktadır: \"Üretici yamasını uygulayınız.\" Açıkların kullanılıp kullanılamadığı denenmemiştir.\nBT'nin planı: \"CVSS puanı en yüksek 10 bulguyu kapatırız, kalanları gelecek yıla bırakırız. Kapattıklarımızı da listede 'kapatıldı' diye işaretleriz.\"\nEk bilgi: En yüksek puanlı 10 bulgunun 9'u internete kapalı bir laboratuvar ağındadır. İnternete açık tedarikçi portalındaki bir bulgunun CVSS puanı ise \"orta\" düzeydedir.", "question": "18. BT'nin kapattığı bulguları listede \"kapatıldı\" diye işaretlemesi için hangisi doğrudur?", "options": ["Yeterlidir; açığı kapatan ekip BT olduğuna göre kapandığını en iyi bilecek olan da BT'dir.", "Yeterlidir; ancak listenin altına CISO'nun da imza atması koşuluyla kanıt değeri kazanır.", "Yetersizdir; kapatıldığı söylenen bulgu yeniden denenmelidir (doğrulama testi). Beyan kanıt değildir.", "Yetersizdir; bulgunun kapandığı ancak bir sonraki yılın raporunda görünmemesiyle anlaşılabilir."], "correctIndex": 2, "explanation": "Beyan kanıt değildir; kapatılan bulgunun yeniden test edilmesi (doğrulama) gerekir."}, {"id": 19, "passageTitle": "Okuma Parçası 4 - Gece vardiyasından olay notları", "passage": "Kocaeli, Cuma\n02:40 - Gece vardiyasında, üretim ağına bağlı cihaz programlama istasyonlarından birinin ekranında fidye notu belirir.\n02:50 - Vardiya amiri: \"Bilgisayarı kapatıp diskini biçimlendirelim, sabaha yeniden kurarız. Kimseyi uyandırmaya gerek yok.\"\n03:30 - Kocaeli BT sorumlusu telefonla CISO'ya ulaşır. Yedeklerin son durumu henüz bilinmemektedir.\n04:15 - CISO: \"Fidyeyi ödemeyeceğiz. Bu kararı ben veriyorum; Genel Müdür'ü sabah bilgilendiririz.\"", "question": "19. Vardiya amirinin önerisi için en doğru değerlendirme hangisidir?", "options": ["Doğrudur; disk biçimlendirildiğinde zararlı yazılım silinir, böylece hem yayılım durur hem de olay kapanmış olur.", "Doğrudur; ancak biçimlendirmeden önce istasyondaki dosyalar bir USB belleğe kopyalanıp saklanmalıdır.", "Yanlıştır; istasyona hiç dokunulmamalı, ağa bağlı halde bırakılıp sabah mesainin başlaması beklenmelidir.", "Yanlıştır; istasyon kapatılmadan ağdan ayrılmalı ve durum hemen bildirilmelidir; imaj alınmadan biçimlendirilmez."], "correctIndex": 3, "explanation": "Önce ağdan ayır ve bildir, delil (imaj/özet) koru; biçimlendirme delili yok eder."}, {"id": 20, "passageTitle": "Okuma Parçası 4 - Gece vardiyasından olay notları", "passage": "Kocaeli, Cuma\n02:40 - Gece vardiyasında, üretim ağına bağlı cihaz programlama istasyonlarından birinin ekranında fidye notu belirir.\n02:50 - Vardiya amiri: \"Bilgisayarı kapatıp diskini biçimlendirelim, sabaha yeniden kurarız. Kimseyi uyandırmaya gerek yok.\"\n03:30 - Kocaeli BT sorumlusu telefonla CISO'ya ulaşır. Yedeklerin son durumu henüz bilinmemektedir.\n04:15 - CISO: \"Fidyeyi ödemeyeceğiz. Bu kararı ben veriyorum; Genel Müdür'ü sabah bilgilendiririz.\"", "question": "20. CISO'nun 04:15'teki kararı için hangisi doğrudur?", "options": ["Doğrudur; fidye yazılımı bir bilgi güvenliği olayıdır ve bu tür olaylardaki bütün kararlar CISO'ya aittir.", "Yanlıştır; karar üst yönetimindir. Hukuk, CISO ve Kurumsal İletişim görüşüyle, yazılı olarak verilir.", "Yanlıştır; kararı, yedeklerin durumunu ve kurtarma süresini en iyi bilen Kocaeli BT sorumlusu vermelidir.", "Doğrudur; onay yalnızca ödeme yapılacaksa gerekir, ödememe kararını CISO tek başına verebilir."], "correctIndex": 1, "explanation": "Fidye kararı (ödemek veya ödememek) hukuki/operasyonel/itibar boyutlarıyla üst yönetime aittir."}];
-    const LETTERS = ['A', 'B', 'C', 'D'];
+    const passages = [{"id": 1, "title": "Okuma Parçası 1 – Envanter gözden geçirme notları (Soru 1–3)", "paragraphs": ["Envanter satırı: \"V-14 - CRM'deki ihracat müşterisi kayıtları ve teklifler - Varlık sahibi: BT Müdürlüğü - Koruyucu: BT Müdürlüğü.\"", "BT'nin notu: \"Polatlı test sahasındaki veri kaydedici sunucuyu ve ölçüm bilgisayarlarını listeye almadık. Saha iki konteynerden ibaret; orada kritik bir şey yok.\"", "Yönetim Kurulu gündem notu: \"CISO'nun BT Müdürü'ne bağlanması önerilmektedir. Gerekçe: Güvenlik işlerinin çoğu tekniktir; BT Müdürü bu işleri yıllardır yürütmektedir.\"", "Ek bilgi: CRM'i Satış ve İhracat birimi kullanır ve kayıtlara kimin erişeceğine bu birim karar verir; CRM sunucusunu BT işletir. Polatlı'daki sunucu, test verisini Ankara'daki arşive gönderir."], "questions": [{"no": 1, "week": "Hafta 1", "text": "V-14 için en doğru sahip-koruyucu eşleştirmesi hangisidir?", "options": {"A": "Sahibi: BT Müdürlüğü - Koruyucu: Satış ve İhracat", "B": "Sahibi: CISO - Koruyucu: BT Müdürlüğü", "C": "Sahibi: Satış ve İhracat - Koruyucu: BT Müdürlüğü", "D": "Sahibi: Hukuk Müşavirliği - Koruyucu: CISO"}, "answer": "C", "rationale": "Satış ve İhracat sahip, BT koruyucudur.", "trap": "A: Ters eşleştirme. B/D: CISO gözetir."}, {"no": 2, "week": "Hafta 1", "text": "BT'nin Polatlı hakkındaki notu için hangisi doğrudur?", "options": {"A": "Yanlıştır; saha küçük olsa da test verisini üretip Ankara'ya gönderir. Varlıklar envantere girmeli, sahip atanmalıdır.", "B": "Doğrudur; envantere yalnızca genel müdürlükteki sunucu odasında bulunan sistemler yazılır, saha cihazları yazılmaz.", "C": "Doğrudur; Polatlı kiralık bir saha olduğu için oradaki sunucu ve bilgisayarlar Demirkale'nin varlığı sayılmaz.", "D": "Kısmen doğrudur; yalnızca sunucu yazılmalı, ölçüm bilgisayarları taşınabilir oldukları için envanter dışında kalmalıdır."}, "answer": "A", "rationale": "Envanter dışı varlık yönetilmeyen risktir; sahiplilik atanmalıdır.", "trap": "B/D: Envanteri daraltma. C: Kira sahipliği değiştirmez."}, {"no": 3, "week": "Hafta 1", "text": "Yönetim Kurulu gündemindeki öneri için en doğru değerlendirme hangisidir?", "options": {"A": "Uygundur; güvenlik işlerinin çoğu teknik olduğuna göre CISO'nun teknik birimin yöneticisine bağlanması doğaldır.", "B": "Uygundur; ISO/IEC 27001, bilgi güvenliği yöneticisinin BT biriminin içinde görev yapmasını şart koşmaktadır.", "C": "Sakıncalıdır; çünkü CISO yalnızca Kalite Müdürlüğü'ne bağlanabilir, başka bir birime bağlanması denetimde bulgu olur.", "D": "Sakıncalıdır; CISO BT'nin işlettiği kontrolleri gözetir. Amirinin işini değerlendirmesi çıkar çatışması doğurur."}, "answer": "D", "rationale": "CISO'nun BT'ye bağlılığı bağımsızlığı ve gözetimi zayıflatır.", "trap": "A: Tekniklik yanılgısı. B/C: Sabit birim kuralı yok."}]}, {"id": 2, "title": "Okuma Parçası 2 – Risk kaydından bir satır (Soru 4–7)", "paragraphs": ["R-06", "Risk cümlesi: \"Devlet destekli bir saldırgan grubun hedefli oltalama e-postaları nedeniyle, Ar-Ge çalışanları sahte e-postaları tanıyamadığı ve şüpheli iletileri bildirecek bir kanal bulunmadığı için, PLM'deki DKŞ-40 tasarım verisi kurum dışına sızabilir ve ihracat sözleşmesi tehlikeye girer.\"", "Olasılık: 4. Etki: 4 | Skor = Olasılık × Etki | Kabul eşiği: skor 8 ve altı (1-4 Düşük, 5-8 Orta, 9-14 Yüksek, 15-25 Çok yüksek)", "Önerilen risk işleme: Oltalama tatbikatı ve eğitim; şüpheli e-postayı bildirme düğmesi; e-posta ekleri için ek filtre. Önlem sonrası beklenen: Olasılık 2, Etki 4.", "Risk sahibi: CISO Selin Aydemir | Artık risk kabulü: (boş)"], "questions": [{"no": 4, "week": "Hafta 2", "text": "Risk cümlesindeki \"devlet destekli bir saldırgan grubun hedefli oltalama e-postaları\" ifadesi riskin hangi öğesidir?", "options": {"A": "Zafiyet", "B": "Tehdit", "C": "Varlık", "D": "Etki (sonuç)"}, "answer": "B", "rationale": "Hedefli oltalama ve saldırgan grup tehdittir.", "trap": "A: Zafiyet eksikliktir. C: Varlık tasarım verisidir."}, {"no": 5, "week": "Hafta 2", "text": "Riskin önlem öncesi skoru ve bu skorun anlamı nedir?", "options": {"A": "16 - Çok yüksek; kabul eşiğinin üzerindedir ve işlenmelidir.", "B": "8 - Orta; kabul eşiğinin içindedir, bu nedenle işlem gerekmez.", "C": "12 - Yüksek; eşiğin üzerindedir ancak yalnızca izlemek yeterlidir.", "D": "16 - Çok yüksek; ancak 25'in altında kaldığı için kabul edilebilir."}, "answer": "A", "rationale": "4 × 4 = 16; eşik 8'in üzerinde olduğu için işlenmelidir.", "trap": "B: Toplama hatası. C/D: Eşik/işleme hatası."}, {"no": 6, "week": "Hafta 2", "text": "\"Risk sahibi\" satırı için hangisi doğrudur?", "options": {"A": "Doğrudur; risk değerlendirmesini yürüten ve önlemleri öneren kişi CISO olduğuna göre riskin sahibi de odur.", "B": "Yanlıştır; risk sahibi BT Müdürü olmalıdır, çünkü e-posta filtrelerini ve PLM sunucusunu BT işletmektedir.", "C": "Yanlıştır; risk sahibi İK Direktörü olmalıdır, çünkü farkındalık eğitimlerini düzenleyen birim İK'dır.", "D": "Yanlıştır; risk sahibi Ar-Ge Direktörü olmalıdır. CISO süreci yürütür ve önerir; riskin sahibi değildir."}, "answer": "D", "rationale": "Risk sahibi ilgili iş sürecinin yöneticisidir (Ar-Ge Direktörü).", "trap": "A/B/C: Süreç veya kontrol sahibiyle karıştırma."}, {"no": 7, "week": "Hafta 2", "text": "Önlemlerden sonra beklenen skor ve yapılması gereken nedir?", "options": {"A": "Skor 8; eşiğin üzerinde sayılır. Risk kabul edilemez ve DKŞ-40 projesi durdurulmalıdır.", "B": "Skor 8; eşiğin içindedir. Risk sahibi artık riski yazılı olarak kabul eder ve risk izlenmeye devam eder.", "C": "Skor 6; eşiğin içindedir. Önlemler uygulandığı için \"Artık risk kabulü\" satırı boş bırakılabilir.", "D": "Skor 8; eşiğin içindedir. Risk bu nedenle risk kaydından silinir ve bir daha değerlendirilmez."}, "answer": "B", "rationale": "2 × 4 = 8 eşik içindedir; yazılı kabul ve izleme gerekir.", "trap": "A/C/D: Hesap, boş bırakma veya silme hatası."}]}, {"id": 3, "title": "Bağımsız Sorular – Rol, vishing, kapsam ve erişim (Soru 8–11)", "paragraphs": ["Bu bölümdeki sorular (8–11) ayrı senaryolar üzerinden veri sorumlusu/işleyen rolleri, telefonla oltalama (vishing), sertifika kapsamı ve MFA istisnalarını ölçer."], "questions": [{"no": 8, "week": "Hafta 3", "text": "Demirkale, çalışanlarının bordro verilerinin neden ve nasıl işleneceğine karar vermektedir. Bulut bordro tedarikçisi Bordrom ise bu verileri Demirkale adına işlemektedir. Tarafların rolleri için hangisi doğrudur?", "options": {"A": "Her iki taraf da veri işleyendir; veri sorumlusu, verileri saklanan çalışanların kendileridir.", "B": "Demirkale veri işleyen, Bordrom veri sorumlusudur; çünkü veriler Bordrom'un sunucularında durmaktadır.", "C": "Demirkale veri sorumlusu, Bordrom veri işleyendir; Demirkale'nin sorumluluğu hizmet dışarıda olsa da sürer.", "D": "Roller önemli değildir; hizmeti kim veriyorsa verilerin korunmasından yalnızca o taraf sorumlu tutulur."}, "answer": "C", "rationale": "Amacı belirleyen veri sorumlusu (Demirkale), adına işleyen veri işleyendir.", "trap": "A/B/D: Konum veya hizmet devri yanılgısı."}, {"no": 9, "week": "Hafta 3", "text": "Bir çalışanı telefonla arayan kişi kendini BT destek ekibinden tanıtır: \"Hesabınızda sorun var. Parolanızı ve telefonunuza gelen kodu hemen söylerseniz düzeltiriz; yoksa hesabınız bir saat içinde kapanacak.\" Çalışan için en doğru davranış hangisidir?", "options": {"A": "İstenen bilgileri verir; arayan kişi BT'den olduğunu söylediğine ve konu acil olduğuna göre beklemek sakıncalıdır.", "B": "Yalnızca parolasını söyler, telefonuna gelen kodu vermez; kod verilmediği sürece hesap güvende kalır.", "C": "Telefonu kapatır ve konuyu kimseye açmaz; bilgi vermediği için yapılacak başka bir şey kalmamıştır.", "D": "Bilgi vermez; aramayı sonlandırır, BT'yi bildiği numaradan arayarak durumu doğrular ve bildirir."}, "answer": "D", "rationale": "Kimlik bağımsız kanaldan doğrulanır ve girişim bildirilir.", "trap": "A/B: Bilgi paylaşımı. C: Bildirmeme."}, {"no": 10, "week": "Hafta 3", "text": "Kurumsal web sitesini barındıran firma \"ISO/IEC 27001 belgeliyiz\" diyerek bir belge sunmuştur. Belgenin kapsam satırında \"İstanbul satış ve pazarlama ofisi\" yazmaktadır; barındırma hizmetinin verildiği veri merkezi kapsamda değildir. En doğru değerlendirme hangisidir?", "options": {"A": "Belge yeterlidir; ISO/IEC 27001 belgesi bulunan bir firmanın verdiği bütün hizmetler güvenli kabul edilir.", "B": "Belge geçersizdir; firma yanıltıcı davrandığı için sözleşme başka bir işleme gerek kalmadan feshedilmelidir.", "C": "Belge barındırma hizmetini kapsamıyor; hizmet için ek kanıt (bağımsız rapor veya denetim hakkı) istenmelidir.", "D": "Belgenin kapsamı önemli değildir; asıl önemli olan, belgenin firmanın genel müdürü tarafından imzalanmış olmasıdır."}, "answer": "C", "rationale": "Sertifika yalnızca tanımlı kapsamı güvence altına alır.", "trap": "A/B/D: Kapsam okumama veya imza yanılgısı."}, {"no": 11, "week": "Hafta 3", "text": "VPN'de çok faktörlü kimlik doğrulama zorunlu hale getirilecektir. Bir direktör şunu önerir: \"Üst düzey yöneticiler çok seyahat ediyor; onlar için istisna tanımlayalım, yalnızca parolayla girsinler.\" En doğru yanıt hangisidir?", "options": {"A": "Uygun değildir; istisnalar kontrolün en zayıf noktasıdır ve yöneticilerin hesapları en değerli hedeflerdir.", "B": "Uygundur; üst düzey yöneticiler güvenilir kişiler olduğundan hesaplarının ele geçirilmesi olasılığı düşüktür.", "C": "Uygundur; yöneticilerin parolaları diğer çalışanlarınkinden daha uzun seçilirse ikinci adıma gerek kalmaz.", "D": "Uygun değildir; çünkü yöneticilerin kurum dışından sistemlere bağlanması tümüyle yasaklanmalıdır."}, "answer": "A", "rationale": "MFA istisnaları yüksek değerli hesaplarda riski artırır.", "trap": "B/C: Güven/uzun parola yanılgısı. D: Aşırı yasak."}]}, {"id": 4, "title": "Bağımsız Sorular – Denetim, DÖF ve Aşama 2 (Soru 12–15)", "paragraphs": ["Bu bölümdeki sorular (12–15) iç denetim bulgu sınıflandırması, düzeltici faaliyet, tarafsızlık ve belgelendirme Aşama 2 kapsamını ele alır."], "questions": [{"no": 12, "week": "Hafta 4", "text": "İç denetçi, Ankara binasının son ayına ait 40 ziyaretçi kaydını incelemiştir. 39 kayıtta giriş-çıkış saati ve refakatçi adı tamdır; 1 kayıtta çıkış saati yazılmamıştır. Ziyaretçi prosedürü yürürlüktedir ve uygulanmaktadır. Bu bulgu nasıl sınıflandırılır?", "options": {"A": "Majör - prosedüre aykırı tek bir kayıt bile sistemin bütünüyle çöktüğünü gösterir.", "B": "Minör - şart genel olarak karşılanmaktadır; tekil ve sınırlı bir sapma vardır.", "C": "Gözlem - kayıtlardaki eksikler hiçbir durumda uygunsuzluk sayılmaz.", "D": "Bulgu değildir - uyum oranı yüksek olduğunda denetçi bulgu yazamaz."}, "answer": "B", "rationale": "Süreç işliyor ve tekil bir sapma var; minör uygunsuzluktur.", "trap": "A/C/D: Sınıflandırma hataları."}, {"no": 13, "week": "Hafta 4", "text": "Temizlik firması personelinden birinin kartının sunucu odasının kapısını açtığı tespit edilmiştir. İnceleme, kart yetkilerini fiilen temizlik firmasının tanımladığını göstermiştir. Aşağıdakilerden hangisi bu bulgu için bir düzeltici faaliyettir (yalnızca düzeltme değildir)?", "options": {"A": "Söz konusu karttan sunucu odası yetkisinin bugün kaldırılması.", "B": "Kart yetkisi kararının Demirkale'ye alınması ve yetkilerin üç ayda bir gözden geçirilmesi.", "C": "Temizlik personeline sunucu odasına girmemesinin sözlü olarak söylenmesi.", "D": "Bulgunun rapordan çıkarılması için temizlik firmasıyla bir toplantı yapılması."}, "answer": "B", "rationale": "Kök neden (yetki sahipliği ve gözden geçirme) giderilir.", "trap": "A/C: Düzeltme veya uyarı. D: Rapor gizleme."}, {"no": 14, "week": "Hafta 4", "text": "Fiziksel güvenlik kontrollerinin (kartlı geçiş, ziyaretçi kabulü, kamera) iç denetimini, bu süreçleri yöneten Güvenlik Müdürü'nün kendisi yapmıştır. Hangisi doğrudur?", "options": {"A": "Tarafsızlık ilkesine aykırıdır; kişi kendi yönettiği süreci denetleyemez, denetimi bağımsız biri yapmalıdır.", "B": "Uygundur; bir süreci en iyi, o süreci her gün yöneten kişi denetler ve eksikleri en hızlı o görür.", "C": "Uygundur; iç denetimi kimin yapacağı konusunda ISO/IEC 27001'de herhangi bir koşul ya da sınırlama bulunmamaktadır.", "D": "Aykırıdır; iç denetimi kurum çalışanları yapamaz, yalnızca belgelendirme kuruluşu yapabilir."}, "answer": "A", "rationale": "İç denetçi bağımsız ve tarafsız olmalıdır.", "trap": "B/C/D: Bağımsızlık ilkesini göz ardı etme."}, {"no": 15, "week": "Hafta 4", "text": "Belgelendirme sürecinin Aşama 2 denetiminde denetçi öncelikle neyi arar?", "options": {"A": "Yalnızca dokümanların biçim, numara ve imza yönünden eksiksiz hazırlanmış olduğunu.", "B": "Kurumun, aynı sektördeki rakiplerine kıyasla ne kadar güvenli olduğunu.", "C": "Sistemin sahada gerçekten işlediğini gösteren kayıtları, görüşmeleri ve gözlemleri.", "D": "BT altyapısındaki bütün teknik açıkların tek tek bulunup listelenmesini."}, "answer": "C", "rationale": "Aşama 2, fiili uygulamayı kayıt, görüşme ve gözlemle doğrular.", "trap": "A: Aşama 1 odağı. B/D: Kapsam dışı."}]}, {"id": 5, "title": "Okuma Parçası 3 – Bir \"sızma testi\" raporunun özet sayfası (Soru 16–18)", "paragraphs": ["\"Demirkale Yıllık Sızma Testi Raporu\" - özet", "Kapsam: \"Demirkale IP blokları\" | Yöntem: belirtilmemiş | Test ekibi: belirtilmemiş", "Bulgular: 268 bulgu; tamamı bir tarama aracının çıktısıdır. Her bulguda aynı öneri yer almaktadır: \"Üretici yamasını uygulayınız.\" Açıkların kullanılıp kullanılamadığı denenmemiştir.", "BT'nin planı: \"CVSS puanı en yüksek 10 bulguyu kapatırız, kalanları gelecek yıla bırakırız. Kapattıklarımızı da listede 'kapatıldı' diye işaretleriz.\"", "Ek bilgi: En yüksek puanlı 10 bulgunun 9'u internete kapalı bir laboratuvar ağındadır. İnternete açık tedarikçi portalındaki bir bulgunun CVSS puanı ise \"orta\" düzeydedir."], "questions": [{"no": 16, "week": "Hafta 5", "text": "Bu rapor için en doğru değerlendirme hangisidir?", "options": {"A": "Bulgu sayısı yüksek olduğu için kapsamlı bir sızma testidir.", "B": "Kapağında \"Sızma Testi Raporu\" yazdığı için denetimde geçerli bir sızma testi kanıtıdır.", "C": "Her bulgu için bir öneri yazıldığına göre nitelikli bir sızma testidir.", "D": "Gerçekte bir zafiyet taramasıdır; saldırganın nereye kadar gidebileceğini göstermez."}, "answer": "D", "rationale": "Doğrulama yapılmamış araç çıktısı zafiyet taramasıdır.", "trap": "A/B/C: Kapak veya sayı yanılgısı."}, {"no": 17, "week": "Hafta 5", "text": "BT'nin önceliklendirme planı için hangisi doğrudur?", "options": {"A": "Yalnızca puana göre sıralamak yanlıştır; internete açık ve kritik varlığa giden bulgular bağlamına göre öne alınır.", "B": "Doğrudur; CVSS puanı, bir açığın o kurum için taşıdığı riski doğrudan ve eksiksiz olarak gösterir.", "C": "Doğrudur; laboratuvar ağı internete kapalı olduğu için oradaki açıklar her zaman en tehlikeli açıklardır.", "D": "Yanlıştır; 268 bulgunun tamamı aynı gün kapatılamıyorsa hiçbirine başlanmamalı, yeni rapor beklenmelidir."}, "answer": "A", "rationale": "Kurumsal riski maruziyet ve kritik varlık bağlamı belirler.", "trap": "B/C: CVSS'yi tek ölçüt sayma. D: Bekleme."}, {"no": 18, "week": "Hafta 5", "text": "BT'nin kapattığı bulguları listede \"kapatıldı\" diye işaretlemesi için hangisi doğrudur?", "options": {"A": "Yeterlidir; açığı kapatan ekip BT olduğuna göre kapandığını en iyi bilecek olan da BT'dir.", "B": "Yeterlidir; ancak listenin altına CISO'nun da imza atması koşuluyla kanıt değeri kazanır.", "C": "Yetersizdir; kapatıldığı söylenen bulgu yeniden denenmelidir (doğrulama testi). Beyan kanıt değildir.", "D": "Yetersizdir; bulgunun kapandığı ancak bir sonraki yılın raporunda görünmemesiyle anlaşılabilir."}, "answer": "C", "rationale": "Beyan kanıt değildir; doğrulama testi gerekir.", "trap": "A/B/D: İmza veya bekleme yanılgısı."}]}, {"id": 6, "title": "Okuma Parçası 4 – Gece vardiyasından olay notları (Soru 19–20)", "paragraphs": ["Kocaeli, Cuma", "02:40 - Gece vardiyasında, üretim ağına bağlı cihaz programlama istasyonlarından birinin ekranında fidye notu belirir.", "02:50 - Vardiya amiri: \"Bilgisayarı kapatıp diskini biçimlendirelim, sabaha yeniden kurarız. Kimseyi uyandırmaya gerek yok.\"", "03:30 - Kocaeli BT sorumlusu telefonla CISO'ya ulaşır. Yedeklerin son durumu henüz bilinmemektedir.", "04:15 - CISO: \"Fidyeyi ödemeyeceğiz. Bu kararı ben veriyorum; Genel Müdür'ü sabah bilgilendiririz.\""], "questions": [{"no": 19, "week": "Hafta 6", "text": "Vardiya amirinin önerisi için en doğru değerlendirme hangisidir?", "options": {"A": "Doğrudur; disk biçimlendirildiğinde zararlı yazılım silinir, böylece hem yayılım durur hem de olay kapanmış olur.", "B": "Doğrudur; ancak biçimlendirmeden önce istasyondaki dosyalar bir USB belleğe kopyalanıp saklanmalıdır.", "C": "Yanlıştır; istasyona hiç dokunulmamalı, ağa bağlı halde bırakılıp sabah mesainin başlaması beklenmelidir.", "D": "Yanlıştır; istasyon kapatılmadan ağdan ayrılmalı ve durum hemen bildirilmelidir; imaj alınmadan biçimlendirilmez."}, "answer": "D", "rationale": "Önce ağdan ayır ve bildir; delil korunmadan biçimlendirilmez.", "trap": "A/B: Delil kaybı. C: Yayılıma izin."}, {"no": 20, "week": "Hafta 6", "text": "CISO'nun 04:15'teki kararı için hangisi doğrudur?", "options": {"A": "Doğrudur; fidye yazılımı bir bilgi güvenliği olayıdır ve bu tür olaylardaki bütün kararlar CISO'ya aittir.", "B": "Yanlıştır; karar üst yönetimindir. Hukuk, CISO ve Kurumsal İletişim görüşüyle, yazılı olarak verilir.", "C": "Yanlıştır; kararı, yedeklerin durumunu ve kurtarma süresini en iyi bilen Kocaeli BT sorumlusu vermelidir.", "D": "Doğrudur; onay yalnızca ödeme yapılacaksa gerekir, ödememe kararını CISO tek başına verebilir."}, "answer": "B", "rationale": "Fidye kararı üst yönetimin yetkisindedir.", "trap": "A/C/D: Yetki karışıklığı."}]}];
 
     const state = {
-      deck: [],
-      currentIdx: 0,
-      viewMode: 'single',
-      paletteOpen: false,
-      retrySubset: false,
-      showSummary: false
+      answers: {},
+      secondsLeft: 40 * 60,
+      timerId: null
     };
 
-    function shuffle(arr) {
-      const a = arr.slice();
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        const tmp = a[i];
-        a[i] = a[j];
-        a[j] = tmp;
-      }
-      return a;
-    }
+    const examRoot = document.getElementById("examRoot");
+    const scoreEl = document.getElementById("score");
+    const progressEl = document.getElementById("progress");
+    const timerEl = document.getElementById("timer");
+    const summaryTextEl = document.getElementById("summaryText");
+    const themeToggleBtn = document.getElementById("themeToggle");
+    const resetBtn = document.getElementById("resetBtn");
 
-    function buildDeck(sourceQuestions) {
-      return shuffle(sourceQuestions).map((q) => {
-        const wrappedOptions = q.options.map((text, idx) => ({
-          text,
-          isCorrect: idx === q.correctIndex
-        }));
-        return {
-          id: q.id,
-          passageTitle: q.passageTitle || '',
-          passage: q.passage || '',
-          question: q.question,
-          options: shuffle(wrappedOptions),
-          explanation: q.explanation,
-          selectedIdx: null
-        };
+    function renderExam() {
+      examRoot.innerHTML = "";
+      passages.forEach(p => {
+        const section = document.createElement("section");
+        section.className = "passage-section";
+
+        const pCard = document.createElement("aside");
+        pCard.className = "passage-card";
+        const h2 = document.createElement("h2");
+        h2.textContent = p.title;
+        pCard.appendChild(h2);
+        p.paragraphs.forEach(text => {
+          const para = document.createElement("p");
+          para.textContent = text;
+          pCard.appendChild(para);
+        });
+        if (p.tableHtml) {
+          pCard.insertAdjacentHTML("beforeend", p.tableHtml);
+        }
+        if (p.afterTableParagraphs) {
+          p.afterTableParagraphs.forEach(text => {
+            const para = document.createElement("p");
+            para.textContent = text;
+            pCard.appendChild(para);
+          });
+        }
+
+        const qCol = document.createElement("div");
+        qCol.className = "questions-col";
+
+        p.questions.forEach(q => {
+          const qCard = document.createElement("div");
+          qCard.className = "question-card";
+          qCard.id = `q-${q.no}`;
+
+          const qHeader = document.createElement("div");
+          qHeader.className = "question-header";
+          qHeader.innerHTML = `<span class="q-number">Soru ${q.no}</span><span class="q-meta">${q.week}</span>`;
+          qCard.appendChild(qHeader);
+
+          const qText = document.createElement("p");
+          qText.className = "q-text";
+          qText.textContent = q.text;
+          qCard.appendChild(qText);
+
+          const optsDiv = document.createElement("div");
+          optsDiv.className = "options";
+          ["A", "B", "C", "D"].forEach(letter => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn";
+            btn.dataset.qno = q.no;
+            btn.dataset.letter = letter;
+            btn.innerHTML = `<span class="opt-letter">${letter}</span><span>${q.options[letter]}</span>`;
+            btn.addEventListener("click", () => handleAnswer(q, letter));
+            optsDiv.appendChild(btn);
+          });
+          qCard.appendChild(optsDiv);
+
+          const fb = document.createElement("div");
+          fb.className = "feedback";
+          fb.id = `fb-${q.no}`;
+          fb.innerHTML = `
+            <div class="rationale-box" id="rat-${q.no}"></div>
+            <div class="trap-box"><strong>Yanlış şıklardaki tuzak:</strong> ${q.trap}</div>
+          `;
+          qCard.appendChild(fb);
+
+          qCol.appendChild(qCard);
+        });
+
+        section.appendChild(pCard);
+        section.appendChild(qCol);
+        examRoot.appendChild(section);
       });
     }
 
-    function showToast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    function handleAnswer(q, chosen) {
+      if (state.answers[q.no]) return;
+      state.answers[q.no] = chosen;
+      const isCorrect = chosen === q.answer;
+
+      const card = document.getElementById(`q-${q.no}`);
+      const buttons = card.querySelectorAll(".option-btn");
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        const l = btn.dataset.letter;
+        if (l === q.answer) btn.classList.add("correct");
+        else if (l === chosen && !isCorrect) btn.classList.add("wrong");
+      });
+
+      const rat = document.getElementById(`rat-${q.no}`);
+      rat.className = "rationale-box" + (isCorrect ? "" : " is-wrong");
+      rat.innerHTML = `<strong>${isCorrect ? "Doğru!" : "Yanlış (Doğru yanıt: " + q.answer + ")."}</strong> ${q.rationale}`;
+      document.getElementById(`fb-${q.no}`).classList.add("show");
+
+      updateStats();
     }
 
-    function getCounts() {
+    function updateStats() {
       let correct = 0;
-      let wrong = 0;
-      for (const q of state.deck) {
-        if (q.selectedIdx === null) continue;
-        if (q.options[q.selectedIdx].isCorrect) correct++;
-        else wrong++;
-      }
-      const total = state.deck.length;
-      const answered = correct + wrong;
-      return { correct, wrong, answered, left: total - answered, total };
-    }
-
-    function updateHeader() {
-      const { correct, wrong, answered, left, total } = getCounts();
-      document.getElementById('statCorrect').textContent = `Doğru: ${correct}`;
-      document.getElementById('statWrong').textContent = `Yanlış: ${wrong}`;
-      document.getElementById('statLeft').textContent = `Kalan: ${left}`;
-
-      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
-      document.getElementById('progressFill').style.width = `${pct}%`;
-      document.getElementById('progressText').textContent = `${answered} / ${total}`;
-
-      const retryBtn = document.getElementById('btnRetryWrong');
-      retryBtn.style.display = wrong > 0 ? 'inline-flex' : 'none';
-      if (wrong > 0) retryBtn.textContent = `Yanlışları Çöz (${wrong})`;
-
-      const sub = document.getElementById('modeSubtitle');
-      sub.textContent = state.retrySubset
-        ? `Yanlış tekrarı: ${total} soru • Sorular ve şıklar karışık`
-        : `${total} soru • Her yeniden çözümde sorular ve şıklar karışır`;
-
-      document.getElementById('btnModeSingle').classList.toggle('active', state.viewMode === 'single');
-      document.getElementById('btnModeList').classList.toggle('active', state.viewMode === 'list');
-    }
-
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function renderQuestionCard(q, index) {
-      const answered = q.selectedIdx !== null;
-      const isUserCorrect = answered && q.options[q.selectedIdx].isCorrect;
-      const correctIdx = q.options.findIndex((o) => o.isCorrect);
-      const correctLetter = LETTERS[correctIdx];
-
-      const passageHtml = q.passage ? `
-        <div class="passage-card">
-          ${q.passageTitle ? `<div class="passage-title">${escapeHtml(q.passageTitle)}</div>` : ''}
-          ${escapeHtml(q.passage)}
-        </div>
-      ` : '';
-
-      const optionsHtml = q.options.map((opt, optIdx) => {
-        const letter = LETTERS[optIdx];
-        let cls = 'option-btn';
-        let tag = '';
-
-        if (answered) {
-          if (opt.isCorrect) {
-            cls += ' is-correct';
-            tag = `<span class="opt-tag">✓ Doğru Cevap</span>`;
-          } else if (optIdx === q.selectedIdx) {
-            cls += ' is-wrong';
-            tag = `<span class="opt-tag">✕ Seçiminiz</span>`;
-          } else {
-            cls += ' is-dimmed';
-          }
-        }
-
-        return `
-          <button
-            type="button"
-            class="${cls}"
-            data-qidx="${index}"
-            data-oidx="${optIdx}"
-            ${answered ? 'disabled' : ''}
-          >
-            <span class="opt-letter">${letter}</span>
-            <span class="opt-label">${escapeHtml(opt.text)}</span>
-            ${tag}
-          </button>
-        `;
-      }).join('');
-
-      let feedbackHtml = '';
-      if (answered) {
-        feedbackHtml = `
-          <div class="feedback-box ${isUserCorrect ? 'correct' : 'wrong'}">
-            <div class="feedback-head">
-              ${isUserCorrect ? '✓ Tebrikler, doğru cevap!' : '✕ Yanlış cevap.'}
-            </div>
-            ${!isUserCorrect ? `<div class="feedback-correct-answer">Doğru cevap: ${correctLetter}) ${escapeHtml(q.options[correctIdx].text)}</div>` : ''}
-            <div>${escapeHtml(q.explanation)}</div>
-          </div>
-        `;
-      }
-
-      return `
-        <article class="question-card" id="card-${index}">
-          <div class="q-meta">
-            <span class="q-badge">Soru ${index + 1} / ${state.deck.length}</span>
-            <span class="q-orig">Belge no: #${q.id}</span>
-          </div>
-          ${passageHtml}
-          <div class="q-text">${escapeHtml(q.question)}</div>
-          <div class="options-list">
-            ${optionsHtml}
-          </div>
-          ${feedbackHtml}
-        </article>
-      `;
-    }
-
-    function renderSummaryCard() {
-      const { correct, wrong, total } = getCounts();
-      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
-      const msg =
-        pct >= 80 ? 'Harika! 80 ve üzeri puan aldınız — sınava hazırsınız.' :
-        pct >= 60 ? 'İyi durumdasınız (60–75). Yanlış yaptığınız soruların haftasını tekrar edin.' :
-        '60 altı: Gerekçeli yanıtlardaki kavramlara ve sık karıştırılan çiftlere dönün.';
-
-      return `
-        <section class="summary-card">
-          <div class="summary-title">Test Tamamlandı</div>
-          <div class="summary-score">%${pct}</div>
-          <div class="summary-sub">${msg}</div>
-          <div class="summary-grid">
-            <div class="summary-box c"><div class="num">${correct}</div><div class="lbl">Doğru</div></div>
-            <div class="summary-box w"><div class="num">${wrong}</div><div class="lbl">Yanlış</div></div>
-            <div class="summary-box"><div class="num">${total}</div><div class="lbl">Toplam</div></div>
-          </div>
-          <div class="summary-actions">
-            ${wrong > 0 ? `<button type="button" class="btn btn-primary" id="btnSummaryRetryWrong">Yanlışları Karıştır &amp; Çöz (${wrong})</button>` : ''}
-            <button type="button" class="btn ${wrong === 0 ? 'btn-primary' : ''}" id="btnSummaryRestartAll">Tüm Testi Karıştır &amp; Çöz</button>
-            <button type="button" class="btn" id="btnSummaryReview">Sorulara Göz At</button>
-          </div>
-        </section>
-      `;
-    }
-
-    function renderPalette() {
-      const dots = state.deck.map((q, i) => {
-        let cls = 'p-dot';
-        if (i === state.currentIdx && state.viewMode === 'single') cls += ' current';
-        if (q.selectedIdx !== null) {
-          cls += q.options[q.selectedIdx].isCorrect ? ' correct' : ' wrong';
-        }
-        return `<button type="button" class="${cls}" data-jump="${i}">${i + 1}</button>`;
-      }).join('');
-
-      return `
-        <div class="palette-toggle-row">
-          <button type="button" class="btn" id="btnTogglePalette">
-            ${state.paletteOpen ? 'Soru Haritasını Gizle' : 'Soru Haritasını Göster'} (${state.deck.length})
-          </button>
-          <span class="hint-text">Kısayol: A–D veya 1–4 seç • ← → geçiş</span>
-        </div>
-        <div class="palette-panel ${state.paletteOpen ? '' : 'hidden'}" id="palettePanel">
-          <div class="palette-grid">${dots}</div>
-        </div>
-      `;
-    }
-
-    function render() {
-      updateHeader();
-      const container = document.getElementById('mainContainer');
-
-      if (state.showSummary) {
-        container.innerHTML = renderSummaryCard();
-        const rw = document.getElementById('btnSummaryRetryWrong');
-        if (rw) rw.addEventListener('click', retryWrongQuestions);
-        document.getElementById('btnSummaryRestartAll').addEventListener('click', restartAll);
-        document.getElementById('btnSummaryReview').addEventListener('click', () => {
-          state.showSummary = false;
-          state.viewMode = 'list';
-          render();
-        });
-        return;
-      }
-
-      if (state.viewMode === 'single') {
-        const q = state.deck[state.currentIdx];
-        const { left } = getCounts();
-        const isFirst = state.currentIdx === 0;
-        const isLast = state.currentIdx === state.deck.length - 1;
-
-        container.innerHTML = `
-          ${renderPalette()}
-          ${renderQuestionCard(q, state.currentIdx)}
-          <div class="nav-row">
-            <button type="button" class="btn" id="btnPrev" ${isFirst ? 'disabled' : ''}>← Önceki</button>
-            ${left === 0
-              ? `<button type="button" class="btn btn-primary" id="btnFinish">Sonucu Gör</button>`
-              : `<button type="button" class="btn btn-primary" id="btnNext" ${isLast ? 'disabled' : ''}>Sonraki →</button>`
-            }
-          </div>
-        `;
-
-        document.getElementById('btnTogglePalette').addEventListener('click', () => {
-          state.paletteOpen = !state.paletteOpen;
-          render();
-        });
-
-        const prev = document.getElementById('btnPrev');
-        if (prev) prev.addEventListener('click', () => {
-          if (state.currentIdx > 0) {
-            state.currentIdx--;
-            render();
+      let answered = 0;
+      passages.forEach(p => {
+        p.questions.forEach(q => {
+          if (state.answers[q.no]) {
+            answered++;
+            if (state.answers[q.no] === q.answer) correct++;
           }
         });
+      });
+      const points = correct * 5;
+      scoreEl.textContent = `Puan: ${points} / 100`;
+      progressEl.textContent = `Cevaplanan: ${answered} / 20`;
 
-        const next = document.getElementById('btnNext');
-        if (next) next.addEventListener('click', () => {
-          if (state.currentIdx < state.deck.length - 1) {
-            state.currentIdx++;
-            render();
-          }
-        });
-
-        const fin = document.getElementById('btnFinish');
-        if (fin) fin.addEventListener('click', () => {
-          state.showSummary = true;
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          render();
-        });
+      if (answered === 20) {
+        let msg = `Sınavı tamamladınız. Toplam puanınız: ${points} / 100 (${correct} doğru, ${20 - correct} yanlış). `;
+        if (points >= 80) msg += "Hazırsınız!";
+        else if (points >= 60) msg += "Yanlış yaptığınız soruların haftasını tekrar edin.";
+        else msg += "Haftaların Kavram Kartlarına dönerek tekrar çalışın.";
+        summaryTextEl.textContent = msg;
       } else {
-        const { left } = getCounts();
-        const listHtml = state.deck.map((q, i) => renderQuestionCard(q, i)).join('');
-        container.innerHTML = `
-          ${left === 0 ? renderSummaryCard() : ''}
-          ${listHtml}
-        `;
-        if (left === 0) {
-          const rw = document.getElementById('btnSummaryRetryWrong');
-          if (rw) rw.addEventListener('click', retryWrongQuestions);
-          const ra = document.getElementById('btnSummaryRestartAll');
-          if (ra) ra.addEventListener('click', restartAll);
-          const rev = document.getElementById('btnSummaryReview');
-          if (rev) rev.style.display = 'none';
-        }
+        summaryTextEl.textContent = `Şu ana kadar ${answered} / 20 soru yanıtlandı (${points} puan). Her doğru yanıt 5 puandır; yanlış yanıt doğruyu götürmez.`;
       }
     }
 
-    function selectOption(qIdx, oIdx) {
-      const q = state.deck[qIdx];
-      if (!q || q.selectedIdx !== null) return;
-      q.selectedIdx = oIdx;
-
-      if (state.viewMode === 'list') {
-        const oldCard = document.getElementById(`card-${qIdx}`);
-        if (oldCard) {
-          const wrapper = document.createElement('div');
-          wrapper.innerHTML = renderQuestionCard(q, qIdx);
-          oldCard.replaceWith(wrapper.firstElementChild);
-        }
-        updateHeader();
-        if (getCounts().left === 0) {
-          render();
-        }
-      } else {
-        render();
-      }
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `Süre: ${m}:${s}`;
     }
 
-    function restartAll() {
-      state.retrySubset = false;
-      state.showSummary = false;
-      state.deck = buildDeck(RAW_QUESTIONS);
-      state.currentIdx = 0;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      render();
-      showToast('Sorular ve şıklar yeniden karıştırıldı!');
-    }
-
-    function retryWrongQuestions() {
-      const wrongIds = new Set(
-        state.deck
-          .filter((q) => q.selectedIdx !== null && !q.options[q.selectedIdx].isCorrect)
-          .map((q) => q.id)
-      );
-      if (wrongIds.size === 0) return;
-      const subset = RAW_QUESTIONS.filter((q) => wrongIds.has(q.id));
-      state.retrySubset = true;
-      state.showSummary = false;
-      state.deck = buildDeck(subset);
-      state.currentIdx = 0;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      render();
-      showToast(`${subset.length} yanlış soru karıştırıldı.`);
-    }
-
-    function applyTheme(dark) {
-      document.body.classList.toggle('dark', dark);
-      document.getElementById('iconSun').style.display = dark ? 'block' : 'none';
-      document.getElementById('iconMoon').style.display = dark ? 'none' : 'block';
-      try { localStorage.setItem('bgys_deneme_02_theme', dark ? 'dark' : 'light'); } catch (e) {}
-    }
-
-    document.getElementById('mainContainer').addEventListener('click', (e) => {
-      const optBtn = e.target.closest('.option-btn');
-      if (optBtn && !optBtn.disabled) {
-        const qIdx = Number(optBtn.dataset.qidx);
-        const oIdx = Number(optBtn.dataset.oidx);
-        selectOption(qIdx, oIdx);
-        return;
-      }
-
-      const jumpBtn = e.target.closest('[data-jump]');
-      if (jumpBtn) {
-        state.currentIdx = Number(jumpBtn.dataset.jump);
-        state.viewMode = 'single';
-        render();
-      }
-    });
-
-    document.getElementById('btnRestart').addEventListener('click', restartAll);
-    document.getElementById('btnRetryWrong').addEventListener('click', retryWrongQuestions);
-
-    document.getElementById('btnModeSingle').addEventListener('click', () => {
-      state.showSummary = false;
-      state.viewMode = 'single';
-      render();
-    });
-
-    document.getElementById('btnModeList').addEventListener('click', () => {
-      state.showSummary = false;
-      state.viewMode = 'list';
-      render();
-    });
-
-    document.getElementById('btnTheme').addEventListener('click', () => {
-      applyTheme(!document.body.classList.contains('dark'));
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (state.viewMode !== 'single' || state.showSummary) return;
-      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-
-      const key = e.key.toLowerCase();
-      if (key === 'arrowright') {
-        if (state.currentIdx < state.deck.length - 1) {
-          state.currentIdx++;
-          render();
+    function startTimer() {
+      if (state.timerId) clearInterval(state.timerId);
+      timerEl.textContent = formatTime(state.secondsLeft);
+      state.timerId = setInterval(() => {
+        if (state.secondsLeft > 0) {
+          state.secondsLeft--;
+          timerEl.textContent = formatTime(state.secondsLeft);
+        } else {
+          clearInterval(state.timerId);
+          timerEl.textContent = "Süre doldu!";
         }
-      } else if (key === 'arrowleft') {
-        if (state.currentIdx > 0) {
-          state.currentIdx--;
-          render();
-        }
-      } else if (['1', '2', '3', '4'].includes(key)) {
-        selectOption(state.currentIdx, Number(key) - 1);
-      } else if (['a', 'b', 'c', 'd'].includes(key)) {
-        selectOption(state.currentIdx, key.charCodeAt(0) - 97);
-      }
+      }, 1000);
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeToggleBtn.textContent = document.body.classList.contains("dark") ? "Açık Tema" : "Koyu Tema";
     });
 
-    try {
-      const saved = localStorage.getItem('bgys_deneme_02_theme');
-      if (saved === 'dark') applyTheme(true);
-    } catch (e) {}
+    resetBtn.addEventListener("click", () => {
+      state.answers = {};
+      state.secondsLeft = 40 * 60;
+      renderExam();
+      updateStats();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
 
-    state.deck = buildDeck(RAW_QUESTIONS);
-    render();
+    renderExam();
+    updateStats();
+    startTimer();
   </script>
 </body>
 </html>
