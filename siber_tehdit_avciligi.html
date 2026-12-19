@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tehdit Avcılığı ve Olay Müdahale (DFIR) — Etkileşimli Test</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --green-border: #22c55e;
+      --green-text: #14532d;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --red-border: #ef4444;
+      --red-text: #7f1d1d;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --amber-text: #78350f;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-alt: #18233c;
+      --border: #253352;
+      --border-strong: #33456b;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.18);
+      --green-border: #22c55e;
+      --green-text: #bbf7d0;
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.18);
+      --red-border: #ef4444;
+      --red-text: #fecaca;
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --amber-text: #fde68a;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: var(--text-soft);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-icon {
+      padding: 8px;
+      width: 34px;
+      height: 34px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+    }
+
+    .mode-btn {
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .stat-pill.correct {
+      background: var(--green-bg);
+      border-color: transparent;
+      color: var(--green-text);
+    }
+
+    .stat-pill.wrong {
+      background: var(--red-bg);
+      border-color: transparent;
+      color: var(--red-text);
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 120px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 12px;
+      color: var(--text-soft);
+      white-space: nowrap;
+      min-width: 58px;
+      text-align: right;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    /* Palette / navigator */
+    .palette-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hint-text {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .palette-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .palette-panel.hidden {
+      display: none;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px;
+    }
+
+    .p-dot {
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      transition: transform 0.08s ease, border-color 0.15s ease;
+    }
+
+    .p-dot:hover {
+      border-color: var(--accent);
+    }
+
+    .p-dot.current {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .p-dot.correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+
+    .p-dot.wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+
+    /* Question card */
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .q-orig {
+      font-size: 11.5px;
+      color: var(--text-soft);
+    }
+
+    .q-text {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 18px;
+      line-height: 1.58;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 14.5px;
+      line-height: 1.48;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.995);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-label {
+      flex: 1;
+      padding-top: 3px;
+    }
+
+    .opt-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    /* Answered states */
+    .option-btn.is-correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+      font-weight: 600;
+    }
+
+    .option-btn.is-correct .opt-letter {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .option-btn.is-correct .opt-tag {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .option-btn.is-wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+      font-weight: 600;
+    }
+
+    .option-btn.is-wrong .opt-letter {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    .option-btn.is-wrong .opt-tag {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .option-btn.is-dimmed {
+      opacity: 0.62;
+    }
+
+    /* Explanation box */
+    .feedback-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border-left: 4px solid var(--green);
+      background: var(--surface-alt);
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .feedback-box.wrong {
+      border-left-color: var(--red);
+    }
+
+    .feedback-head {
+      font-weight: 700;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .feedback-box.correct .feedback-head {
+      color: var(--green);
+    }
+
+    .feedback-box.wrong .feedback-head {
+      color: var(--red);
+    }
+
+    .feedback-correct-answer {
+      margin-bottom: 6px;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    /* Navigation row */
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .nav-row .btn {
+      padding: 10px 18px;
+      font-size: 14px;
+    }
+
+    /* Summary card */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .summary-score {
+      font-size: 46px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    .summary-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .summary-sub {
+      color: var(--text-soft);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 440px;
+      margin: 0 auto 22px;
+    }
+
+    .summary-box {
+      padding: 12px 8px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .summary-box .num {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .summary-box .lbl {
+      font-size: 12px;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .summary-box.c .num { color: var(--green); }
+    .summary-box.w .num { color: var(--red); }
+
+    .summary-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--surface);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .question-card {
+        padding: 16px;
+      }
+      .q-text {
+        font-size: 15.5px;
+      }
+      .option-btn {
+        padding: 11px 12px;
+        font-size: 14px;
+      }
+      .brand-title {
+        font-size: 15px;
+      }
+      .opt-tag {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">Tehdit Avcılığı &amp; DFIR Testi</div>
+            <div class="brand-sub" id="modeSubtitle">60 soru • Her yeniden çözümde sorular ve şıklar karışır</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="mode-switch" role="group" aria-label="Görünüm modu">
+            <button type="button" class="mode-btn active" id="btnModeSingle">Tek Tek</button>
+            <button type="button" class="mode-btn" id="btnModeList">Tümü</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnRestart" title="Soruların ve şıkların yerini karıştırarak baştan başla">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+              <path d="M21 3v5h-5"/>
+            </svg>
+            Yeniden Çöz
+          </button>
+          <button type="button" class="btn btn-icon" id="btnTheme" title="Koyu / Açık tema" aria-label="Tema değiştir">
+            <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-14.07 7.07 1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <span class="stat-pill correct" id="statCorrect">Doğru: 0</span>
+        <span class="stat-pill wrong" id="statWrong">Yanlış: 0</span>
+        <span class="stat-pill" id="statLeft">Kalan: 60</span>
+        <button type="button" class="btn" id="btnRetryWrong" style="display:none; padding: 3px 10px; font-size: 12px; border-radius: 999px;">
+          Yanlışları Çöz
+        </button>
+        <div class="progress-wrap">
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-text" id="progressText">0 / 60</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="mainContainer"></main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const RAW_QUESTIONS = [{"id": 1, "question": "Saldırgan, ele geçirdiği bir sistemde izlerini gizlemek amacıyla SDelete aracını kullanarak C:\\Windows\\Services\\wkstn_01 klasöründeki dosyaları üzerine yazarak (wipe) silmiştir. Analist ayrılmamış alandan bu dosyaların içeriğini kurtaramamıştır.  Dosyaların geçmişte sistemde bulunduğunu ve silinme faaliyetini destekleyen bulgular için hangi kaynaklara öncelik verilmelidir?", "options": ["USN Journal, MFT ve mevcut SDelete Prefetch kaydı", "Windows Arama dizini ve UserAssist kayıtları", "Dosya slack alanları ve ayrılmamış alan", "Tarayıcı önbelleği ve indirme geçmişi", "Dosya başlıkları ve gömülü EXIF bilgileri"], "correctIndex": 0, "explanation": "Güvenli silme sonrası USN Journal ve MFT kayıtlarında dosya değişikliklerine ilişkin izler kalabilir. Prefetch SDelete çalıştırmasını destekler; hangi dosyanın silindiğini veya işlemi kimin yaptığını tek başına kanıtlamaz. Kayıtların korunması garanti değildir."}, {"id": 2, "question": "Bir tehdit avcısı, şüpheli bir çalışanın bilgisayarında C:\\Users\\Public\\update.exe dosyasına ait Amcache.hve kaydını tespit etmiş ancak C:\\Windows\\Prefetch klasöründe bu dosyaya ait herhangi bir .pf kaydı bulamamıştır. Bu durum karşısında analistin yapması gereken en doğru değerlendirme nedir?", "options": ["Prefetch yokluğunu günlük temizleme faaliyetinin kanıtı saymak", "Amcache zamanını kesin çalıştırma zamanı olarak kabul etmek", "Amcache kaydını uygulamanın son çalıştırma sayısı olarak yorumlamak", "Geçmiş varlık bulgusunu 4688 veya Sysmon 1 ile doğrulamak", "Prefetch yokluğunu çalıştırılmama bulgusu olarak değerlendirmek"], "correctIndex": 3, "explanation": "Amcache geçmiş dosya varlığına ilişkin envanter bilgisi sağlayabilir; tek başına yürütmeyi kesinleştirmez. Prefetch devre dışı olabilir veya kayıt silinmiş olabilir. Süreç oluşturma kayıtlarıyla çalıştırma araştırılmalıdır."}, {"id": 3, "question": "Bir sunucuda yapılan adli incelemede, C:\\Windows\\Services\\narrator.exe dosyasının Sysmon Event ID 11 (File Create) kaydıyla ServiceUpdater.exe tarafından oluşturulduğu tespit edilmiştir. Saldırganın bu dosyaya narrator.exe adını vermesinin muhtemel amacı nedir?", "options": ["Dosyanın sadece NT AUTHORITY\\SYSTEM yetkisiyle çalışmasını sağlamak", "UAC (Kullanıcı Hesabı Denetimi) engelini otomatik olarak atlatmak", "Dosyanın dijital imzasını Microsoft sertifikasıyla geçerli hale getirmek", "Windows Erişilebilirlik (Accessibility) servisini otomatik olarak tetiklemek", "Sistemdeki meşru bir Windows sürecinin adını taklit ederek güvenlik analistlerinden ve araçlarından gizlenmek"], "correctIndex": 4, "explanation": "Saldırganlar bilinen meşru Windows sistem dosyalarının isimlerini (narrator.exe, svchost.exe, werfault.exe vb.) ancak standart dışı dizinlerde (C:\\Windows\\Services\\ gibi) kullanarak tespit mekanizmalarını ve insan gözünü yanıltmayı (Masquerading) hedefler. Dosya oluşturma kaydı tek başına zararlılığı veya amacı kanıtlamaz; dosya içeriği, imza ve süreç kayıtlarıyla doğrulama gerekir."}, {"id": 4, "question": "Bir sistemde 4624 (Başarılı oturum açma) kayıtları incelenirken Logon Type değerlerinin farklılık gösterdiği görülmüştür. Bir saldırganın kurum içindeki başka bir bilgisayardan Uzak Masaüstü (RDP) kullanarak hedef sisteme etkileşimli olarak bağlandığını gösteren Logon Type değeri aşağıdakilerden hangisidir?", "options": ["Logon Type 2", "Logon Type 10", "Logon Type 5", "Logon Type 3", "Logon Type 7"], "correctIndex": 1, "explanation": "Type 2 etkileşimli yerel oturum, Type 3 ağ oturumu (Network), Type 5 servis, Type 7 kilit açma, Type 10 ise uzak etkileşimli oturum (RemoteInteractive/RDP) anlamına gelir."}, {"id": 5, "question": "Bir olay müdahale uzmanı, şüpheli bir sistemden aldığı MemoryDump.mem imajını Volatility 3 ile incelemektedir. Sistemde çalışan süreçlerin ebeveyn-çocuk (parent-child) ilişkilerini hiyerarşik bir ağaç yapısında görerek anormal süreç başlatmalarını (örneğin svchost.exe altından çalışan oneetx.exe) tespit etmek isteyen analist hangi eklentiyi çalıştırmalıdır?", "options": ["windows.netscan", "windows.pstree", "windows.handles", "windows.malfind", "windows.psscan"], "correctIndex": 1, "explanation": "windows.pstree eklentisi, süreçleri PPID (Parent Process ID) ilişkilerine göre girintili bir ağaç yapısında listeleyerek meşru sistem süreçlerinin altından başlatılan şüpheli çocuk süreçleri kolayca fark etmeyi sağlar."}, {"id": 6, "question": "Analist, MemoryDump.mem imajında windows.netscan ile oneetx.exe (PID 5896) sürecine ait 77.91.124.20:80 TCP bağlantı kaydını bulmuştur. İlgili IP adresiyle bağlantılı olabilecek URL ve HTTP isteklerine ait okunabilir metin kalıntılarını hızlıca araştırmak istemektedir. Hangi yöntem uygundur?", "options": ["Strings aracıyla bellek imajındaki metinleri aramak", "windows.info ile işletim sistemi bilgilerini incelemek", "windows.filescan ile dosya nesnelerini listelemek", "windows.pslist ile oturum kimliklerini karşılaştırmak", "windows.netscan ile yerel portları yeniden listelemek"], "correctIndex": 0, "explanation": "Strings bellekteki okunabilir metinleri bulabilir. URL kalıntıları başka süreçlere veya önceki oturumlara ait olabilir; süreç belleği ve ağ kayıtlarıyla doğrulanmalıdır."}, {"id": 7, "question": "Bir kuruma yönelik hedefli saldırıda, tehdit aktörü önce LinkedIn üzerinden şirketin sistem yöneticilerini belirlemiş, ardından sahte bir fatura içeren oltalama e-postası göndermiştir. Kullanıcı eki açtığında bir makro çalışarak zararlı yükü indirmiş ve C2 sunucusuyla bağlantı kurmuştur. Cyber Kill Chain modeline göre, saldırganın oltalama e-postasını kurbanın gelen kutusuna ulaştırdığı aşama hangisidir?", "options": ["Keşif (Reconnaissance)", "İstismar (Exploitation)", "Komuta ve Kontrol (Command & Control)", "Silahlandırma (Weaponization)", "Teslimat (Delivery)"], "correctIndex": 4, "explanation": "Cyber Kill Chain modelinde hedef araştırması Reconnaissance, zararlı içeriğin hazırlanması Weaponization, hedefe ulaştırılması Delivery aşamasıdır. Exploitation ise hedefte kod çalıştırılmasını mümkün kılan istismarı ifade eder."}, {"id": 8, "question": "Bir güvenlik operasyon merkezi (SOC), web uygulamalarına yönelik SQL Injection (SQLi) ve Cross-Site Scripting (XSS) saldırılarını engellemek amacıyla ağ katmanında geleneksel bir güvenlik duvarı (Firewall) bulundurmaktadır. Ancak bu cihazın HTTP/HTTPS uygulama katmanı yüklerini (payload) inceleyemediği ve saldırıları durduramadığı görülmüştür. Kurumun bu zafiyeti kapatmak için konumlandırması gereken teknoloji hangisidir?", "options": ["SIEM (Security Information and Event Management)", "EDR (Endpoint Detection and Response)", "WAF (Web Application Firewall)", "Malware Sandbox", "SOAR (Security Orchestration, Automation and Response)"], "correctIndex": 2, "explanation": "WAF, erişebildiği HTTP/HTTPS uygulama trafiğini inceleyerek SQLi ve XSS gibi saldırıları uygun kurallarla tespit edebilir veya engelleyebilir. TLS görünürlüğü ve yapılandırma önemlidir. Güvenli yazılım geliştirme ve yama yönetiminin yerine geçmez."}, {"id": 9, "question": "SOC ekibine günde ortalama 5.000 adet oltalama (phishing) şüphesi bildirimi gelmektedir. Analistlerin her e-postadaki URL ve dosya hash'lerini VirusTotal'de sorgulaması, kullanıcı hesaplarını kontrol etmesi ve zararlı IP'leri güvenlik duvarında engellemesi saatler almaktadır. Bu tekrarlayan olay müdahale adımlarını önceden tanımlanmış iş akışları (playbook) ile otomatikleştiren platform hangisidir?", "options": ["EDR", "SOAR", "Sandbox", "VPN", "WAF"], "correctIndex": 1, "explanation": "SOAR (Güvenlik Orkestrasyonu, Otomasyonu ve Müdahalesi), farklı güvenlik araçlarını birbirine entegre ederek (orkestrasyon) tekrarlayan analiz ve müdahale süreçlerini playbook'lar aracılığıyla otomatikleştiren teknolojidir."}, {"id": 10, "question": "Kurumdaki güvenlik duvarları, sunucular, Active Directory, EDR ve veritabanlarından üretilen milyonlarca log kaydını merkezi bir noktada toplayan, normalize eden, korelasyon kuralları ile tehdit tespiti yapan ve yasal, düzenleyici ve standart kaynaklı log yönetimi gereksinimlerini destekleyen temel sistem hangisidir?", "options": ["Malware Sandbox", "WAF", "SOAR", "SIEM", "EDR"], "correctIndex": 3, "explanation": "SIEM farklı kaynaklardan log toplar, normalize eder, sorgular ve korelasyon ile uyarı üretebilir. Saklama ve denetim gereksinimlerini destekler ancak tek başına mevzuat veya standart uyumu sağlamaz."}, {"id": 11, "question": "Bir olay incelemesinde, dev01 makinesinde 172.16.6.11 IP adresinden wacsvc kullanıcısı ile başarılı RDP oturumu (4624 Type 10) açıldığı tespit edilmiştir. Hemen ardından bu oturumda systeminfo.exe, tasklist.exe /v, netstat -nao, net user ve net localgroup administrators komutlarının arka arkaya çalıştırıldığı görülmüştür. MITRE ATT&CK çerçevesinde saldırganın bu aşamadaki temel amacı nedir?", "options": ["Yatay hareket (Lateral Movement)", "Veri sızdırma (Exfiltration)", "Kimlik bilgisi erişimi (Credential Access)", "Sistem ve ağ keşfi (Discovery)", "Ayrıcalık yükseltme (Privilege Escalation)"], "correctIndex": 3, "explanation": "systeminfo, tasklist, netstat ve net komutları, sisteme yeni sızan bir saldırganın bulunduğu ortamı, ağ yapısını ve yetki durumunu anlamak için gerçekleştirdiği yerel sistem ve ağ keşfi (Discovery) faaliyetleridir."}, {"id": 12, "question": "Kurumun SIEM lisansı ve olay işleme kapasitesi sınırlıdır. İstemci bilgisayarların tamamında süreç, dosya ve ağ bağlantısı telemetrisi sağlayan EDR ajanları bulunmaktadır. Kurumun güvenlik görünürlüğünü mümkün olduğunca koruyarak SIEM kaynaklarını verimli kullanabilmesi için hangi log toplama stratejisi daha uygundur?", "options": ["Kritik sunucu logları, istemci EDR ve seçilmiş güvenlik loglarını toplamak", "Firewall ve EDR loglarını merkezi, sunucu loglarını yerel tutmak", "Tüm kaynaklardan ham logları ayrım yapmadan SIEM’e aktarmak", "Sunuculardan yalnızca EDR alarmlarını merkezi olarak toplamak", "Sunucu System loglarını ve tüm istemci loglarını toplamak"], "correctIndex": 0, "explanation": "Kritik sunucu güvenlik ve uygulama logları ile istemci EDR telemetrisi ve tamamlayıcı Windows olay kayıtları, tespit ihtiyaçlarına göre seçilmelidir. Ağ ve kimlik kaynakları da planlanmalı; EDR kapsamı, saklama ve EPS kapasitesi doğrulanmalıdır."}, {"id": 13, "question": "Bir EDR sistemi şu süreç zincirini şüpheli olarak işaretlemiştir. \nWINWORD.EXE → powershell.exe → rundll32.exe\nAğ olayı: rundll32.exe → 203.0.113.20:443\nİlk incelemede hangi bilgiler daha fazla analitik değer taşır?", "options": ["Komut satırları, yüklenen DLL’ler ve ağ hedefleri", "Oturum süreleri ve toplam çalıştırma sayıları", "Dosya sürümleri ve sertifika geçerlilik süreleri", "Dosya oluşturma zamanları ve kurulum tarihleri", "Süreç bellek kullanımı ve iş parçacığı sayıları"], "correctIndex": 0, "explanation": "Komut satırı ve yüklenen DLL’ler meşru araçların kullanım bağlamını, ağ hedefi ise iletişim davranışını açıklamaya yardımcı olur. Ağ bağlantısı bir alt süreç değil, sürece bağlı bir olaydır."}, {"id": 14, "question": "Bir kurumda gerçekleştirilen olay müdahale faaliyeti sırasında zararlı bir yazılım tespit edilmiştir. Zararlı yazılımın farklı sistemlerde farklı dosya isimleriyle bulunabileceği ve hash değerlerinin değişebileceği değerlendirilmektedir. Ancak dosya içerisinde kullanılan bazı karakter dizilerinin değişmediği belirlenmiştir.\nOlay müdahale uzmanının diğer sistemlerde aynı zararlı yazılım ailesine ait dosyaları araştırmak için hangi yöntemi kullanması daha uygundur?", "options": ["Prefetch kayıtları üzerinden dosya isimlerini araştırmak", "YARA kuralı ile dosya içeriklerini taramak", "IOC listesi ile bilinen SHA-256 değerlerini araştırmak", "Suricata kuralı ile ağ paketlerini incelemek", "Sigma kuralı ile süreç oluşturma kayıtlarını taramak"], "correctIndex": 1, "explanation": "YARA, dosya isimleri veya hash değerleri değişse bile ortak içerik özellikleri üzerinden eşleşme sağlayabilir. Ancak oluşturulan kuralın zararlı yazılım ailesini ayırt edebilecek karakteristik özellikler içermesi gerekir."}, {"id": 15, "question": "Bir sunucunun saldırgan tarafından ele geçirildiği değerlendirilmektedir. Sunucu üzerinde kritik hizmetler çalışmakta ve şüpheli bir süreç harici bir IP adresiyle iletişim kurmaktadır.\nOlay müdahale ekibi hem saldırının ilerlemesini engellemek hem de uçucu delilleri korumak istemektedir.\nHangi yaklaşım daha uygundur?", "options": ["Riski değerlendirerek ağ izolasyonu uygulamak ve uçucu delilleri toplamak", "Önce tam disk imajını almak, ardından ağ bağlantılarını incelemek", "Şüpheli süreci sonlandırarak ardından bellek imajı almak", "Sunucuyu yeniden başlatarak başlangıç süreçlerini incelemek", "Ağ bağlantısı devam ederken yalnızca antivirüs taraması yapmak"], "correctIndex": 0, "explanation": "Devam eden zararı sınırlarken kritik hizmet etkisi değerlendirilir. Uygun izolasyon ve mümkünse sistemi kapatmadan uçucu delil toplama planlanır; kesin sıra olayın riskine göre belirlenir."}, {"id": 16, "question": "Bir kurumda 60 bilgisayarın aynı saldırıdan etkilenmiş olabileceği değerlendirilmektedir. Olay müdahale ekibinin depolama kapasitesi ve inceleme süresi sınırlıdır. İlk aşamada saldırının kapsamı belirlenmek istenmektedir. Hangi veri toplama stratejisi daha uygundur?", "options": ["Rastgele seçilen beş bilgisayarın tam disk imajını almak", "Yalnızca antivirüs taramasında uyarı üreten bilgisayarları incelemek", "Bütün bilgisayarlardan yalnızca bellek imajı almak", "Sadece etki alanı denetleyicisinin disk imajını almak", "Öncelikli artefaktları hedefli toplamak ve sonuçlara göre kapsamı genişletmek"], "correctIndex": 4, "explanation": "Hedefli toplama (triage), MFT, Prefetch, Registry ve olay kayıtları gibi öncelikli artefaktları hızlıca edinerek kapsamı belirlemeyi sağlar. Bulgulara göre tam disk veya bellek imajı alınabilir."}, {"id": 17, "question": "Bir olay müdahale uzmanı, kurumun kritik sunucusundan elde ettiği bellek imajını harici bir yapay zekâ hizmetine yükleyerek analiz etmek istemektedir. Bu işlem öncesinde hangi husus öncelikli olarak değerlendirilmelidir?", "options": ["Hizmetin desteklediği maksimum dosya boyutu", "Yapay zekâ modelinin Windows artefaktlarına ilişkin bilgisi", "Hizmetin desteklediği raporlama biçimleri", "Verinin hassasiyeti ve kurum dışına aktarım yetkisi", "Analiz sonuçlarının hazırlanma süresi"], "correctIndex": 3, "explanation": "Bellek imajları kimlik bilgileri, oturum verileri ve kurumsal sırlar içerebilir. Kurum dışına aktarım yetkisi, veri sınıflandırması ve hizmetin veri işleme koşulları öncelikle değerlendirilmelidir."}, {"id": 18, "question": "Bir saldırganın bilgisayardaki EDR ajanını devre dışı bıraktığı ve ardından bazı dosyaları sildiği belirlenmiştir. EDR loglarında oluşan boşluğun telafi edilmesi için hangi yaklaşım en uygundur?", "options": ["Yalnızca merkezi güvenlik duvarı kayıtlarını incelemek", "EDR ajanını yeniden kurarak geçmiş olayları sorgulamak", "Disk artefaktları, merkezi olay kayıtları ve ağ verilerini ilişkilendirmek", "Aynı işletim sistemine sahip başka bilgisayarların EDR kayıtlarını incelemek", "Antivirüs taraması yaparak mevcut zararlı dosyaları belirlemek"], "correctIndex": 2, "explanation": "EDR telemetrisindeki boşluk, saldırının durduğu anlamına gelmez. Merkezi olay kayıtları, ağ trafiği ve disk artefaktları bağımsız kaynaklar olarak kullanılmalıdır."}, {"id": 19, "question": "Bir tehdit avcılığı faaliyetinde saldırganın kullanabileceği bilinen zararlı yazılım hash değerleri araştırılmış ancak herhangi bir eşleşme bulunamamıştır. Buna karşılık bazı istemcilerde PowerShell süreçlerinin olağan dışı üst süreçler tarafından başlatıldığı görülmüştür.Tehdit avcılığı uzmanının sonraki adımı ne olmalıdır?", "options": ["PowerShell süreçlerinin çalıştırılma sıklığına göre sistemleri sınıflandırmak", "Antivirüs tespit geçmişini inceleyerek hipotezi sonuçlandırmak", "Süreç ilişkileri ve komut satırları üzerinden davranış temelli araştırma yapmak", "PowerShell dosyalarının dijital imzalarını kontrol etmek", "Hash listesini güncelleyerek aynı sorgulamayı tekrarlamak"], "correctIndex": 2, "explanation": "Bilinen hash eşleşmesi bulunmaması saldırı yokluğu anlamına gelmez. Olağan dışı süreç ilişkileri ve komut satırları davranış temelli avcılık için daha anlamlı başlangıç noktalarıdır."}, {"id": 20, "question": "Bir olay müdahale uzmanı, incelenen bilgisayarın fiziksel diskinin tamamı yerine yalnızca C: biriminde bulunan ve dosya sistemi üzerinden erişilebilen tüm erişilebilir dosya ve dizinlerin adli kopyasını almak istemektedir. Bu amaçla hangi adli veri toplama yöntemi kullanılmalıdır?", "options": ["Fiziksel veri toplama (Physical Acquisition)", "Dosya oyma (File Carving)", "Hedefli artefakt toplama (Targeted Acquisition)", "Bellek imajı alma (Memory Acquisition)", "Mantıksal veri toplama (Logical Acquisition)"], "correctIndex": 4, "explanation": "Mantıksal veri toplama, dosya sistemi üzerinden erişilebilen verilerin elde edilmesini sağlar. Fiziksel veri toplama ise ayrılmamış alanlar dâhil olmak üzere depolama ortamının adreslenebilir sektörlerinin kopyalanmasını amaçlar."}, {"id": 21, "question": "Bir olay müdahale uzmanı, saldırıya uğradığı değerlendirilen ve hâlen çalışmakta olan bir Windows bilgisayarı incelemektedir. Sistemde şüpheli süreçler ve aktif ağ bağlantıları bulunmaktadır. Devam eden zararın kontrol altına alındığı varsayıldığında, delil kaybını en aza indirmek için öncelikle hangi veriler toplanmalıdır?", "options": ["Windows olay kayıtları", "NTFS dosya sistemi artefaktları", "Kullanıcı profili ve tarayıcı verileri", "Windows Registry dosyaları", "Uçucu bellek ve aktif ağ bağlantısı bilgileri"], "correctIndex": 4, "explanation": "Adli veri toplama sırasında uçuculuk sırası dikkate alınmalıdır. RAM içerisindeki süreçler, ağ bağlantıları ve oturum bilgileri sistem kapatıldığında veya yeniden başlatıldığında kaybolabilir. Bununla birlikte devam eden saldırının etkisi ve müdahalenin operasyonel gereklilikleri de değerlendirilmelidir."}, {"id": 22, "question": "Bir olay müdahale uzmanı, zararlı yazılımın herhangi bir Windows servisi veya zamanlanmış görev oluşturmadan, kullanıcı her oturum açtığında otomatik olarak çalışacak şekilde yapılandırıldığını değerlendirmektedir.\nBu hipotezin araştırılması için aşağıdaki Registry anahtarlarından hangisine öncelik verilmelidir?", "options": ["HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist", "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run", "HKLM\\SYSTEM\\CurrentControlSet\\Services", "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList", "HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager"], "correctIndex": 1, "explanation": "Run anahtarları, kullanıcı oturum açtığında uygulamaların otomatik olarak çalıştırılmasını sağlayabilir. Saldırganlar bu mekanizmayı kalıcılık sağlamak amacıyla kötüye kullanabilir. RunOnce anahtarları ise normal koşullarda bir defalık çalıştırma amacıyla kullanılır."}, {"id": 23, "question": "Bir olay müdahale ekibi; etki alanı denetleyicisi, dosya sunucusu ve istemci bilgisayarlardan elde edilen adli bilişim artefaktlarını incelemektedir. Saldırganın farklı sistemlerde gerçekleştirdiği faaliyetlerin kronolojik sırasının belirlenmesi ve bu faaliyetler arasındaki ilişkilerin ortaya çıkarılması için hangi analiz yöntemi kullanılmalıdır?", "options": ["Dosya imzası analizi (File Signature Analysis)", "Statik zararlı yazılım analizi (Static Malware Analysis)", "Bellek analizi (Memory Analysis)", "Dosya bütünlüğü analizi (File Integrity Analysis)", "Zaman çizelgesi analizi (Timeline Analysis)"], "correctIndex": 4, "explanation": "Timeline Analysis, farklı sistemlerden ve delil kaynaklarından elde edilen zaman bilgilerinin ortak bir zaman çizelgesinde birleştirilmesini sağlar. Bu işlem sırasında saat dilimleri ve sistem saatleri arasındaki farklılıklar dikkate alınmalıdır."}, {"id": 24, "question": "Bir adli bilişim uzmanı, incelemek üzere teslim aldığı fiziksel diskin içeriğinin inceleme sırasında değiştirilmesini önlemek istemektedir. Bu amaçla hangi araç kullanılmalıdır?", "options": ["File Carving Tool", "Disk Management Tool", "Write Blocker", "Hash Calculator", "Hex Editor"], "correctIndex": 2, "explanation": "Write Blocker, delil niteliğindeki depolama ortamına yazma işlemlerini engelleyerek orijinal verinin korunmasını sağlar."}, {"id": 25, "question": "Bir olay müdahale uzmanı, elde ettiği disk imajının başka bir analiz uzmanına teslim edilmesinden önce SHA-256 değerini hesaplamış ve kayıt altına almıştır. Bu işlemin temel amacı nedir?", "options": ["Silinmiş dosyaların tespit edilebilmesi", "Zararlı dosyaların sınıflandırılabilmesi", "Dosya sahipliğinin belirlenebilmesi", "Delil bütünlüğünün sonradan doğrulanabilmesi", "Şifrelenmiş verilerin çözülebilmesi"], "correctIndex": 3, "explanation": "Hash değerleri, delilin elde edilmesinden sonra değişikliğe uğrayıp uğramadığının doğrulanmasında kullanılır."}, {"id": 26, "question": "Bir çalışan, bilgisayarındaki bazı dosyaları silmiş ve geri dönüşüm kutusunu boşaltmıştır. Adli bilişim uzmanı, dosya sistemi tarafından artık kullanılmayan disk alanlarını da incelemek istemektedir. Hangi veri toplama yöntemi tercih edilmelidir?", "options": ["Bellek imajı alma", "Mantıksal imaj alma", "Fiziksel imaj alma", "Hedefli artefakt toplama", "Kullanıcı profili yedekleme"], "correctIndex": 2, "explanation": "Fiziksel imaj, depolama ortamının adreslenebilir sektörlerini ve ayrılmamış alanlarını (Unallocated Space) kapsar. Silinmiş dosya içeriklerinin kurtarılmasına imkân sağlayabilir."}, {"id": 27, "question": "Bir adli bilişim uzmanı, dosya sisteminin zarar gördüğü bir disk imajından JPEG ve PDF dosyalarını kurtarmak istemektedir. Dosya isimleri ve dizin bilgilerine erişilememektedir.Hangi yöntem bu inceleme için daha uygundur?", "options": ["Registry Analysis", "Hash Matching", "Timeline Analysis", "File Carving", "String Extraction"], "correctIndex": 3, "explanation": "File Carving, dosya sistemi metadata bilgileri olmadan dosya imzaları ve yapısal özellikler üzerinden içerik kurtarmayı amaçlar. Parçalanma veya üzerine yazılma kurtarmayı sınırlayabilir."}, {"id": 28, "question": "Bir kurum, olası siber güvenlik olaylarına karşı müdahale ekibini oluşturmuş, müdahale prosedürlerini belirlemiş, gerekli analiz araçlarını temin etmiş ve düzenli tatbikatlar gerçekleştirmeye başlamıştır. Bu faaliyetler olay müdahalenin hangi aşaması kapsamında değerlendirilir?", "options": ["Kurtarma (Recovery)", "Tespit ve Tanımlama (Identification)", "Ortadan Kaldırma (Eradication)", "Hazırlık (Preparation)", "Sınırlandırma (Containment)"], "correctIndex": 3, "explanation": "Hazırlık aşaması, siber güvenlik olayları meydana gelmeden önce gerekli personel, teknoloji, prosedür ve müdahale kabiliyetlerinin oluşturulmasını kapsar."}, {"id": 29, "question": "Bir SOC analisti, SIEM tarafından üretilen şüpheli PowerShell alarmını incelemektedir. Analist, ilgili süreçleri, ağ bağlantılarını ve kullanıcı faaliyetlerini araştırarak gerçek bir siber güvenlik olayının meydana gelip gelmediğini belirlemeye çalışmaktadır. Analistin gerçekleştirdiği faaliyet olay müdahalenin hangi aşamasına karşılık gelmektedir?", "options": ["Ortadan Kaldırma (Eradication)", "Tespit ve Tanımlama (Identification)", "Çıkarılan Dersler (Lessons Learned)", "Sınırlandırma (Containment)", "Hazırlık (Preparation)"], "correctIndex": 1, "explanation": "Tespit ve tanımlama aşamasında güvenlik uyarıları incelenir, olayın gerçekliği doğrulanır ve kapsamı belirlenmeye çalışılır."}, {"id": 30, "question": "Bir bilgisayarda tespit edilen zararlı yazılımın ağ bağlantısı kesilmiş ve saldırının diğer sistemlere yayılması engellenmiştir. Ardından olay müdahale ekibi zararlı dosyaları, saldırgana ait zamanlanmış görevleri ve Registry üzerinde oluşturulan kalıcılık mekanizmalarını sistemden kaldırmıştır. Ağ izolasyonu sonrasında zararlı dosyaların ve kalıcılık mekanizmalarının kaldırılması olay müdahalenin hangi aşamasına karşılık gelmektedir?", "options": ["Ortadan Kaldırma (Eradication)", "Tespit ve Tanımlama (Identification)", "Sınırlandırma (Containment)", "Çıkarılan Dersler (Lessons Learned)", "Kurtarma (Recovery)"], "correctIndex": 0, "explanation": "Ortadan kaldırma aşaması, zararlı yazılımların, saldırganın oluşturduğu kalıcılık mekanizmalarının ve yetkisiz erişime imkân sağlayan unsurların giderilmesini kapsar."}, {"id": 31, "question": "Bir siber güvenlik olayı tamamlandıktan sonra müdahale ekibi, saldırının neden daha erken tespit edilemediğini, müdahale sırasında karşılaşılan sorunları ve mevcut güvenlik altyapısındaki eksiklikleri değerlendirmiştir. Elde edilen sonuçlar doğrultusunda güvenlik politikalarının ve müdahale prosedürlerinin güncellenmesine karar verilmiştir. Bu faaliyetler olay müdahalenin hangi aşamasıyla ilişkilidir?", "options": ["Hazırlık (Preparation)", "Çıkarılan Dersler (Lessons Learned)", "Kurtarma (Recovery)", "Ortadan Kaldırma (Eradication)", "Tespit ve Tanımlama (Identification)"], "correctIndex": 1, "explanation": "Çıkarılan dersler aşamasında tamamlanan olay müdahale faaliyeti değerlendirilerek gelecekte benzer olayların önlenmesi, daha erken tespit edilmesi ve müdahale kabiliyetinin geliştirilmesi amaçlanır."}, {"id": 32, "question": "SRUM analizinde aynı kullanıcı bağlamında rclone.exe için 850 MB gönderilen ve 1 MB alınan ağ verisi kaydedilmiştir. Bu bulgu hangi çıkarımı doğrudan destekler?", "options": ["Bulut depolama hesabının kimliği", "Aktarılan arşivin adı ve kaynak dizini", "Rclone ile ilişkili gönderilen ağ verisi miktarı", "Harici sunucunun IP adresi ve portu", "Dosya aktarımının kesin başlangıç saniyesi"], "correctIndex": 2, "explanation": "SRUM uygulama ve kullanıcı bağlamında toplulaştırılmış ağ kullanım miktarlarını sağlayabilir. Hedef IP, dosya içeriği ve kesin bağlantı zamanı için başka kaynaklar gerekir."}, {"id": 33, "question": "Volatility windows.psscan çıktısında bulunan bir süreç windows.pslist çıktısında yer almamaktadır. Hangi değerlendirme daha uygundur?", "options": ["Süreç kesin olarak çekirdek tarafından oluşturulmuştur.", "Süreç dosyasının diskten silindiği doğrulanmıştır.", "Süreç sonlanmış veya gizlenmiş olabilir; doğrulama gerekir.", "Süreç kesinlikle rootkit tarafından gizlenmiştir.", "Süreç yalnızca 32 bit uyumluluk katmanında çalışmıştır."], "correctIndex": 2, "explanation": "Psscan bellek taramasıyla sonlandırılmış süreçlere ait kalıntıları da bulabilir. Farkın nedeni ek süreç, zaman ve bellek bulgularıyla araştırılmalıdır."}, {"id": 34, "question": "windows.pstree çıktısında Office altında powershell.exe görünüyor. Hangi ek inceleme en değerlidir?", "options": ["Tüm Office dosyalarını silmek", "Yalnızca RAM hash'ine bakmak", "Sadece PID'nin çift olup olmadığına bakmak", "Komut satırı, süreç zamanları, ağ bağlantıları ve ilgili disk/log kanıtlarını incelemek", "Office süreçlerini her durumda zararlı saymak"], "correctIndex": 3, "explanation": "Office uygulamalarının komut satırı, ağ bağlantıları ve ikincil artefaktlar birlikte değerlendirilmelidir"}, {"id": 35, "question": "Fidye yazılımı saldırısının ardından sistemler temizlenmiş, güvenilir yedeklerden geri yüklenmiş ve güvenlik kontrollerinden sonra hizmete alınmıştır. SANS PICERL modelinde hizmetlerin yeniden açılması hangi aşamadır?", "options": ["Kurtarma (Recovery)", "Sınırlandırma (Containment)", "Ortadan Kaldırma (Eradication)", "Hazırlık (Preparation)", "Tespit ve Tanımlama (Identification)"], "correctIndex": 0, "explanation": "Recovery, güvenli biçimde hizmete dönüşü, işlevlerin doğrulanmasını ve yeniden saldırı belirtilerinin izlenmesini kapsar."}, {"id": 36, "question": "Bir olay müdahale uzmanı, şüpheli bir Windows bilgisayarında update.exe dosyasına ait Prefetch kaydını incelemiştir. İlgili kayıtta uygulamanın çalıştırılma zamanları ve çalıştırılma sayısı bilgileri bulunmaktadır. Ancak dosyanın kendisine disk üzerinde ulaşılamamıştır. Bu bulgular doğrultusunda analistin yapabileceği en doğru değerlendirme hangisidir?", "options": ["Uygulamanın hangi kullanıcı tarafından çalıştırıldığı kesin olarak belirlenmiştir.", "Uygulamanın zararlı yazılım olduğu doğrulanmıştır.", "Uygulamanın çalıştırılması sırasında kullanılan tüm komut satırı parametreleri belirlenmiştir.", "Uygulamanın geçmişte çalıştırıldığına ilişkin bulgu elde edilmiştir.", "Uygulamanın sistemden hangi yöntemle silindiği belirlenmiştir."], "correctIndex": 3, "explanation": "Prefetch, uygulamanın geçmişte çalıştırıldığını destekleyen zaman ve çalıştırma sayısı bilgileri sağlayabilir. Tek başına kullanıcı kimliğini, komut satırını veya dosyanın zararlı olduğunu kanıtlamaz."}, {"id": 37, "question": "Bir SOC analisti, kurum içerisindeki bir bilgisayarda şüpheli bir süreç tarafından oluşturulan dosyaları ve gerçekleştirilen ağ bağlantılarını araştırmaktadır. Windows Sysmon kayıtları üzerinden bu faaliyetlerin incelenmesi için hangi Event ID değerlerine öncelik verilmelidir?", "options": ["Event ID 1, 5 ve 7", "Event ID 1, 3 ve 11", "Event ID 3, 5 ve 22", "Event ID 7, 11 ve 13", "Event ID 1, 12 ve 13"], "correctIndex": 1, "explanation": "Sysmon Event ID 1 süreç oluşturma, 3 ağ bağlantısı ve 11 dosya oluşturma olaylarını kaydeder. İlgili kayıtların bulunması Sysmon yapılandırmasına bağlıdır."}, {"id": 38, "question": "Bir olay müdahale uzmanı, saldırganın sistemden sildiği bir dosyaya ilişkin NTFS artefaktlarını incelemektedir. Dosyanın geçmişte hangi isimle bulunduğunu, hangi dizinde yer aldığını ve dosya sistemi üzerinde gerçekleştirilen yeniden adlandırma veya silme faaliyetlerini araştırmak istemektedir. Hangi artefaktların birlikte incelenmesi daha uygundur?", "options": ["SRUM ve Amcache", "Prefetch ve UserAssist", "Browser History ve Jump Lists", "Shimcache ve Windows Security Logs", "MFT ve USN Journal"], "correctIndex": 4, "explanation": "MFT dosya ve dizin metadata bilgilerini, USN Journal ise dosya sistemi değişikliklerine ilişkin kayıtları içerebilir. Bu kaynaklar geçmiş dosya varlığı ve yeniden adlandırma veya silme faaliyetlerini destekleyebilir."}, {"id": 39, "question": "Bir kurumun güvenlik operasyon merkezinde, aynı kullanıcı hesabına ilişkin kısa süre içerisinde çok sayıda başarısız oturum açma kaydı ve ardından başarılı bir oturum açma kaydı tespit edilmiştir. Analistin bu faaliyetin bir parola tahmin saldırısıyla ilişkili olup olmadığını değerlendirmek için öncelikle hangi yaklaşımı benimsemesi gerekir?", "options": ["Başarısız ve başarılı oturum kayıtlarını kaynak IP, kullanıcı hesabı, oturum türü ve zaman bilgileri üzerinden ilişkilendirmek", "Kullanıcı hesabının oluşturulma tarihini ve parola politikasını incelemek", "Başarılı oturum açma kaydını tek başına saldırının kanıtı olarak değerlendirmek", "Yalnızca başarısız oturum açma kayıtlarının toplam sayısını incelemek", "Kullanıcının bilgisayarındaki çalıştırılabilir dosyaların hash değerlerini karşılaştırmak"], "correctIndex": 0, "explanation": "Başarısız ve başarılı oturumların bağlam içinde ilişkilendirilmesi, şüpheli kimlik doğrulama örüntüsünün değerlendirilmesini sağlar. Başarısız girişler tek başına saldırının gerçekleştiğini kanıtlamaz."}, {"id": 40, "question": "Bir tehdit avcılığı uzmanı, Windows sistemlerinde belirli üst süreçler tarafından başlatılan şüpheli PowerShell faaliyetlerini tespit etmek istemektedir. Hazırlanacak tespit kuralının farklı SIEM platformlarına uyarlanabilmesi hedeflenmektedir. Bu amaçla hangi yöntem daha uygundur?", "options": ["YARA kuralı hazırlamak", "Zararlı dosyalara ait hash listesi oluşturmak", "Sigma kuralı hazırlamak", "Dosya imzası analizi gerçekleştirmek", "Suricata kuralı hazırlamak"], "correctIndex": 2, "explanation": "Sigma, olay kayıtları üzerinden davranış temelli tespit mantığını platformdan bağımsız biçimde ifade eder. Kurallar uygun alan eşleştirmeleri ve dönüştürücülerle farklı SIEM sistemlerine uyarlanabilir."}, {"id": 41, "question": "Bir olay müdahale uzmanı, kurum içerisindeki bir bilgisayarın harici bir sunucuyla şifreli HTTPS bağlantısı üzerinden iletişim kurduğunu tespit etmiştir. Zeek kayıtlarında bağlantının kaynak ve hedef IP adresleri, süresi ve aktarılan veri miktarı bulunmaktadır. Ancak analist, bağlantı sırasında aktarılan dosyanın içeriğini belirleyememiştir. Bu durum karşısında yapılabilecek en doğru değerlendirme hangisidir?", "options": ["Aktarılan veri miktarı kullanılarak dosyanın içeriği belirlenebilir.", "HTTPS bağlantısı olması nedeniyle ağ kayıtlarının analitik değeri bulunmamaktadır.", "Ağ metaverileri iletişimi destekler ancak dosya içeriğinin belirlenmesi için ek deliller gereklidir.", "Bağlantının süresi kullanılarak aktarılan dosyanın adı belirlenebilir.", "Şifreli bağlantı kullanılması veri sızıntısının gerçekleştiğini doğrular."], "correctIndex": 2, "explanation": "Zeek bağlantı metaverileri iletişimin miktarı, yönü ve süresi hakkında bilgi sağlayabilir. Şifreli içerik veya aktarılan dosyanın kimliği ise bu bilgilerden tek başına belirlenemez."}, {"id": 42, "question": "Bir kurumda meydana gelen siber güvenlik olayında, 120 bilgisayardan belirli Windows artefaktlarının uzaktan ve merkezi olarak toplanması gerekmektedir. Olay müdahale ekibi, tüm bilgisayarların fiziksel disk imajlarını almak yerine öncelikli artefaktları toplamak istemektedir. Bu amaçla aşağıdaki araçlardan hangisinin kullanılması daha uygundur?", "options": ["Velociraptor", "Volatility", "Wireshark", "PhotoRec", "PEStudio"], "correctIndex": 0, "explanation": "Velociraptor, yetkili uç noktalardan merkezi olarak hedefli artefakt toplama ve olay müdahale araştırmaları gerçekleştirme imkânı sağlar. Böylece kapsam belirleme aşamasında zaman ve depolama kaynakları verimli kullanılabilir."}, {"id": 43, "question": "Bir olay müdahale uzmanı, şüpheli bir e-posta ekinin kullanıcı tarafından indirilip indirilmediğini ve dosyanın daha sonra çalıştırılıp çalıştırılmadığını araştırmaktadır. Bu iki faaliyetin ayrı ayrı değerlendirilmesi için hangi veri kaynaklarının birlikte incelenmesi daha uygundur?", "options": ["SRUM ve Windows servis kayıtları", "Windows Security 4624 kayıtları ve DNS kayıtları", "MFT ve Windows Update kayıtları", "Tarayıcı indirme geçmişi ve mevcut Prefetch veya süreç oluşturma kayıtları", "Amcache ve güvenlik duvarı yapılandırma kayıtları"], "correctIndex": 3, "explanation": "Tarayıcı indirme geçmişi, ek web posta üzerinden indirildiyse indirmeyi; Prefetch veya süreç oluşturma kayıtları çalıştırılmayı destekleyebilir. Masaüstü e-posta istemcileri için ilgili istemci kayıtları da incelenmelidir."}, {"id": 44, "question": "Bir Windows bilgisayarından alınan bellek imajında aşağıdaki süreç ilişkisi tespit edilmiştir:\nexplorer.exe\n └── WINWORD.EXE\n      └── powershell.exe\n           └── rundll32.exe\nBu süreç zincirinin zararlı bir faaliyetle ilişkili olup olmadığının değerlendirilmesi için analistin öncelikle hangi işlemi gerçekleştirmesi gerekir?", "options": ["Süreçlerin yalnızca dijital imzalarını kontrol etmek", "Süreçlerin komut satırlarını, çalıştırılma zamanlarını ve ağ bağlantılarını incelemek", "Bellek imajının hash değerini bilinen zararlı yazılım hash değerleriyle karşılaştırmak", "Süreçlerin yalnızca PID değerlerini karşılaştırmak", "Tüm Microsoft imzalı süreçleri inceleme kapsamı dışında bırakmak"], "correctIndex": 1, "explanation": "Süreç zinciri şüpheli bir davranışı gösterebilir ancak tek başına zararlılık kanıtı değildir. Komut satırları, süreç zamanları ve ağ bağlantıları olayın bağlamını değerlendirmeye yardımcı olur."}, {"id": 45, "question": "Bir olay müdahale uzmanı, disk imajında bulunan bir çalıştırılabilir dosyanın zararlı olup olmadığını araştırmaktadır. Dosyanın SHA-256 değeri bilinen zararlı yazılım veri tabanlarında herhangi bir eşleşme üretmemiştir. Bu durumda hangi değerlendirme daha doğrudur?", "options": ["Dosyanın güvenilir olduğu doğrulanmıştır.", "Dosyanın daha önce hiçbir sistemde çalıştırılmadığı belirlenmiştir.", "Dosyanın dijital imzasının geçerli olduğu anlaşılmıştır.", "Dosyanın ağ bağlantısı kurmadığı doğrulanmıştır.", "Hash eşleşmesinin bulunmaması dosyanın zararlı olma ihtimalini ortadan kaldırmaz."], "correctIndex": 4, "explanation": "Hash eşleşmesi yalnızca bilinen örneklerle karşılaştırma sağlar. Dosyanın zararlılığına ilişkin değerlendirme ek statik ve güvenli dinamik analiz bulgularıyla desteklenmelidir."}, {"id": 46, "question": "Bir kurumun güvenlik operasyon merkezi, uç noktalardaki süreç faaliyetlerini, e-posta güvenlik olaylarını, ağ bağlantılarını ve kimlik doğrulama olaylarını birbiriyle ilişkilendirerek saldırının farklı aşamalarını bütünleşik olarak tespit etmek ve müdahale etmek istemektedir. Bu ihtiyacı karşılamak üzere tasarlanmış güvenlik teknolojisi hangisidir?", "options": ["WAF", "XDR", "EDR", "IDS", "Malware Sandbox"], "correctIndex": 1, "explanation": "XDR (Extended Detection and Response), farklı güvenlik katmanlarından gelen telemetriyi bütünleştirerek tespit ve müdahale kabiliyetlerini genişletir. Kapsam kullanılan ürün ve entegrasyonlara bağlıdır."}, {"id": 47, "question": "Bir olay müdahale uzmanı, şüpheli bir Windows bilgisayarında saldırganın zamanlanmış görevler aracılığıyla kalıcılık sağlamış olabileceğini değerlendirmektedir. Bu hipotezin araştırılması için hangi veri kaynaklarına öncelik verilmelidir?", "options": ["Security 4624 kayıtları ve SRUM", "Prefetch ve tarayıcı geçmişi", "Windows servis kayıtları ve Amcache", "Security 4698 kayıtları, Task Scheduler olay kayıtları ve görev tanımları", "DNS kayıtları ve Windows Firewall kayıtları"], "correctIndex": 3, "explanation": "Security 4698 zamanlanmış görev oluşturmayı kaydedebilir. Task Scheduler kayıtları ve görev tanımları, görevin geçmişi ve yapılandırmasına ilişkin tamamlayıcı deliller sağlar."}, {"id": 48, "question": "Bir kurumda gerçekleştirilen tehdit avcılığı faaliyetinde, saldırganın bilinen zararlı yazılımlar yerine işletim sistemiyle birlikte gelen meşru araçları kullanmış olabileceği değerlendirilmektedir. Bu tür faaliyetlerin araştırılmasında hangi yaklaşım daha uygundur?", "options": ["Meşru araçların komut satırlarını, üst süreçlerini, kullanıcı bağlamlarını ve ağ faaliyetlerini incelemek", "Yalnızca dijital imzası bulunmayan dosyaları araştırmak", "İşletim sistemi dizinlerindeki dosyaları inceleme kapsamı dışında bırakmak", "Sadece bilinen zararlı yazılım hash değerlerini araştırmak", "Yalnızca antivirüs tarafından karantinaya alınan dosyaları incelemek"], "correctIndex": 0, "explanation": "Meşru araçların zararlı amaçlarla kullanılması dosyanın hash veya imza bilgisiyle tek başına ayırt edilemeyebilir. Araçların kullanım bağlamı ve davranışı birlikte değerlendirilmelidir."}, {"id": 49, "question": "Bir adli bilişim uzmanı, inceleme amacıyla aldığı disk imajının SHA-256 değerini hesaplamıştır. İmaj başka bir depolama ortamına kopyalandıktan sonra yeniden hesaplanan SHA-256 değerinin ilk değerle eşleşmediği görülmüştür. Bu durumda analistin yapması gereken en doğru işlem hangisidir?", "options": ["İkinci hash değerini esas alarak incelemeye devam etmek", "Dosya boyutları aynıysa imajların aynı olduğunu kabul etmek", "İmajın yalnızca dosya sistemi bilgilerini karşılaştırmak", "Farklı hash değerlerini kullanılan depolama ortamının doğal bir sonucu olarak değerlendirmek", "İmaj bütünlüğündeki uyuşmazlığın nedenini araştırmak ve doğrulanmış bir kopya üzerinden inceleme yapmak"], "correctIndex": 4, "explanation": "Aynı veri üzerinde aynı yöntemle hesaplanan SHA-256 değerlerinin eşleşmesi beklenir. Uyuşmazlığın nedeni araştırılmalı, kayıt altına alınmalı ve doğrulanmış delil kopyası kullanılmalıdır."}, {"id": 50, "question": "Bir olay müdahale uzmanı, Windows bilgisayarında şüpheli bir uygulamanın belirli bir kullanıcı hesabıyla ilişkili olarak grafiksel kullanıcı arayüzü üzerinden çalıştırılmış olabileceğini değerlendirmektedir. Bu hipotezin araştırılması için hangi Registry artefaktı daha uygundur?", "options": ["ProfileList", "MountedDevices", "UserAssist", "USBSTOR", "Services"], "correctIndex": 2, "explanation": "UserAssist, kullanıcıya özgü Registry kayıtlarında grafiksel arayüz üzerinden gerçekleştirilen uygulama faaliyetlerine ilişkin bilgiler sağlayabilir. Tüm çalıştırma yöntemlerini kapsamaz."}, {"id": 51, "question": "Bir SOC analisti, kullanıcı tarafından indirilen şüpheli bir çalıştırılabilir dosyayı incelemektedir. Dosyanın davranışlarının gözlemlenmesi, oluşturduğu dosyaların, başlattığı süreçlerin ve gerçekleştirdiği ağ bağlantılarının belirlenmesi istenmektedir. Bu incelemenin üretim sistemlerini riske atmadan gerçekleştirilmesi için hangi yöntem daha uygundur?", "options": ["Dosyanın yalnızca hash değerini hesaplamak", "Dosyanın başlık bilgilerini Hex Editor ile incelemek", "Dosyayı üretim sisteminde EDR gözetiminde çalıştırmak", "Dosyanın dijital imzasını ve sürüm bilgilerini incelemek", "Dosyayı izole edilmiş bir Malware Sandbox ortamında analiz etmek"], "correctIndex": 4, "explanation": "Malware Sandbox, şüpheli dosyanın kontrollü ve izole bir ortamda davranışsal olarak incelenmesini sağlar. Üretim ortamından ayrım ve ağ izolasyonu korunmalıdır."}, {"id": 52, "question": "Bir olay müdahale uzmanı, şüpheli bir Windows sunucusundan alınan bellek imajında çalışan süreçlere ait ağ bağlantılarını ve bu bağlantılarla ilişkili süreç kimliklerini araştırmak istemektedir. Volatility 3 üzerinde hangi eklentinin kullanılması daha uygundur?", "options": ["windows.dlllist", "windows.handles", "windows.netscan", "windows.filescan", "windows.registry.hivelist"], "correctIndex": 2, "explanation": "windows.netscan, bellek imajında ağ nesnelerini araştırarak bağlantılara ilişkin IP, port ve süreç bilgilerini sağlayabilir. Sonlandırılmış bağlantılara ait kalıntılar da bulunabileceğinden kayıtlar bağlam içinde değerlendirilmelidir."}, {"id": 53, "question": "Bir kurumda gerçekleştirilen olay müdahale faaliyeti sırasında, bir sunucunun yerel Windows Security olay kayıtlarının temizlendiği belirlenmiştir. Kurumda Windows Event Forwarding (WEF) altyapısı ve merkezi SIEM sistemi bulunmaktadır. Analistin geçmiş güvenlik olaylarına ulaşmak için öncelikle hangi yaklaşımı benimsemesi gerekir?", "options": ["Sunucunun mevcut olay kayıtlarını yeniden oluşturmak", "Olay öncesinde merkezi sistemlere aktarılmış kayıtları araştırmak", "Sunucunun olay kayıtlarının temizlenmesini tüm delillerin kaybolduğu şeklinde değerlendirmek", "Yalnızca sunucunun mevcut antivirüs kayıtlarını incelemek", "Benzer işletim sistemine sahip başka sunucuların yerel olay kayıtlarını incelemek"], "correctIndex": 1, "explanation": "Yerel kayıtların temizlenmesi, önceden merkezi sistemlere iletilmiş kayıtları zorunlu olarak ortadan kaldırmaz. WEF ve SIEM kayıtlarının kapsamı ve saklama süreleri doğrulanmalıdır."}, {"id": 54, "question": "Bir olay müdahale uzmanı, şüpheli bir bilgisayarda harici bir USB depolama aygıtının kullanılmış olabileceğini değerlendirmektedir. İncelemenin amacı, geçmişte sisteme bağlanan USB depolama aygıtlarına ilişkin kimlik bilgilerinin araştırılmasıdır. Hangi Registry anahtarına öncelik verilmelidir?", "options": ["HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Run", "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\ProfileList", "HKLM\\SYSTEM\\CurrentControlSet\\Services", "HKLM\\SYSTEM\\CurrentControlSet\\Enum\\USBSTOR", "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\UserAssist"], "correctIndex": 3, "explanation": "USBSTOR, USB yığın depolama aygıtlarına ait kimlik ve aygıt örneği bilgilerini içerebilir. Tek başına belirli dosyaların USB aygıtına aktarıldığını kanıtlamaz."}, {"id": 55, "question": "Bir kurumun SIEM sisteminde, bir istemci bilgisayarının belirli bir harici IP adresine yaklaşık her 60 saniyede bir bağlantı kurduğu görülmüştür. Bağlantıların düşük miktarda veri içerdiği ve benzer zaman aralıklarında tekrarlandığı belirlenmiştir. Tehdit avcılığı uzmanının bu bulguyu nasıl değerlendirmesi daha uygundur?", "options": ["Olası C2 iletişimi hipotezi oluşturarak ilgili süreçleri, ağ kayıtlarını ve hedef sistem bilgilerini araştırmak", "Düzenli bağlantıların yalnızca meşru güncelleme faaliyetleriyle ilişkili olduğunu kabul etmek", "Düşük miktarda veri aktarılması nedeniyle bağlantıları inceleme kapsamı dışında bırakmak", "Bağlantı sıklığından hareketle veri sızıntısının gerçekleştiğini doğrulamak", "Düzenli bağlantıların tek başına zararlı yazılım varlığını kanıtladığını kabul etmek"], "correctIndex": 0, "explanation": "Düzenli aralıklarla gerçekleşen ağ iletişimi olası komuta ve kontrol faaliyetini düşündürebilir. Meşru uygulamalar da periyodik bağlantılar kurabileceğinden ek delillerle doğrulama gerekir."}, {"id": 56, "question": "Bir olay müdahale ekibi, saldırganın kullandığı kullanıcı hesabını devre dışı bırakmış ve etkilenen bilgisayarların ağ bağlantılarını kontrollü olarak sınırlandırmıştır. Bu işlemler sonucunda saldırının diğer sistemlere yayılması engellenmiştir. Gerçekleştirilen faaliyetler olay müdahalenin hangi aşamasına karşılık gelmektedir?", "options": ["Hazırlık (Preparation)", "Ortadan Kaldırma (Eradication)", "Sınırlandırma (Containment)", "Kurtarma (Recovery)", "Çıkarılan Dersler (Lessons Learned)"], "correctIndex": 2, "explanation": "Sınırlandırma aşamasının amacı devam eden zararı kontrol altına almak ve saldırının yayılmasını engellemektir. Tehdidin kök nedeninin giderilmesi ise ortadan kaldırma aşamasına girer."}, {"id": 57, "question": "Bir tehdit avcılığı uzmanı, kurumda kullanılan bir uygulamanın zararlı faaliyetler için kötüye kullanıldığına ilişkin hipotez oluşturmuştur. Yapılan ilk araştırmada herhangi bir şüpheli faaliyet tespit edilmemiştir. Ancak bazı sistemlerden süreç oluşturma kayıtlarının merkezi SIEM sistemine aktarılmadığı anlaşılmıştır. Bu durumda hangi değerlendirme daha uygundur?", "options": ["Hipotezin geçersiz olduğu doğrulanmıştır.", "Kurumda ilgili saldırı tekniğinin kullanılmadığı kesinleşmiştir.", "Mevcut tespit kurallarının eksiksiz çalıştığı kabul edilmelidir.", "Alarm üretilmemesi nedeniyle araştırma sonuçlandırılmalıdır.", "Veri görünürlüğündeki eksiklikler değerlendirilerek alternatif kaynaklarla araştırma sürdürülmelidir."], "correctIndex": 4, "explanation": "Veri görünürlüğündeki eksiklikler, olumsuz araştırma sonucunun güvenilirliğini sınırlar. Alternatif telemetri ve artefaktlar değerlendirilerek hipotezin sınanmasına devam edilmelidir."}, {"id": 58, "question": "Bir kurumda meydana gelen siber güvenlik olayında, farklı sistemlerden elde edilen olay kayıtlarının zaman bilgilerinde farklılıklar bulunduğu görülmüştür. Bazı sistemler UTC, bazı sistemler ise yerel saat bilgisi kullanmaktadır. Saldırgan faaliyetlerinin doğru kronolojik sırada belirlenebilmesi için hangi işlem gerçekleştirilmelidir?", "options": ["Yalnızca etki alanı denetleyicisinin zaman bilgilerini kullanmak", "Olayları dosyaların oluşturulma sırasına göre değerlendirmek", "Tüm zaman bilgilerini kayıtların toplanma zamanıyla değiştirmek", "Zaman dilimlerini ve olası sistem saati sapmalarını dikkate alarak kayıtları ortak bir zaman referansına dönüştürmek", "Her sistemi bağımsız inceleyerek sistemler arası zaman ilişkilerini değerlendirme dışında bırakmak"], "correctIndex": 3, "explanation": "Ortak zaman referansı, farklı kaynaklardaki olayların doğru biçimde ilişkilendirilmesini destekler. Saat dilimleri ve ölçülebilen saat sapmaları dikkate alınmalı, orijinal zaman bilgileri korunmalıdır."}, {"id": 59, "question": "Bir kurumun SOC ekibi, harici bir kaynaktan elde edilen tehdit istihbaratı raporunda saldırganın belirli IP adresleri, dosya hash değerleri ve davranışsal göstergeler kullandığını öğrenmiştir. Kurumun bu bilgilerden tehdit avcılığı faaliyetinde en etkin şekilde yararlanabilmesi için hangi yaklaşım daha uygundur?", "options": ["Göstergeleri kurumun geçmiş ve mevcut telemetrisiyle karşılaştırmak, davranış temelli hipotezler oluşturmak ve elde edilen eşleşmeleri doğrulamak", "Raporda yer alan bütün IP adresleriyle iletişim kuran sistemleri doğrudan ele geçirilmiş kabul etmek", "Yalnızca dosya hash değerlerini antivirüs sistemine eklemek", "Tehdit istihbaratı raporunu arşivleyerek yeni bir alarm oluşmasını beklemek", "Yalnızca raporun yayımlandığı tarihten sonraki güvenlik kayıtlarını incelemek"], "correctIndex": 0, "explanation": "Tehdit istihbaratı, geçmiş ve güncel kurumsal telemetri üzerinde göstergelerin ve davranışların araştırılmasını destekler. Eşleşmelerin bağlamı ve güvenilirliği doğrulanmadan kesin saldırı bulgusu olarak kabul edilmemelidir."}, {"id": 60, "question": "Bir olay müdahale uzmanı, elde ettiği adli bilişim artefaktlarını bir yapay zekâ modeli yardımıyla analiz etmiştir. Model, bazı süreç ilişkilerini zararlı yazılım faaliyeti olarak sınıflandırmış ve olayın başlangıç zamanına ilişkin bir değerlendirme üretmiştir. Analistin bu sonuçları olay müdahale raporuna aktarmadan önce hangi işlemi gerçekleştirmesi gerekir?", "options": ["Modelin ürettiği sonuçları doğrudan kesin bulgu olarak raporlamak", "Modelin değerlendirmelerini orijinal deliller ve bağımsız analiz yöntemleriyle doğrulamak", "Modelin güven puanı yüksekse ek inceleme yapmadan sonuçları kabul etmek", "Aynı soruyu modele yeniden sorarak benzer cevap alınmasını yeterli görmek", "Modelin oluşturduğu zaman çizelgesini orijinal olay kayıtlarının yerine kullanmak"], "correctIndex": 1, "explanation": "Yapay zekâ sonuçları analiz sürecini destekleyebilir, ancak hatalı çıkarımlar üretebilir. Raporlanan bulgular orijinal deliller ve bağımsız analizlerle doğrulanmalı, analistin değerlendirmesiyle desteklenmelidir."}];
+    const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+    const state = {
+      deck: [],            // Array of { id, question, options: [{ text, isCorrect }], explanation, selectedIdx }
+      currentIdx: 0,
+      viewMode: 'single',  // 'single' | 'list'
+      paletteOpen: false,
+      retrySubset: false,
+      showSummary: false
+    };
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = a[i];
+        a[i] = a[j];
+        a[j] = tmp;
+      }
+      return a;
+    }
+
+    function buildDeck(sourceQuestions) {
+      return shuffle(sourceQuestions).map((q) => {
+        const wrappedOptions = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.correctIndex
+        }));
+        return {
+          id: q.id,
+          question: q.question,
+          options: shuffle(wrappedOptions),
+          explanation: q.explanation,
+          selectedIdx: null
+        };
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function getCounts() {
+      let correct = 0;
+      let wrong = 0;
+      for (const q of state.deck) {
+        if (q.selectedIdx === null) continue;
+        if (q.options[q.selectedIdx].isCorrect) correct++;
+        else wrong++;
+      }
+      const total = state.deck.length;
+      const answered = correct + wrong;
+      return { correct, wrong, answered, left: total - answered, total };
+    }
+
+    function updateHeader() {
+      const { correct, wrong, answered, left, total } = getCounts();
+      document.getElementById('statCorrect').textContent = `Doğru: ${correct}`;
+      document.getElementById('statWrong').textContent = `Yanlış: ${wrong}`;
+      document.getElementById('statLeft').textContent = `Kalan: ${left}`;
+
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+      document.getElementById('progressText').textContent = `${answered} / ${total}`;
+
+      const retryBtn = document.getElementById('btnRetryWrong');
+      retryBtn.style.display = wrong > 0 ? 'inline-flex' : 'none';
+      if (wrong > 0) retryBtn.textContent = `Yanlışları Çöz (${wrong})`;
+
+      const sub = document.getElementById('modeSubtitle');
+      sub.textContent = state.retrySubset
+        ? `Yanlış tekrarı: ${total} soru • Sorular ve şıklar karışık`
+        : `${total} soru • Her yeniden çözümde sorular ve şıklar karışır`;
+
+      document.getElementById('btnModeSingle').classList.toggle('active', state.viewMode === 'single');
+      document.getElementById('btnModeList').classList.toggle('active', state.viewMode === 'list');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderQuestionCard(q, index, isList) {
+      const answered = q.selectedIdx !== null;
+      const isUserCorrect = answered && q.options[q.selectedIdx].isCorrect;
+      const correctIdx = q.options.findIndex((o) => o.isCorrect);
+      const correctLetter = LETTERS[correctIdx];
+
+      const optionsHtml = q.options.map((opt, optIdx) => {
+        const letter = LETTERS[optIdx];
+        let cls = 'option-btn';
+        let tag = '';
+
+        if (answered) {
+          if (opt.isCorrect) {
+            cls += ' is-correct';
+            tag = `<span class="opt-tag">✓ Doğru Cevap</span>`;
+          } else if (optIdx === q.selectedIdx) {
+            cls += ' is-wrong';
+            tag = `<span class="opt-tag">✕ Seçiminiz</span>`;
+          } else {
+            cls += ' is-dimmed';
+          }
+        }
+
+        return `
+          <button
+            type="button"
+            class="${cls}"
+            data-qidx="${index}"
+            data-oidx="${optIdx}"
+            ${answered ? 'disabled' : ''}
+          >
+            <span class="opt-letter">${letter}</span>
+            <span class="opt-label">${escapeHtml(opt.text)}</span>
+            ${tag}
+          </button>
+        `;
+      }).join('');
+
+      let feedbackHtml = '';
+      if (answered) {
+        feedbackHtml = `
+          <div class="feedback-box ${isUserCorrect ? 'correct' : 'wrong'}">
+            <div class="feedback-head">
+              ${isUserCorrect ? '✓ Tebrikler, doğru cevap!' : '✕ Yanlış cevap.'}
+            </div>
+            ${!isUserCorrect ? `<div class="feedback-correct-answer">Doğru cevap: ${correctLetter}) ${escapeHtml(q.options[correctIdx].text)}</div>` : ''}
+            <div>${escapeHtml(q.explanation)}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="question-card" id="card-${index}">
+          <div class="q-meta">
+            <span class="q-badge">Soru ${index + 1} / ${state.deck.length}</span>
+            <span class="q-orig">Belge no: #${q.id}</span>
+          </div>
+          <div class="q-text">${escapeHtml(q.question)}</div>
+          <div class="options-list">
+            ${optionsHtml}
+          </div>
+          ${feedbackHtml}
+        </article>
+      `;
+    }
+
+    function renderSummaryCard() {
+      const { correct, wrong, total } = getCounts();
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const msg =
+        pct >= 90 ? 'Harika sonuç! Konulara çok hâkimsin.' :
+        pct >= 75 ? 'Çok iyi gidiyorsun, birkaç tekrar daha tamamdır.' :
+        pct >= 50 ? 'İyi bir temel var; yanlışları tekrar çözmek hızlı katkı sağlar.' :
+        'Başlangıç için güzel pratik. Yanlışlara odaklanıp tekrar deneyebilirsin.';
+
+      return `
+        <section class="summary-card">
+          <div class="summary-title">Test Tamamlandı</div>
+          <div class="summary-score">%${pct}</div>
+          <div class="summary-sub">${msg}</div>
+          <div class="summary-grid">
+            <div class="summary-box c"><div class="num">${correct}</div><div class="lbl">Doğru</div></div>
+            <div class="summary-box w"><div class="num">${wrong}</div><div class="lbl">Yanlış</div></div>
+            <div class="summary-box"><div class="num">${total}</div><div class="lbl">Toplam</div></div>
+          </div>
+          <div class="summary-actions">
+            ${wrong > 0 ? `<button type="button" class="btn btn-primary" id="btnSummaryRetryWrong">Yanlışları Karıştır &amp; Çöz (${wrong})</button>` : ''}
+            <button type="button" class="btn ${wrong === 0 ? 'btn-primary' : ''}" id="btnSummaryRestartAll">Tüm Testi Karıştır &amp; Çöz</button>
+            <button type="button" class="btn" id="btnSummaryReview">Sorulara Göz At</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPalette() {
+      const dots = state.deck.map((q, i) => {
+        let cls = 'p-dot';
+        if (i === state.currentIdx && state.viewMode === 'single') cls += ' current';
+        if (q.selectedIdx !== null) {
+          cls += q.options[q.selectedIdx].isCorrect ? ' correct' : ' wrong';
+        }
+        return `<button type="button" class="${cls}" data-jump="${i}">${i + 1}</button>`;
+      }).join('');
+
+      return `
+        <div class="palette-toggle-row">
+          <button type="button" class="btn" id="btnTogglePalette">
+            ${state.paletteOpen ? 'Soru Haritasını Gizle' : 'Soru Haritasını Göster'} (${state.deck.length})
+          </button>
+          <span class="hint-text">Kısayol: A–E veya 1–5 seç • ← → geçiş</span>
+        </div>
+        <div class="palette-panel ${state.paletteOpen ? '' : 'hidden'}" id="palettePanel">
+          <div class="palette-grid">${dots}</div>
+        </div>
+      `;
+    }
+
+    function render() {
+      updateHeader();
+      const container = document.getElementById('mainContainer');
+
+      if (state.showSummary) {
+        container.innerHTML = renderSummaryCard();
+        const rw = document.getElementById('btnSummaryRetryWrong');
+        if (rw) rw.addEventListener('click', retryWrongQuestions);
+        document.getElementById('btnSummaryRestartAll').addEventListener('click', restartAll);
+        document.getElementById('btnSummaryReview').addEventListener('click', () => {
+          state.showSummary = false;
+          state.viewMode = 'list';
+          render();
+        });
+        return;
+      }
+
+      if (state.viewMode === 'single') {
+        const q = state.deck[state.currentIdx];
+        const { left } = getCounts();
+        const isFirst = state.currentIdx === 0;
+        const isLast = state.currentIdx === state.deck.length - 1;
+
+        container.innerHTML = `
+          ${renderPalette()}
+          ${renderQuestionCard(q, state.currentIdx, false)}
+          <div class="nav-row">
+            <button type="button" class="btn" id="btnPrev" ${isFirst ? 'disabled' : ''}>← Önceki</button>
+            ${left === 0
+              ? `<button type="button" class="btn btn-primary" id="btnFinish">Sonucu Gör</button>`
+              : `<button type="button" class="btn btn-primary" id="btnNext" ${isLast ? 'disabled' : ''}>Sonraki →</button>`
+            }
+          </div>
+        `;
+
+        document.getElementById('btnTogglePalette').addEventListener('click', () => {
+          state.paletteOpen = !state.paletteOpen;
+          render();
+        });
+
+        const prev = document.getElementById('btnPrev');
+        if (prev) prev.addEventListener('click', () => {
+          if (state.currentIdx > 0) {
+            state.currentIdx--;
+            render();
+          }
+        });
+
+        const next = document.getElementById('btnNext');
+        if (next) next.addEventListener('click', () => {
+          if (state.currentIdx < state.deck.length - 1) {
+            state.currentIdx++;
+            render();
+          }
+        });
+
+        const fin = document.getElementById('btnFinish');
+        if (fin) fin.addEventListener('click', () => {
+          state.showSummary = true;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          render();
+        });
+      } else {
+        const { left } = getCounts();
+        const listHtml = state.deck.map((q, i) => renderQuestionCard(q, i, true)).join('');
+        container.innerHTML = `
+          ${left === 0 ? renderSummaryCard() : ''}
+          ${listHtml}
+        `;
+        if (left === 0) {
+          const rw = document.getElementById('btnSummaryRetryWrong');
+          if (rw) rw.addEventListener('click', retryWrongQuestions);
+          const ra = document.getElementById('btnSummaryRestartAll');
+          if (ra) ra.addEventListener('click', restartAll);
+          const rev = document.getElementById('btnSummaryReview');
+          if (rev) rev.style.display = 'none';
+        }
+      }
+    }
+
+    function selectOption(qIdx, oIdx) {
+      const q = state.deck[qIdx];
+      if (!q || q.selectedIdx !== null) return;
+      q.selectedIdx = oIdx;
+
+      if (state.viewMode === 'list') {
+        const oldCard = document.getElementById(`card-${qIdx}`);
+        if (oldCard) {
+          const wrapper = document.createElement('div');
+          wrapper.innerHTML = renderQuestionCard(q, qIdx, true);
+          oldCard.replaceWith(wrapper.firstElementChild);
+        }
+        updateHeader();
+        if (getCounts().left === 0) {
+          render();
+        }
+      } else {
+        render();
+      }
+    }
+
+    function restartAll() {
+      state.retrySubset = false;
+      state.showSummary = false;
+      state.deck = buildDeck(RAW_QUESTIONS);
+      state.currentIdx = 0;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+      showToast('Sorular ve şıklar yeniden karıştırıldı!');
+    }
+
+    function retryWrongQuestions() {
+      const wrongIds = new Set(
+        state.deck
+          .filter((q) => q.selectedIdx !== null && !q.options[q.selectedIdx].isCorrect)
+          .map((q) => q.id)
+      );
+      if (wrongIds.size === 0) return;
+      const subset = RAW_QUESTIONS.filter((q) => wrongIds.has(q.id));
+      state.retrySubset = true;
+      state.showSummary = false;
+      state.deck = buildDeck(subset);
+      state.currentIdx = 0;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+      showToast(`${subset.length} yanlış soru karıştırıldı.`);
+    }
+
+    function applyTheme(dark) {
+      document.body.classList.toggle('dark', dark);
+      document.getElementById('iconSun').style.display = dark ? 'block' : 'none';
+      document.getElementById('iconMoon').style.display = dark ? 'none' : 'block';
+      try { localStorage.setItem('dfir_quiz_theme', dark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    // Event delegation for options and palette jumps
+    document.getElementById('mainContainer').addEventListener('click', (e) => {
+      const optBtn = e.target.closest('.option-btn');
+      if (optBtn && !optBtn.disabled) {
+        const qIdx = Number(optBtn.dataset.qidx);
+        const oIdx = Number(optBtn.dataset.oidx);
+        selectOption(qIdx, oIdx);
+        return;
+      }
+
+      const jumpBtn = e.target.closest('[data-jump]');
+      if (jumpBtn) {
+        state.currentIdx = Number(jumpBtn.dataset.jump);
+        state.viewMode = 'single';
+        render();
+      }
+    });
+
+    document.getElementById('btnRestart').addEventListener('click', restartAll);
+    document.getElementById('btnRetryWrong').addEventListener('click', retryWrongQuestions);
+
+    document.getElementById('btnModeSingle').addEventListener('click', () => {
+      state.showSummary = false;
+      state.viewMode = 'single';
+      render();
+    });
+
+    document.getElementById('btnModeList').addEventListener('click', () => {
+      state.showSummary = false;
+      state.viewMode = 'list';
+      render();
+    });
+
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      applyTheme(!document.body.classList.contains('dark'));
+    });
+
+    // Keyboard shortcuts in single mode
+    document.addEventListener('keydown', (e) => {
+      if (state.viewMode !== 'single' || state.showSummary) return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      const key = e.key.toLowerCase();
+      if (key === 'arrowright') {
+        if (state.currentIdx < state.deck.length - 1) {
+          state.currentIdx++;
+          render();
+        }
+      } else if (key === 'arrowleft') {
+        if (state.currentIdx > 0) {
+          state.currentIdx--;
+          render();
+        }
+      } else if (['1', '2', '3', '4', '5'].includes(key)) {
+        selectOption(state.currentIdx, Number(key) - 1);
+      } else if (['a', 'b', 'c', 'd', 'e'].includes(key)) {
+        selectOption(state.currentIdx, key.charCodeAt(0) - 97);
+      }
+    });
+
+    // Init
+    try {
+      const saved = localStorage.getItem('dfir_quiz_theme');
+      if (saved === 'dark') applyTheme(true);
+    } catch (e) {}
+
+    state.deck = buildDeck(RAW_QUESTIONS);
+    render();
+  </script>
+</body>
+</html>

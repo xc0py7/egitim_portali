@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siber Güvenlik Sınav Merkezi</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --soon-bg: #f1f5f9;
+      --soon-text: #475569;
+    }
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: #172554;
+      --ok-bg: #052e16;
+      --ok-text: #bbf7d0;
+      --soon-bg: #334155;
+      --soon-text: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+    .brand h1 { margin: 0; font-size: 1.2rem; font-weight: 700; }
+    .brand p { margin: 2px 0 0; font-size: 0.84rem; color: var(--muted); }
+    button.theme-btn {
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    button.theme-btn:hover { border-color: var(--primary); }
+    main {
+      max-width: 1040px;
+      width: 100%;
+      margin: 28px auto 48px;
+      padding: 0 20px;
+      flex: 1;
+    }
+    .intro { margin-bottom: 22px; }
+    .intro h2 { margin: 0 0 6px; font-size: 1.35rem; }
+    .intro p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover:not(.soon) {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .badge-soon { background: var(--soon-bg); color: var(--soon-text); }
+    .q-count {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .card h3 { margin: 8px 0 6px; font-size: 1.08rem; }
+    .card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+    .btn-go {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 14px;
+      border-radius: 9px;
+      transition: background 0.15s ease;
+    }
+    .btn-go:hover { background: var(--primary-hover); }
+    .card.soon { opacity: 0.78; }
+    .btn-disabled {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      background: var(--soon-bg);
+      color: var(--soon-text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      padding: 10px 14px;
+      border-radius: 9px;
+      cursor: default;
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">SG</div>
+        <div>
+          <h1>Siber Güvenlik Sınav Merkezi</h1>
+          <p>Siber Güvenlik Sertifikasyon Programı • Çevrimiçi Çalışma Portalı</p>
+        </div>
+      </div>
+      <button class="theme-btn" id="themeBtn" title="Tema Değiştir">🌙</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h2>Dersler ve Sınavlar</h2>
+      <p>Çalışmak istediğin dersi seç. Her sınav kendi içinde bağımsız değerlendirilir ve şıklar her yeniden çözümde otomatik karışır.</p>
+    </div>
+
+    <div class="grid">
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="badge badge-ok">Hazır</span>
+            <span class="q-count">120 Soru • 3 Bölüm</span>
+          </div>
+          <h3>Açıklık Tarama ve Sızma Testi</h3>
+          <p>Sunu Çalışma Soruları, Infiltration_Walkthrough ve CYBERENUMX • SEVİYE TESPİT testleri.</p>
+        </div>
+        <a class="btn-go" href="sizma_testi_ve_aciklik_tarama.html">Sınava Gir →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="badge badge-ok">Hazır</span>
+            <span class="q-count">50 Soru</span>
+          </div>
+          <h3>Bilgisayar Ağları</h3>
+          <p>TCP/UDP, port ve soket kavramları, ağ güvenliği ve kablosuz tehditler.</p>
+        </div>
+        <a class="btn-go" href="bilgisayar_aglari.html">Sınava Gir →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="badge badge-ok">Hazır</span>
+            <span class="q-count">80 Soru</span>
+          </div>
+          <h3>Kriptoloji</h3>
+          <p>Simetrik/asimetrik şifreleme, hash fonksiyonları, dijital imzalar ve kriptografik protokoller.</p>
+        </div>
+        <a class="btn-go" href="kriptoloji.html">Sınava Gir →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="badge badge-ok">Hazır</span>
+            <span class="q-count">250 Soru</span>
+          </div>
+          <h3>Siber Savunma Mekanizmaları</h3>
+          <p>Güvenlik duvarları, IDS/IPS, SIEM, uç nokta koruması ve derinlemesine savunma mimarisi.</p>
+        </div>
+        <a class="btn-go" href="siber_savunma_mekanizmalari.html">Sınava Gir →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="badge badge-ok">Hazır</span>
+            <span class="q-count">60 Soru</span>
+          </div>
+          <h3>Siber Tehdit Avcılığı</h3>
+          <p>Proaktif tehdit avcılığı metodolojileri, hipotez geliştirme, log ve anomali analizi.</p>
+        </div>
+        <a class="btn-go" href="siber_tehdit_avciligi.html">Sınava Gir →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="badge badge-ok">Hazır</span>
+            <span class="q-count">120 Soru</span>
+          </div>
+          <h3>Siber Tehdit İstihbaratı</h3>
+          <p>OSINT, tehdit aktörleri, IOC analizi, istihbarat döngüsü ve tedarik zinciri senaryoları.</p>
+        </div>
+        <a class="btn-go" href="siber_tehdit_istihbarat.html">Sınava Gir →</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="badge badge-ok">Hazır</span>
+            <span class="q-count">11 Deneme</span>
+          </div>
+          <h3>Bilgi Güvenliği Yönetim Sistemi (BGYS)</h3>
+          <p>ISO/IEC 27001:2023 deneme sınavları (01–11), risk yönetimi ve denetim süreçleri.</p>
+        </div>
+        <a class="btn-go" href="bilgi_guvenligi_yonetim_sistemi/index.html">Denemelere Gir →</a>
+      </article>
+
+      <article class="card soon">
+        <div>
+          <div class="card-top">
+            <span class="badge badge-soon">Yakında</span>
+            <span class="q-count">Planlandı</span>
+          </div>
+          <h3>Zararlı Yazılım Analizi</h3>
+          <p>Statik/dinamik analiz, PE başlıkları, Process Monitor ve davranış analizi.</p>
+        </div>
+        <span class="btn-disabled">HTML Bekleniyor</span>
+      </article>
+
+      <article class="card soon">
+        <div>
+          <div class="card-top">
+            <span class="badge badge-soon">Yakında</span>
+            <span class="q-count">Planlandı</span>
+          </div>
+          <h3>Linux</h3>
+          <p>Sistem yönetimi, kullanıcı/izin yapısı, ağ araçları ve komut satırı güvenliği.</p>
+        </div>
+        <span class="btn-disabled">HTML Bekleniyor</span>
+      </article>
+    </div>
+  </main>
+
+  <footer>
+    Siber Güvenlik Sınav Merkezi • GitHub Pages ile barındırılmaktadır
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById("themeBtn");
+    if (localStorage.getItem("sg_theme") === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.textContent = "☀️";
+    }
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      themeBtn.textContent = isDark ? "☀️" : "🌙";
+      localStorage.setItem("sg_theme", isDark ? "dark" : "light");
+    });
+  </script>
+</body>
+</html>

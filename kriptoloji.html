@@ -1,0 +1,1888 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kriptoloji (Hafta 1–8) — Etkileşimli Test</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --green-border: #22c55e;
+      --green-text: #14532d;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --red-border: #ef4444;
+      --red-text: #7f1d1d;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --amber-text: #78350f;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-alt: #18233c;
+      --border: #253352;
+      --border-strong: #33456b;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.18);
+      --green-border: #22c55e;
+      --green-text: #bbf7d0;
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.18);
+      --red-border: #ef4444;
+      --red-text: #fecaca;
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --amber-text: #fde68a;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: var(--text-soft);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-icon {
+      padding: 8px;
+      width: 34px;
+      height: 34px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+    }
+
+    .mode-btn {
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .stat-pill.correct {
+      background: var(--green-bg);
+      border-color: transparent;
+      color: var(--green-text);
+    }
+
+    .stat-pill.wrong {
+      background: var(--red-bg);
+      border-color: transparent;
+      color: var(--red-text);
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 120px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 12px;
+      color: var(--text-soft);
+      white-space: nowrap;
+      min-width: 58px;
+      text-align: right;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    .palette-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hint-text {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .palette-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .palette-panel.hidden {
+      display: none;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px;
+    }
+
+    .p-dot {
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      transition: transform 0.08s ease, border-color 0.15s ease;
+    }
+
+    .p-dot:hover {
+      border-color: var(--accent);
+    }
+
+    .p-dot.current {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .p-dot.correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+
+    .p-dot.wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .q-orig {
+      font-size: 11.5px;
+      color: var(--text-soft);
+    }
+
+    .q-text {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 18px;
+      line-height: 1.58;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 14.5px;
+      line-height: 1.48;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.995);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-label {
+      flex: 1;
+      padding-top: 3px;
+    }
+
+    .opt-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .option-btn.is-correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+      font-weight: 600;
+    }
+
+    .option-btn.is-correct .opt-letter {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .option-btn.is-correct .opt-tag {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .option-btn.is-wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+      font-weight: 600;
+    }
+
+    .option-btn.is-wrong .opt-letter {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    .option-btn.is-wrong .opt-tag {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .option-btn.is-dimmed {
+      opacity: 0.62;
+    }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border-left: 4px solid var(--green);
+      background: var(--surface-alt);
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .feedback-box.wrong {
+      border-left-color: var(--red);
+    }
+
+    .feedback-head {
+      font-weight: 700;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .feedback-box.correct .feedback-head {
+      color: var(--green);
+    }
+
+    .feedback-box.wrong .feedback-head {
+      color: var(--red);
+    }
+
+    .feedback-correct-answer {
+      margin-bottom: 6px;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .nav-row .btn {
+      padding: 10px 18px;
+      font-size: 14px;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .summary-score {
+      font-size: 46px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    .summary-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .summary-sub {
+      color: var(--text-soft);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 440px;
+      margin: 0 auto 22px;
+    }
+
+    .summary-box {
+      padding: 12px 8px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .summary-box .num {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .summary-box .lbl {
+      font-size: 12px;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .summary-box.c .num { color: var(--green); }
+    .summary-box.w .num { color: var(--red); }
+
+    .summary-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--surface);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .question-card {
+        padding: 16px;
+      }
+      .q-text {
+        font-size: 15.5px;
+      }
+      .option-btn {
+        padding: 11px 12px;
+        font-size: 14px;
+      }
+      .brand-title {
+        font-size: 15px;
+      }
+      .opt-tag {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">Kriptoloji Testi (Hafta 1–8)</div>
+            <div class="brand-sub" id="modeSubtitle">80 soru • Her yeniden çözümde sorular ve çoktan seçmeli şıklar karışır</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="mode-switch" role="group" aria-label="Görünüm modu">
+            <button type="button" class="mode-btn active" id="btnModeSingle">Tek Tek</button>
+            <button type="button" class="mode-btn" id="btnModeList">Tümü</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnRestart" title="Soruların ve şıkların yerini karıştırarak baştan başla">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+              <path d="M21 3v5h-5"/>
+            </svg>
+            Yeniden Çöz
+          </button>
+          <button type="button" class="btn btn-icon" id="btnTheme" title="Koyu / Açık tema" aria-label="Tema değiştir">
+            <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-14.07 7.07 1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <span class="stat-pill correct" id="statCorrect">Doğru: 0</span>
+        <span class="stat-pill wrong" id="statWrong">Yanlış: 0</span>
+        <span class="stat-pill" id="statLeft">Kalan: 80</span>
+        <button type="button" class="btn" id="btnRetryWrong" style="display:none; padding: 3px 10px; font-size: 12px; border-radius: 999px;">
+          Yanlışları Çöz
+        </button>
+        <div class="progress-wrap">
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-text" id="progressText">0 / 80</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="mainContainer"></main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const RAW_QUESTIONS = [
+      {
+        "id": 1,
+        "question": "Gizlenmiş bilginin, anahtarı bilinmeden açığa çıkarılmasını inceleyen alt dal hangisidir?",
+        "options": ["Kriptografi", "Kriptanaliz", "Steganografi", "Kriptoloji"],
+        "correctIndex": 1,
+        "explanation": "Kriptanaliz. Kriptografi gizleme yöntemlerini tasarlar; kriptoloji ikisinin üst adıdır; steganografi ise bilginin varlığını saklamakla (örneğin bir resmin içine gömmekle) uğraşır, içeriğini şifrelemekle değil."
+      },
+      {
+        "id": 2,
+        "question": "AT sözcüğü Sezar şifresiyle k = 3 kullanılarak şifrelenirse sonuç ne olur?",
+        "options": ["DV", "ÇT", "ÇV", "AV"],
+        "correctIndex": 2,
+        "explanation": "ÇV. A = 0 → 0 + 3 = 3 → Ç ve T = 23 → 23 + 3 = 26 → V. Çeldiriciler: DV ilk harfin 4 kaydırılması, ÇT yalnızca ilk harfin kaydırılması, AV ilk harfin hiç kaydırılmamasıdır. Sayma 0'dan başlar ve C ile Ç ayrı harflerdir."
+      },
+      {
+        "id": 3,
+        "question": "Afin şifrenin anahtarı aşağıdakilerden hangisidir?",
+        "options": ["Tek bir kaydırma sayısı k", "29 harflik bir eşleme tablosu", "Bir anahtar sözcük", "(a, b) sayı ikilisi"],
+        "correctIndex": 3,
+        "explanation": "(a, b) sayı ikilisi. Şifreleme kuralı c = (a·p + b) mod 29'dur: a çarpan, b kaydırmadır. Tek sayı Sezar'ın, 29 harflik eşleme tablosu tek alfabeli yerine koymanın, anahtar sözcük ise Vigenère'in anahtarıdır."
+      },
+      {
+        "id": 4,
+        "question": "Elinde yalnızca şifreli metin bulunan, başka hiçbir bilgiye erişemeyen saldırganın modeli hangisidir?",
+        "options": [
+          "Yalnızca şifreli metin saldırısı (COA)",
+          "Bilinen düz metin saldırısı (KPA)",
+          "Seçilmiş düz metin saldırısı (CPA)",
+          "Seçilmiş şifreli metin saldırısı (CCA)"
+        ],
+        "correctIndex": 0,
+        "explanation": "Yalnızca şifreli metin saldırısı (COA — Ciphertext-Only Attack). KPA'da bazı düz metin–şifreli metin çiftleri bilinir; CPA'da istediği düz metni şifreletebilir; CCA'da istediği şifreli metni çözdürebilir. Modeller şu sırayla güçlenir: COA ⊂ KPA ⊂ CPA ⊂ CCA."
+      },
+      {
+        "id": 5,
+        "question": "Aşağıdaki güvenlik hedeflerinden hangisi şifrelemeyle tek başına sağlanamaz?",
+        "options": ["Gizlilik", "Bütünlük", "Hiçbiri sağlanamaz", "Hepsi sağlanır"],
+        "correctIndex": 1,
+        "explanation": "Bütünlük. Şifreleme iletinin okunmasını engeller (gizlilik), ama değiştirilip değiştirilmediğini söylemez. Bütünlük için anahtarlı etiket (MAC) ya da sayısal imza eklenir."
+      },
+      {
+        "id": 6,
+        "question": "Vigenère şifresinde anahtar sözcük KALE (4 harf) ise, düz metnin 7. harfi hangi anahtar harfi kadar kaydırılır?",
+        "options": ["K", "A", "L", "E"],
+        "correctIndex": 2,
+        "explanation": "L. Anahtar metin boyunca tekrarlanır: K A L E K A L E … Böylece 7. harf L ile eşlenir. Genel kural: ((7 − 1) mod 4) + 1 = 3. harf (L)."
+      },
+      {
+        "id": 7,
+        "question": "Enigma'nın anahtar uzayı yaklaşık 2⁷⁷ olmasına karşın İkinci Dünya Savaşı'nda kırılabilmesinin temel nedeni aşağıdakilerden hangisidir?",
+        "options": [
+          "Anahtar uzayının küçük olması",
+          "Makinenin yapısal kusuru ve işletim hataları",
+          "Anahtarın her gün değiştirilmesi",
+          "Şifrenin yer değiştirme şifresi olması"
+        ],
+        "correctIndex": 1,
+        "explanation": "Makinenin yapısal kusuru ve işletim hataları. Yansıtıcı gereği hiçbir harf kendisine şifrelenmiyordu; buna sabit kalıplı iletiler ve anahtar kullanım hataları eklendi. Büyük anahtar uzayı tek başına güvenlik getirmez."
+      },
+      {
+        "id": 8,
+        "question": "5 sayısının mod 13'teki tersi (5⁻¹) kaçtır?",
+        "options": ["3", "5", "11", "8"],
+        "correctIndex": 3,
+        "explanation": "8. Tersin tanımı 5 · 5⁻¹ ≡ 1 (mod 13)'tür: 5 · 8 = 40 = 3 · 13 + 1 ≡ 1 (mod 13). Diğer şıklar 1 vermez."
+      },
+      {
+        "id": 9,
+        "question": "Aynı anahtar akışıyla şifrelenmiş iki şifreli metin XOR'landığında (exclusive or — özel veya) elde edilen değer neye eşittir?",
+        "options": [
+          "Anahtar akışının kendisine",
+          "Sıfıra",
+          "İki düz metnin XOR'una",
+          "Anahtarın kendisine"
+        ],
+        "correctIndex": 2,
+        "explanation": "İki düz metnin XOR'una. c₁ ⊕ c₂ = (m₁ ⊕ z) ⊕ (m₂ ⊕ z) = m₁ ⊕ m₂. Anahtar akışı tamamen yok olur; bu yüzden anahtar akışının tekrarı akış şifrelerinde en ağır hatadır."
+      },
+      {
+        "id": 10,
+        "question": "1 MB'lık bir dosyayı mükemmel gizlilikle şifrelemek için anahtar en az ne kadar olmalıdır?",
+        "options": ["128 bit", "256 bit", "1 KB", "1 MB"],
+        "correctIndex": 3,
+        "explanation": "1 MB. Shannon'ın sınırı |K| ≥ |M| gereği anahtar, iletiden kısa olamaz. 128 ya da 256 bitlik anahtarlar hesaplamalı güvenlik ölçütüne göre yeterlidir, mükemmel gizlilik ölçütüne göre değil."
+      },
+      {
+        "id": 11,
+        "question": "Bir akış şifresinde gönderilen şifreli metnin tek bir biti iletim sırasında bozulursa, çözülen düz metinde kaç bit bozuk çıkar? (senkron akış şifresi)",
+        "options": [
+          "Yalnızca 1 bit",
+          "8 bit (bir bayt)",
+          "Bozulan bitten sonrasının tamamı",
+          "Hiçbiri; şifre hatayı kendiliğinden düzeltir"
+        ],
+        "correctIndex": 0,
+        "explanation": "Yalnızca 1 bit. Senkron akış şifresinde anahtar akışı şifreli metinden bağımsızdır; hata yayılmaz, yalnızca aynı konumdaki bit yanlış çözülür. Ancak bu durum bütünlük koruması gerektirir."
+      },
+      {
+        "id": 12,
+        "question": "Aşağıdaki üreteçlerden hangisi kriptografik amaçla kullanılabilir?",
+        "options": [
+          "Doğrusal eşlik üreteci (LCG)",
+          "Mersenne Twister (MT19937)",
+          "İşletim sisteminin CSPRNG'si",
+          "Sistem saatinden türetilen sayı"
+        ],
+        "correctIndex": 2,
+        "explanation": "İşletim sisteminin CSPRNG'si. LCG üç çıktıdan kırılır; Mersenne Twister 624 çıktıdan geri kurulur; sistem saati öngörülebilirdir. Yalnızca CSPRNG öngörülemezlik güvencesi verir."
+      },
+      {
+        "id": 13,
+        "question": "Akış şifresinde nonce'un görevi nedir?",
+        "options": [
+          "Anahtarı gizlemek",
+          "Aynı anahtarla şifrelenen her iletide farklı bir anahtar akışı üretilmesini sağlamak",
+          "İletinin bütünlüğünü doğrulamak",
+          "Anahtar akışını uzatmak"
+        ],
+        "correctIndex": 1,
+        "explanation": "Aynı anahtarla şifrelenen her iletide farklı bir anahtar akışı üretilmesini sağlamak. Nonce gizli değildir, tek koşulu aynı anahtarla bir daha tekrarlanmamasıdır."
+      },
+      {
+        "id": 14,
+        "question": "Bir sistemin güvenlik düzeyinin 128 bit olması ne demektir?",
+        "options": [
+          "Anahtarın 128 bayt olması",
+          "Bilinen en iyi saldırının yaklaşık 2¹²⁸ işlem gerektirmesi",
+          "İletinin en çok 128 bit olabilmesi",
+          "Şifrenin 128 tur çalışması"
+        ],
+        "correctIndex": 1,
+        "explanation": "Bilinen en iyi saldırının yaklaşık 2¹²⁸ işlem gerektirmesi. Saniyede 10¹² deneme yapan bir makineyle bile bu tarama evrenin yaşının çok ötesinde sürer."
+      },
+      {
+        "id": 15,
+        "question": "AES'in (Advanced Encryption Standard — İleri Şifreleme Standardı) blok uzunluğu kaç bittir?",
+        "options": ["64", "128", "192", "256"],
+        "correctIndex": 1,
+        "explanation": "128. Blok uzunluğu anahtar uzunluğundan bağımsızdır ve tüm AES sürümlerinde 128 bittir (16 bayt). 64 DES'in blok uzunluğu; 192 ve 256 ise AES'in anahtar uzunluklarıdır."
+      },
+      {
+        "id": 16,
+        "question": "DES'in (Data Encryption Standard — Veri Şifreleme Standardı) kaba kuvvetle kırılması için denenecek anahtar sayısı kaçtır?",
+        "options": ["2⁶⁴", "2¹¹²", "2⁵⁶", "2¹²⁸"],
+        "correctIndex": 2,
+        "explanation": "2⁵⁶. Saklanan anahtar 64 bit olsa da her baytın bir biti eşlik bitidir; etkin anahtar 56 bittir ve kaba kuvvetle özel donanımlarla taranabilir."
+      },
+      {
+        "id": 17,
+        "question": "Feistel yapısında bir turun çıktısı aşağıdakilerden hangisidir?",
+        "options": [
+          "L' = L ⊕ f(R,K),  R' = R",
+          "L' = R,  R' = L ⊕ f(R,K)",
+          "L' = f(L,K),  R' = R ⊕ L",
+          "L' = L ⊕ R,  R' = f(R,K)"
+        ],
+        "correctIndex": 1,
+        "explanation": "L' = R, R' = L ⊕ f(R,K). Sağ yarı olduğu gibi sola geçer; sol yarı, tur fonksiyonunun çıktısıyla XOR'lanarak sağa yazılır."
+      },
+      {
+        "id": 18,
+        "question": "Blok şifrede çığ etkisinin istendiği gibi çalıştığını gösteren gözlem hangisidir?",
+        "options": [
+          "Girdide 1 bit değişince çıktıda da 1 bit değişir",
+          "Girdide 1 bit değişince çıktının yaklaşık yarısı değişir",
+          "Girdide 1 bit değişince çıktı hiç değişmez",
+          "Girdide 1 bit değişince çıktının tamamı değişir"
+        ],
+        "correctIndex": 1,
+        "explanation": "Çıktının yaklaşık yarısı değişir. 128 bitlik blokta ortalama 64 bitin değişmesi beklenir. İstenen, her çıktı bitinin 1/2 olasılıkla değişmesidir."
+      },
+      {
+        "id": 19,
+        "question": "3DES'in (Triple Data Encryption Standard — üç katlı Veri Şifreleme Standardı) etkin güvenlik düzeyi kaç bit kabul edilir?",
+        "options": ["56", "168", "112", "128"],
+        "correctIndex": 2,
+        "explanation": "112. Üç anahtarın toplamı 168 bit olsa da ortada buluşma saldırısı güvenliği yaklaşık 2¹¹² işleme indirir. 3DES 2023 sonunda kullanımdan kaldırılmıştır."
+      },
+      {
+        "id": 20,
+        "question": "AES'in (Advanced Encryption Standard — İleri Şifreleme Standardı) son turunda bulunmayan adım hangisidir?",
+        "options": ["SubBytes", "ShiftRows", "AddRoundKey", "MixColumns"],
+        "correctIndex": 3,
+        "explanation": "MixColumns. Son turda bulunmaması, çözme devresinin şifreleme devresiyle aynı yapıda yazılabilmesi içindir."
+      },
+      {
+        "id": 21,
+        "question": "Ortada buluşma saldırısının asıl pratik maliyeti nedir?",
+        "options": ["İşlem sayısı", "Bellek gereksinimi", "Bilinen düz metin sayısı", "Anahtar uzunluğu"],
+        "correctIndex": 1,
+        "explanation": "Bellek gereksinimi. İşlem sayısı 2⁵⁷ dolayında ulaşılabilir görünse de ara değerlerin saklanması için 2⁵⁶ kayıtlık dev bir tablo gerekir."
+      },
+      {
+        "id": 22,
+        "question": "Blok şifreyi akış şifresi gibi kullanmak mümkün müdür?",
+        "options": [
+          "Hayır, iki yapı birbirine dönüştürülemez",
+          "Evet, uygun bir çalışma kipiyle (örneğin CTR) mümkündür",
+          "Evet, ancak yalnızca anahtar uzunluğu değiştirilerek",
+          "Evet, ancak güvenlik tamamen kaybolur"
+        ],
+        "correctIndex": 1,
+        "explanation": "Evet, uygun bir çalışma kipiyle (örneğin CTR) mümkündür. CTR kipinde blok şifre bir sayaç bloğunu şifreleyerek anahtar akışı üretir ve düz metinle XOR'lanır."
+      },
+      {
+        "id": 23,
+        "question": "Bir görüntü dosyası şifrelendiğinde şeklin hâlâ seçilebilmesine yol açan kip hangisidir?",
+        "options": ["CBC", "CTR", "ECB", "GCM"],
+        "correctIndex": 2,
+        "explanation": "ECB. Aynı renkteki alanlar aynı düz metin bloklarını oluşturur ve ECB'de aynı blok aynı şifreli bloğa gittiği için desen korunur."
+      },
+      {
+        "id": 24,
+        "question": "Cipher Block Chaining (CBC — şifreli blok zincirleme kipi) kipinde çözme formülü hangisidir?",
+        "options": [
+          "mᵢ = D(k, cᵢ) ⊕ cᵢ₋₁",
+          "mᵢ = D(k, cᵢ ⊕ cᵢ₋₁)",
+          "mᵢ = E(k, cᵢ) ⊕ cᵢ₋₁",
+          "mᵢ = D(k, cᵢ) ⊕ mᵢ₋₁"
+        ],
+        "correctIndex": 0,
+        "explanation": "mᵢ = D(k, cᵢ) ⊕ cᵢ₋₁. Önce blok şifre çözme uygulanır, sonra bir önceki şifreli blokla XOR alınır."
+      },
+      {
+        "id": 25,
+        "question": "Counter (CTR — sayaç kipi) kipinde blok şifre neyi şifreler?",
+        "options": [
+          "Düz metin bloğunu",
+          "Sayaç bloğunu (nonce ‖ sayaç)",
+          "Bir önceki şifreli bloğu",
+          "Anahtarı"
+        ],
+        "correctIndex": 1,
+        "explanation": "Sayaç bloğunu (nonce ‖ sayaç). CTR kipinde düz metin blok şifreden hiç geçmez; blok şifre yalnızca anahtar akışı üretir."
+      },
+      {
+        "id": 26,
+        "question": "16 baytlık bloklarla çalışan bir kipte, 13 baytlık bir iletiye Public-Key Cryptography Standards #7 (PKCS#7 — dolgu standardı) kuralıyla eklenecek dolgu nedir?",
+        "options": ["3 bayt: 00 00 00", "3 bayt: 03 03 03", "1 bayt: 03", "Dolgu gerekmez"],
+        "correctIndex": 1,
+        "explanation": "3 bayt: 03 03 03. PKCS#7'de eklenen bayt sayısı d ise, d tane baytın değeri de d olur."
+      },
+      {
+        "id": 27,
+        "question": "Cipher Block Chaining (CBC — şifreli blok zincirleme kipi) kipinde gönderilen şifreli metnin bir bloğunda tek bir bit bozulursa, çözülen düz metinde ne olur?",
+        "options": [
+          "Hiçbir şey olmaz",
+          "Yalnızca o bloğun aynı biti bozulur",
+          "O blok tümüyle bozulur ve sonraki blokta aynı konumdaki bit çevrilir",
+          "Bozulan bloktan sonrasının tamamı bozulur"
+        ],
+        "correctIndex": 2,
+        "explanation": "O blok tümüyle bozulur ve sonraki blokta aynı konumdaki bit çevrilir. Hata iki blokla sınırlıdır."
+      },
+      {
+        "id": 28,
+        "question": "Cipher Block Chaining (CBC — şifreli blok zincirleme kipi) bit çevirme saldırısında saldırgan neyi başarır?",
+        "options": [
+          "Anahtarı bulur",
+          "Sonraki düz metin bloğunda istediği bitleri çevirir",
+          "Şifreli metni tümüyle çözer",
+          "IV'yi gizli hâle getirir"
+        ],
+        "correctIndex": 1,
+        "explanation": "Sonraki düz metin bloğunda istediği bitleri çevirir. cᵢ₋₁'de çevrilen her bit mᵢ'de aynı konumda çevrilir; bu durum CBC'nin bütünlük sağlamadığını kanıtlar."
+      },
+      {
+        "id": 29,
+        "question": "Dolgu kâhini saldırısını mümkün kılan temel koşul nedir?",
+        "options": [
+          "Anahtarın kısa olması",
+          "IV'nin rastgele olması",
+          "Sunucunun dolgunun geçerliliğini saldırgana sızdırması",
+          "Blok uzunluğunun 16 bayt olması"
+        ],
+        "correctIndex": 2,
+        "explanation": "Sunucunun dolgunun geçerliliğini saldırgana sızdırması (farklı hata iletileri, durum kodları veya yanıt süreleri). Çözüm: Encrypt-then-MAC / AEAD."
+      },
+      {
+        "id": 30,
+        "question": "Aşağıdakilerden hangisi bir Authenticated Encryption with Associated Data (AEAD — ilişkili veriyle kimlik doğrulamalı şifreleme) kipidir?",
+        "options": ["AES-CBC", "AES-CTR", "AES-ECB", "AES-GCM"],
+        "correctIndex": 3,
+        "explanation": "AES-GCM. AEAD kipleri gizlilik ve bütünlüğü birlikte sağlar. CBC, CTR ve ECB yalnızca gizlilik sağlar."
+      },
+      {
+        "id": 31,
+        "question": "Galois/Counter Mode (GCM — Galois sayaç kipi) kipinde aynı anahtarla aynı nonce ikinci kez kullanılırsa ne kaybedilir?",
+        "options": [
+          "Yalnızca gizlilik",
+          "Yalnızca bütünlük",
+          "Hem gizlilik hem bütünlük",
+          "Hiçbir şey; GCM nonce tekrarına dayanıklıdır"
+        ],
+        "correctIndex": 2,
+        "explanation": "Hem gizlilik hem bütünlük. Gizlilik anahtar akışı tekrarıyla, bütünlük ise GHASH anahtarının çözülebilmesiyle kaybedilir."
+      },
+      {
+        "id": 32,
+        "question": "Disk şifrelemesinde (her sektör bağımsız ve aynı uzunlukta kalmak zorunda) hangi kip kullanılır?",
+        "options": ["XTS", "GCM", "ECB", "CBC"],
+        "correctIndex": 0,
+        "explanation": "XTS. Veri uzunluğunu değiştirmeden ve her sektöre konumuna bağlı farklı dönüşüm uygulayarak ECB'nin desen sızdırma sorununu giderir."
+      },
+      {
+        "id": 33,
+        "question": "Bir saldırgan, içeriği kendi belirlediği iki farklı sözleşme belgesi hazırlayıp bunların özetlerinin aynı olmasını sağlıyor; sonra birini imzalatıp diğerini kullanıyor. Bu saldırı, özet fonksiyonunun hangi özelliğinin kırılmasına dayanır?",
+        "options": [
+          "Ön görüntü direnci",
+          "İkinci ön görüntü direnci",
+          "Çakışma direnci",
+          "Yayılma (diffusion)",
+          "Anahtar bağımsızlığı"
+        ],
+        "correctIndex": 2,
+        "explanation": "Çakışma direnci. Saldırgan iki iletiyi de kendisi seçip H(x₁) = H(x₂) sağlamaktadır (ör. 2017 SHAttered PDF saldırısı). Maliyeti 2^(n/2)'dir."
+      },
+      {
+        "id": 34,
+        "question": "Uzunluk genişletme saldırısının (length extension attack) olanaklı olmasının doğrudan nedeni aşağıdakilerden hangisidir?",
+        "options": [
+          "Özet uzunluğunun 256 bitten kısa olması",
+          "Merkle–Damgård yapısında son zincir değerinin doğrudan özet olarak yayımlanması",
+          "Doldurmanın (padding) iletinin sonuna eklenmesi",
+          "Anahtarın iletiden kısa olması",
+          "Sıkıştırma işlevinin blok şifreden türetilmesi"
+        ],
+        "correctIndex": 1,
+        "explanation": "Merkle–Damgård yapısında son zincir değerinin doğrudan özet olarak yayımlanması. Saldırgan ara durumu gördüğü için zinciri uzatabilir. Savunma: HMAC veya SHA-3 (sünger yapısı)."
+      },
+      {
+        "id": 35,
+        "question": "Aşağıdaki Message Authentication Code (MAC — mesaj doğrulama kodu) yapılarından hangisi bir blok şifreye dayanır?",
+        "options": [
+          "HMAC-SHA256",
+          "Poly1305",
+          "CMAC-AES",
+          "KMAC128",
+          "SHA-3 ile H(m ‖ k)"
+        ],
+        "correctIndex": 2,
+        "explanation": "CMAC-AES. Temelinde blok şifre (AES) vardır. HMAC özet tabanlı, Poly1305 evrensel özetleme tabanlı, KMAC128 ise sünger yapı (SHA-3) tabanlıdır."
+      },
+      {
+        "id": 36,
+        "question": "Bir sistem e = 3 açık üssüyle, dolgu kullanmadan kısa iletiler (örneğin altı haneli doğrulama kodları) şifrelemektedir. Saldırgan şifreli metni yakaladığında iletiyi en kolay hangi yolla okur?",
+        "options": [
+          "n'i genel sayı eleğiyle çarpanlarına ayırarak",
+          "Şifreli metnin tam sayı küp kökünü alarak",
+          "Gizli üs d'yi kaba kuvvetle arayarak",
+          "Miller–Rabin sınamasını şifreli metne uygulayarak",
+          "Çin kalan teoremini şifreli metne uygulayarak"
+        ],
+        "correctIndex": 1,
+        "explanation": "Şifreli metnin tam sayı küp kökünü alarak. m³ < n olduğunda mod işlemi devreye girmez ve c = m³ olur. Savunma: OAEP dolgusu kullanmaktır."
+      },
+      {
+        "id": 37,
+        "question": "Rivest–Shamir–Adleman (RSA — açık anahtarlı şifreleme algoritması) çözme işleminin Çin kalan teoremi (ÇKT — Chinese Remainder Theorem) ile yapılmasının başlıca yararı aşağıdakilerden hangisidir?",
+        "options": [
+          "Gizli anahtarın saklanmasını gereksiz kılar",
+          "Dolgu şemasına gerek bırakmaz",
+          "Çözme işlemini yaklaşık dört kat hızlandırır",
+          "Şifreli metni kısaltır",
+          "Yan kanal saldırılarına karşı koruma sağlar"
+        ],
+        "correctIndex": 2,
+        "explanation": "Çözme işlemini yaklaşık dört kat hızlandırır. Yarı uzunluktaki p ve q modüllerinde iki üs alma toplamda 2 · (1/2)³ = 1/4 maliyet yaratır."
+      },
+      {
+        "id": 38,
+        "question": "Aşağıdaki işlemlerden hangisi, büyük sayılarda verimli (polinom zamanlı) olarak yapılabilir?",
+        "options": [
+          "Bir sayının asal çarpanlarını bulmak",
+          "Bir sayının asal olup olmadığına karar vermek",
+          "Verilen (n, e, c) için mᵉ ≡ c (mod n) sağlayan m'yi bulmak",
+          "Yalnızca n ve e'den φ(n)'i hesaplamak",
+          "Yalnızca açık anahtardan gizli üs d'yi hesaplamak"
+        ],
+        "correctIndex": 1,
+        "explanation": "Bir sayının asal olup olmadığına karar vermek (Miller–Rabin, AKS). Diğer işlemler çarpanlara ayırma zorluğuna denktir."
+      },
+      {
+        "id": 39,
+        "question": "National Institute of Standards and Technology (NIST — ABD Ulusal Standartlar ve Teknoloji Enstitüsü) SP 800-57'ye göre 2048 bitlik bir Rivest–Shamir–Adleman (RSA — açık anahtarlı şifreleme algoritması) anahtarının sağladığı güvenlik düzeyi, kaç bitlik simetrik anahtara denktir?",
+        "options": ["80 bit", "112 bit", "128 bit", "256 bit", "2048 bit"],
+        "correctIndex": 1,
+        "explanation": "112 bit. 128 bitlik simetrik güvenliğe denk olması için 3072 bitlik RSA anahtarı gerekir."
+      },
+      {
+        "id": 40,
+        "question": "Bir sunucu, gönderdiği her kaydı AES-CBC ile şifreliyor ve bütünlüğü sağlamak için şifreli metnin SHA-256 özetini hesaplayıp kaydın yanına ekliyor. Alıcı, özeti yeniden hesaplayıp karşılaştırıyor. Bu düzenin temel kusuru nedir?",
+        "options": [
+          "Kusur yoktur; özet karşılaştırması bütünlüğü sağlar",
+          "Özet anahtarsız olduğundan saldırgan şifreli metni değiştirip özeti yeniden hesaplayabilir; bütünlük için anahtarlı bir etiket gerekir",
+          "SHA-256 yerine MD5 kullanılması gerekirdi",
+          "Özet, şifreli metnin değil düz metnin üzerinden alınmalıydı"
+        ],
+        "correctIndex": 1,
+        "explanation": "Özet anahtarsızdır; saldırgan şifreli metni değiştirip yeni SHA-256 özetini kendisi üretebilir. Bütünlük için HMAC veya AES-GCM gibi anahtarlı bir yapı gerekir."
+      },
+      {
+        "id": 41,
+        "question": "AES-GCM kullanan bir uygulamada her ileti için 96 bitlik bir nonce üretilmesi gerekiyor. Aşağıdakilerden hangisi doğru yaklaşımdır?",
+        "options": [
+          "Nonce sabit tutulur, çünkü anahtar zaten gizlidir",
+          "Her ileti için sıfırdan başlayan bir sayaç kullanılır ve sayacın aynı anahtar altında hiçbir zaman yinelenmemesi güvence altına alınır",
+          "Nonce, iletinin özetinden türetilir",
+          "Nonce'un gizli tutulması yeterlidir; yinelenmesinin sakıncası yoktur"
+        ],
+        "correctIndex": 1,
+        "explanation": "Aynı anahtar altında asla yinelenmeyecek bir sayaç kullanılmalıdır. Nonce tekrarlanırsa GCM'de hem gizlilik hem bütünlük kaybedilir."
+      },
+      {
+        "id": 42,
+        "question": "Parola saklamada kullanılan tuzun (salt) başlıca işlevi aşağıdakilerden hangisidir?",
+        "options": [
+          "Özet hesabını yavaşlatarak kaba kuvvet denemelerini pahalılaştırmak",
+          "Aynı parolanın farklı kullanıcılarda farklı özet vermesini sağlamak ve önceden hesaplanmış tabloların kullanılmasını engellemek",
+          "Parolayı şifreleyerek gerektiğinde geri çözülebilmesini sağlamak",
+          "Özet değerinin uzunluğunu artırarak çakışma direncini yükseltmek"
+        ],
+        "correctIndex": 1,
+        "explanation": "Aynı parolanın farklı kullanıcılarda farklı özet vermesini sağlamak ve gökkuşağı tablolarını işe yaramaz kılmak. Yavaşlatmayı Argon2/bcrypt gibi algoritmaların iş faktörü sağlar."
+      },
+      {
+        "id": 43,
+        "question": "10 MB'lık bir yedek dosyası, alıcının yalnızca açık anahtarı bilinerek güvenli biçimde gönderilecektir. Doğru yaklaşım hangisidir?",
+        "options": [
+          "Dosya, alıcının açık anahtarıyla RSA kullanılarak doğrudan şifrelenir",
+          "Dosya rastgele üretilen bir simetrik anahtarla (örneğin AES-GCM) şifrelenir; yalnızca bu simetrik anahtar alıcının açık anahtarıyla şifrelenip birlikte gönderilir",
+          "Dosya, alıcının açık anahtarı simetrik anahtar olarak kullanılarak AES ile şifrelenir",
+          "Dosya 2048 bitlik parçalara bölünür ve her parça ayrı ayrı RSA ile şifrelenir"
+        ],
+        "correctIndex": 1,
+        "explanation": "Karma (hibrit) şifreleme kullanılır. Açık anahtarlı şifreleme yavaş ve veri boyutu sınırlı olduğu için veri AES-GCM ile, oturum anahtarı RSA ile şifrelenir."
+      },
+      {
+        "id": 44,
+        "question": "Bir uygulama AES-CBC ile şifreleme yapmakta, ancak başlangıç değerini (IV) her ileti için sabit kullanmaktadır. Anahtar gizlidir. Bu seçimin doğrudan sonucu nedir?",
+        "options": [
+          "Hiçbir sonucu yoktur; IV gizli olmadığı için değeri önemsizdir",
+          "Şifreleme deterministik olur: aynı önekle başlayan iki ileti aynı şifreli bloklarla başlar ve saldırgan iletilerin aynı mı farklı mı olduğunu, hatta ortak öneklerini öğrenir",
+          "Çözme işlemi yapılamaz; alıcı metni geri getiremez",
+          "Dolgu gereksiz hâle gelir, çünkü ilk blok sabittir"
+        ],
+        "correctIndex": 1,
+        "explanation": "Şifreleme deterministik olur ve iletiler arasındaki ortak önekler şifreli metinden okunur. IV her ileti için öngörülemez ve yinelenmez olmalıdır."
+      },
+      {
+        "id": 45,
+        "question": "AES-128, AES-192 ve AES-256 sürümlerinin uyguladığı tur sayıları sırasıyla hangisidir?",
+        "options": ["10 · 10 · 10", "10 · 12 · 14", "12 · 14 · 16", "16 · 16 · 16"],
+        "correctIndex": 1,
+        "explanation": "10 · 12 · 14. Blok uzunluğu üç sürümde de 128 bittir; anahtar uzadıkça tur sayısı artar. 16 tur DES'in tur sayısıdır."
+      },
+      {
+        "id": 46,
+        "question": "DES'in (Data Encryption Standard — Veri Şifreleme Standardı) blok uzunluğu kaç bittir?",
+        "options": ["32", "56", "64", "128"],
+        "correctIndex": 2,
+        "explanation": "64 bit (8 bayt). 56 bit DES'in etkin anahtar uzunluğu, 128 bit ise AES'in blok uzunluğudur."
+      },
+      {
+        "id": 47,
+        "question": "RSA'nın (Rivest–Shamir–Adleman — açık anahtarlı şifreleme algoritması) güvenliği hangi problemin zorluğuna dayanır?",
+        "options": [
+          "Ayrık logaritma probleminin çözülmesi",
+          "Büyük bir sayının asal çarpanlarına ayrılması",
+          "Bir özet fonksiyonunda çakışma bulunması",
+          "Eliptik eğri üzerinde nokta çarpımının tersine çevrilmesi"
+        ],
+        "correctIndex": 1,
+        "explanation": "Büyük bir sayının asal çarpanlarına ayrılması. Ayrık logaritma Diffie–Hellman ve ElGamal'in dayanağıdır."
+      },
+      {
+        "id": 48,
+        "question": "Aşağıdakilerden hangisi açık anahtarlı (asimetrik) bir şifreleme algoritmasıdır?",
+        "options": ["AES", "3DES", "RSA", "ChaCha20"],
+        "correctIndex": 2,
+        "explanation": "RSA. AES ve 3DES simetrik blok şifre, ChaCha20 ise simetrik akış şifresidir."
+      },
+      {
+        "id": 49,
+        "question": "[Doğru / Yanlış] Bir iletiyi şifrelemek, o iletinin yolda değiştirilmediğini de garanti eder.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 1,
+        "isTF": true,
+        "explanation": "YANLIŞ. Şifreleme yalnızca gizlilik sağlar. Bütünlük için mesaj doğrulama kodu (MAC) ya da sayısal imza gerekir."
+      },
+      {
+        "id": 50,
+        "question": "[Doğru / Yanlış] Kerckhoffs ilkesine göre bir şifreleme sisteminde gizli kalması gereken tek şey anahtardır.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 0,
+        "isTF": true,
+        "explanation": "DOĞRU. Algoritmanın gizliliğine güvenilmez; algoritma bilinse bile sistem anahtar gizli kaldığı sürece güvenli kalmalıdır."
+      },
+      {
+        "id": 51,
+        "question": "[Doğru / Yanlış] Sezar şifresi, afin şifrenin a = 1 alınmış özel hâlidir.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 0,
+        "isTF": true,
+        "explanation": "DOĞRU. Afin şifre c = (a·p + b) mod 29 kuralında a = 1 konulduğunda c = (p + b) mod 29 (Sezar) elde edilir."
+      },
+      {
+        "id": 52,
+        "question": "[Doğru / Yanlış] Tek alfabeli yerine koyma şifresinin anahtar uzayı 29! kadar büyüktür; bu yüzden şifre frekans analizine de dayanıklıdır.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 1,
+        "isTF": true,
+        "explanation": "YANLIŞ. Anahtar uzayı 29! kadar büyüktür ancak tek alfabeli olduğu için harf sıklıkları korunur ve frekans analiziyle kırılır."
+      },
+      {
+        "id": 53,
+        "question": "[Doğru / Yanlış] Tek kullanımlık şeritte aynı anahtar iki ayrı iletide kullanılırsa güvenlik bozulur.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 0,
+        "isTF": true,
+        "explanation": "DOĞRU. c₁ ⊕ c₂ = p₁ ⊕ p₂ olur; anahtar yok olur ve düz metinler dil istatistiğiyle ayrıştırılabilir."
+      },
+      {
+        "id": 54,
+        "question": "[Doğru / Yanlış] Ders kitabı RSA'sı (textbook RSA), yani c = mᵉ mod n biçiminde dolgu kullanmadan yapılan şifreleme, anahtar yeterince uzun seçildiğinde seçilmiş düz metin saldırılarına karşı güvenlidir.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 1,
+        "isTF": true,
+        "explanation": "YANLIŞ. Ders kitabı RSA belirlenimcidir (IND-CPA sağlamaz), küçük ileti uzayı ve küçük üs saldırılarına açıktır. OAEP dolgusu zorunludur."
+      },
+      {
+        "id": 55,
+        "question": "[Doğru / Yanlış] Mükemmel gizlilik, şifreli metni görmenin düz metin hakkındaki bilgiyi hiç artırmaması demektir.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 0,
+        "isTF": true,
+        "explanation": "DOĞRU. Pr[M = m | C = c] = Pr[M = m]; sonsal olasılık önsel olasılığa eşittir."
+      },
+      {
+        "id": 56,
+        "question": "[Doğru / Yanlış] Tek kullanımlık şerit mükemmel gizli olduğundan, iletinin yolda değiştirilmediğini de garanti eder.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 1,
+        "isTF": true,
+        "explanation": "YANLIŞ. Mükemmel gizlilik bütünlük sağlamaz. Tek kullanımlık şerit değiştirilebilirdir (malleable)."
+      },
+      {
+        "id": 57,
+        "question": "[Doğru / Yanlış] Akış şifresinde şifreleme ve çözme işlemleri aynıdır.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 0,
+        "isTF": true,
+        "explanation": "DOĞRU. Her ikisi de anahtar akışıyla XOR almaktan oluşur: c = m ⊕ z ve m = c ⊕ z."
+      },
+      {
+        "id": 58,
+        "question": "[Doğru / Yanlış] Aynı anahtar ve aynı nonce ile iki farklı ileti şifrelenebilir; güvenlik bundan etkilenmez.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 1,
+        "isTF": true,
+        "explanation": "YANLIŞ. Aynı anahtar ve nonce aynı anahtar akışını verir; c₁ ⊕ c₂ = m₁ ⊕ m₂ nedeniyle gizlilik tamamen bozulur."
+      },
+      {
+        "id": 59,
+        "question": "[Doğru / Yanlış] Bir sunucu, istekleri t = SHA-256(k ‖ m) etiketiyle doğruluyorsa (k gizli anahtar, m istek gövdesi), saldırgan k'yı bilmediği için geçerli hiçbir yeni etiket üretemez.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 1,
+        "isTF": true,
+        "explanation": "YANLIŞ. SHA-256 Merkle–Damgård yapısında olduğu için uzunluk genişletme saldırısıyla k bilinmeden yeni etiket üretilebilir. HMAC-SHA256 kullanılmalıdır."
+      },
+      {
+        "id": 60,
+        "question": "[Doğru / Yanlış] ChaCha20 bugün TLS 1.3'te kullanılan akış şifrelerinden biridir.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 0,
+        "isTF": true,
+        "explanation": "DOĞRU. RFC 8439 ile standartlaştırılmıştır; TLS 1.3, WireGuard ve SSH tarafından kullanılır."
+      },
+      {
+        "id": 61,
+        "question": "[Doğru / Yanlış] Feistel yapısında tur fonksiyonunun tersinir olması zorunludur.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 1,
+        "isTF": true,
+        "explanation": "YANLIŞ. Feistel yapısında f fonksiyonu tersinir olmasa da çözme yapılabilir. SPN yapısında ise S-kutularının tersinir olması zorunludur."
+      },
+      {
+        "id": 62,
+        "question": "[Doğru / Yanlış] Advanced Encryption Standard (AES) bir Feistel şifresidir.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 1,
+        "isTF": true,
+        "explanation": "YANLIŞ. AES bir yerine koyma–permütasyon ağıdır (SPN). DES ve 3DES Feistel şifreleridir."
+      },
+      {
+        "id": 63,
+        "question": "[Doğru / Yanlış] DES'in anahtarı 64 bit olarak saklanır, ancak etkin anahtar uzunluğu 56 bittir.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 0,
+        "isTF": true,
+        "explanation": "DOĞRU. Saklanan 64 bitin 8'i eşlik (parity) bitidir; kaba kuvvet araması 2⁵⁶ anahtar üzerinden yapılır."
+      },
+      {
+        "id": 64,
+        "question": "[Doğru / Yanlış] Çifte şifreleme (2DES), anahtar uzunluğunu iki katına çıkardığı için güvenliği de iki katına çıkarır.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 1,
+        "isTF": true,
+        "explanation": "YANLIŞ. Ortada buluşma saldırısı nedeniyle 2DES'in güvenliği 2¹¹² değil yaklaşık 2⁵⁷ işlemdir."
+      },
+      {
+        "id": 65,
+        "question": "[Doğru / Yanlış] AES'in doğrusal olmayan tek adımı SubBytes'tır.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 0,
+        "isTF": true,
+        "explanation": "DOĞRU. ShiftRows, MixColumns ve AddRoundKey doğrusaldır; doğrusal olmayanlığın tamamı S-kutusundan (SubBytes) gelir."
+      },
+      {
+        "id": 66,
+        "question": "[Doğru / Yanlış] Advanced Encryption Standard (AES) bugün pratikte kırılmış sayılmaktadır.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 1,
+        "isTF": true,
+        "explanation": "YANLIŞ. Tam turlu AES için pratikte uygulanabilir bir saldırı yoktur; AES-128 bugün 128 bit güvenlik düzeyinde kabul edilir."
+      },
+      {
+        "id": 67,
+        "question": "[Doğru / Yanlış] Electronic Codebook (ECB) kipinde aynı düz metin bloğu her zaman aynı şifreli bloğa gider.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 0,
+        "isTF": true,
+        "explanation": "DOĞRU. Bloklar bağımsız şifrelendiği için tekrarlar şifreli metinde de görünür."
+      },
+      {
+        "id": 68,
+        "question": "[Doğru / Yanlış] Cipher Block Chaining (CBC) kipinde Initialization Vector (IV) gizli tutulmalıdır.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 1,
+        "isTF": true,
+        "explanation": "YANLIŞ. IV gizli değildir, açıkça gönderilir; öngörülemez (rastgele) olması gerekir."
+      },
+      {
+        "id": 69,
+        "question": "[Doğru / Yanlış] Counter (CTR) kipinde dolgu (padding) gerekmez.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 0,
+        "isTF": true,
+        "explanation": "DOĞRU. CTR blok şifreyi akış şifresine dönüştürür; son blok kısa olabilir, anahtar akışının gereken kadar baytı kullanılır."
+      },
+      {
+        "id": 70,
+        "question": "[Doğru / Yanlış] PKCS#7 dolgusunda, uzunluğu tam blok katı olan iletiye dolgu eklenmez.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 1,
+        "isTF": true,
+        "explanation": "YANLIŞ. Tam blok katı olsa bile alıcının veri ile dolguyu ayırt edebilmesi için tam bir blok dolgu eklenir (16 baytlık blokta 16 tane 0x10)."
+      },
+      {
+        "id": 71,
+        "question": "[Doğru / Yanlış] Encrypt-then-MAC sırasında alıcı, şifreli metni çözmeden önce doğrulama yapabilir.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 0,
+        "isTF": true,
+        "explanation": "DOĞRU. MAC şifreli metin üzerinden hesaplandığı için önce doğrulanır, doğrulanmazsa çözmeye hiç girişilmez."
+      },
+      {
+        "id": 72,
+        "question": "[Doğru / Yanlış] Doğrulama etiketlerinin karşılaştırılması sıradan bir eşitlik karşılaştırmasıyla yapılabilir.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 1,
+        "isTF": true,
+        "explanation": "YANLIŞ. Sıradan karşılaştırma zamanlama saldırısına açıktır; karşılaştırma sabit zamanlı yapılmalıdır."
+      },
+      {
+        "id": 73,
+        "question": "[Doğru / Yanlış] Özet fonksiyonu anahtarsız bir şifreleme biçimidir; özeti bilen biri uygun araçla özgün iletiyi geri çözebilir.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 1,
+        "isTF": true,
+        "explanation": "YANLIŞ. Özet fonksiyonu şifreleme değildir, tek yönlü bir sıkıştırmadır ve geri çözülemez."
+      },
+      {
+        "id": 74,
+        "question": "[Doğru / Yanlış] Tuz (salt) gizli tutulmalıdır; veritabanında parola özetinin yanında açıkça saklanması tuzun bütün yararını ortadan kaldırır.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 1,
+        "isTF": true,
+        "explanation": "YANLIŞ. Tuz gizli değildir ve tasarım gereği özetin yanında açıkça saklanır. Gizli tutulan değer biberdir (pepper)."
+      },
+      {
+        "id": 75,
+        "question": "[Doğru / Yanlış] n = p·q değerini çarpanlarına ayırabilen bir saldırgan, açık anahtar (n, e) verildiğinde gizli üs d'yi de hesaplayabilir.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 0,
+        "isTF": true,
+        "explanation": "DOĞRU. p ve q bilindiğinde φ(n) = (p−1)(q−1) hesaplanır ve d ≡ e⁻¹ (mod φ(n)) genişletilmiş Öklid ile kolayca bulunur."
+      },
+      {
+        "id": 76,
+        "question": "[Doğru / Yanlış] Bir kurum, anahtar üretimini kolaylaştırmak için bütün çalışanlarına aynı n modülünü verip her birine farklı bir (e, d) çifti atayabilir; modül ortak olsa da üsler farklı olduğundan kimse başkasının iletisini çözemez.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 1,
+        "isTF": true,
+        "explanation": "YANLIŞ. Kendi (e, d) çiftini bilen herkes n'i çarpanlarına ayırıp diğer çalışanların gizli üssünü bulabilir; ayrıca ortak modül saldırısına açıktır."
+      },
+      {
+        "id": 77,
+        "question": "[Doğru / Yanlış] Açık anahtarlı kriptografi kullanıldığında anahtar dağıtımı sorunu tümüyle ortadan kalkar; artık tarafların önceden hiçbir şey üzerinde anlaşmasına gerek yoktur.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 1,
+        "isTF": true,
+        "explanation": "YANLIŞ. Gizli anahtar taşıma sorunu biter ama açık anahtarın kime ait olduğunu doğrulama (kimlik bağlama / PKI / sertifika) sorunu devam eder."
+      },
+      {
+        "id": 78,
+        "question": "[Doğru / Yanlış] 256 bitlik bir özet fonksiyonunda çakışma bulmanın beklenen maliyeti 2¹²⁸ işlemdir.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 0,
+        "isTF": true,
+        "explanation": "DOĞRU. Doğum günü sınırı gereği n bitlik özette çakışma maliyeti 2^(n/2)'dir; n = 256 için 2¹²⁸'dir."
+      },
+      {
+        "id": 79,
+        "question": "[Doğru / Yanlış] Cipher Block Chaining (CBC) kipi, iletinin değiştirilmediğini de garanti eder.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 1,
+        "isTF": true,
+        "explanation": "YANLIŞ. CBC yalnızca gizlilik sağlar; bit çevirme saldırılarına açıktır. Bütünlük için MAC veya AEAD gerekir."
+      },
+      {
+        "id": 80,
+        "question": "[Doğru / Yanlış] Advanced Encryption Standard (AES-256) kullanıldığında tur sayısı da artar.",
+        "options": ["Doğru", "Yanlış"],
+        "correctIndex": 0,
+        "isTF": true,
+        "explanation": "DOĞRU. AES-128'de 10, AES-192'de 12, AES-256'da 14 tur uygulanır."
+      }
+    ];
+
+    const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+    const state = {
+      deck: [],
+      currentIdx: 0,
+      viewMode: 'single',
+      paletteOpen: false,
+      retrySubset: false,
+      showSummary: false
+    };
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = a[i];
+        a[i] = a[j];
+        a[j] = tmp;
+      }
+      return a;
+    }
+
+    function buildDeck(sourceQuestions) {
+      return shuffle(sourceQuestions).map((q) => {
+        const wrappedOptions = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.correctIndex
+        }));
+        return {
+          id: q.id,
+          question: q.question,
+          options: q.isTF ? wrappedOptions : shuffle(wrappedOptions),
+          explanation: q.explanation,
+          selectedIdx: null
+        };
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function getCounts() {
+      let correct = 0;
+      let wrong = 0;
+      for (const q of state.deck) {
+        if (q.selectedIdx === null) continue;
+        if (q.options[q.selectedIdx].isCorrect) correct++;
+        else wrong++;
+      }
+      const total = state.deck.length;
+      const answered = correct + wrong;
+      return { correct, wrong, answered, left: total - answered, total };
+    }
+
+    function updateHeader() {
+      const { correct, wrong, answered, left, total } = getCounts();
+      document.getElementById('statCorrect').textContent = `Doğru: ${correct}`;
+      document.getElementById('statWrong').textContent = `Yanlış: ${wrong}`;
+      document.getElementById('statLeft').textContent = `Kalan: ${left}`;
+
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+      document.getElementById('progressText').textContent = `${answered} / ${total}`;
+
+      const retryBtn = document.getElementById('btnRetryWrong');
+      retryBtn.style.display = wrong > 0 ? 'inline-flex' : 'none';
+      if (wrong > 0) retryBtn.textContent = `Yanlışları Çöz (${wrong})`;
+
+      const sub = document.getElementById('modeSubtitle');
+      sub.textContent = state.retrySubset
+        ? `Yanlış tekrarı: ${total} soru • Sorular ve çoktan seçmeli şıklar karışık`
+        : `${total} soru • Her yeniden çözümde sorular ve çoktan seçmeli şıklar karışır`;
+
+      document.getElementById('btnModeSingle').classList.toggle('active', state.viewMode === 'single');
+      document.getElementById('btnModeList').classList.toggle('active', state.viewMode === 'list');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderQuestionCard(q, index) {
+      const answered = q.selectedIdx !== null;
+      const isUserCorrect = answered && q.options[q.selectedIdx].isCorrect;
+      const correctIdx = q.options.findIndex((o) => o.isCorrect);
+      const correctLetter = LETTERS[correctIdx];
+
+      const optionsHtml = q.options.map((opt, optIdx) => {
+        const letter = LETTERS[optIdx];
+        let cls = 'option-btn';
+        let tag = '';
+
+        if (answered) {
+          if (opt.isCorrect) {
+            cls += ' is-correct';
+            tag = `<span class="opt-tag">✓ Doğru Cevap</span>`;
+          } else if (optIdx === q.selectedIdx) {
+            cls += ' is-wrong';
+            tag = `<span class="opt-tag">✕ Seçiminiz</span>`;
+          } else {
+            cls += ' is-dimmed';
+          }
+        }
+
+        return `
+          <button
+            type="button"
+            class="${cls}"
+            data-qidx="${index}"
+            data-oidx="${optIdx}"
+            ${answered ? 'disabled' : ''}
+          >
+            <span class="opt-letter">${letter}</span>
+            <span class="opt-label">${escapeHtml(opt.text)}</span>
+            ${tag}
+          </button>
+        `;
+      }).join('');
+
+      let feedbackHtml = '';
+      if (answered) {
+        feedbackHtml = `
+          <div class="feedback-box ${isUserCorrect ? 'correct' : 'wrong'}">
+            <div class="feedback-head">
+              ${isUserCorrect ? '✓ Tebrikler, doğru cevap!' : '✕ Yanlış cevap.'}
+            </div>
+            ${!isUserCorrect ? `<div class="feedback-correct-answer">Doğru cevap: ${correctLetter}) ${escapeHtml(q.options[correctIdx].text)}</div>` : ''}
+            <div>${escapeHtml(q.explanation)}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="question-card" id="card-${index}">
+          <div class="q-meta">
+            <span class="q-badge">Soru ${index + 1} / ${state.deck.length}</span>
+            <span class="q-orig">Belge no: #${q.id}</span>
+          </div>
+          <div class="q-text">${escapeHtml(q.question)}</div>
+          <div class="options-list">
+            ${optionsHtml}
+          </div>
+          ${feedbackHtml}
+        </article>
+      `;
+    }
+
+    function renderSummaryCard() {
+      const { correct, wrong, total } = getCounts();
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const msg =
+        pct >= 90 ? 'Harika sonuç! Konulara çok hâkimsin.' :
+        pct >= 75 ? 'Çok iyi gidiyorsun, birkaç tekrar daha tamamdır.' :
+        pct >= 50 ? 'İyi bir temel var; yanlışları tekrar çözmek hızlı katkı sağlar.' :
+        'Başlangıç için güzel pratik. Yanlışlara odaklanıp tekrar deneyebilirsin.';
+
+      return `
+        <section class="summary-card">
+          <div class="summary-title">Test Tamamlandı</div>
+          <div class="summary-score">%${pct}</div>
+          <div class="summary-sub">${msg}</div>
+          <div class="summary-grid">
+            <div class="summary-box c"><div class="num">${correct}</div><div class="lbl">Doğru</div></div>
+            <div class="summary-box w"><div class="num">${wrong}</div><div class="lbl">Yanlış</div></div>
+            <div class="summary-box"><div class="num">${total}</div><div class="lbl">Toplam</div></div>
+          </div>
+          <div class="summary-actions">
+            ${wrong > 0 ? `<button type="button" class="btn btn-primary" id="btnSummaryRetryWrong">Yanlışları Karıştır &amp; Çöz (${wrong})</button>` : ''}
+            <button type="button" class="btn ${wrong === 0 ? 'btn-primary' : ''}" id="btnSummaryRestartAll">Tüm Testi Karıştır &amp; Çöz</button>
+            <button type="button" class="btn" id="btnSummaryReview">Sorulara Göz At</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPalette() {
+      const dots = state.deck.map((q, i) => {
+        let cls = 'p-dot';
+        if (i === state.currentIdx && state.viewMode === 'single') cls += ' current';
+        if (q.selectedIdx !== null) {
+          cls += q.options[q.selectedIdx].isCorrect ? ' correct' : ' wrong';
+        }
+        return `<button type="button" class="${cls}" data-jump="${i}">${i + 1}</button>`;
+      }).join('');
+
+      return `
+        <div class="palette-toggle-row">
+          <button type="button" class="btn" id="btnTogglePalette">
+            ${state.paletteOpen ? 'Soru Haritasını Gizle' : 'Soru Haritasını Göster'} (${state.deck.length})
+          </button>
+          <span class="hint-text">Kısayol: A–E veya 1–5 seç • ← → geçiş</span>
+        </div>
+        <div class="palette-panel ${state.paletteOpen ? '' : 'hidden'}" id="palettePanel">
+          <div class="palette-grid">${dots}</div>
+        </div>
+      `;
+    }
+
+    function render() {
+      updateHeader();
+      const container = document.getElementById('mainContainer');
+
+      if (state.showSummary) {
+        container.innerHTML = renderSummaryCard();
+        const rw = document.getElementById('btnSummaryRetryWrong');
+        if (rw) rw.addEventListener('click', retryWrongQuestions);
+        document.getElementById('btnSummaryRestartAll').addEventListener('click', restartAll);
+        document.getElementById('btnSummaryReview').addEventListener('click', () => {
+          state.showSummary = false;
+          state.viewMode = 'list';
+          render();
+        });
+        return;
+      }
+
+      if (state.viewMode === 'single') {
+        const q = state.deck[state.currentIdx];
+        const { left } = getCounts();
+        const isFirst = state.currentIdx === 0;
+        const isLast = state.currentIdx === state.deck.length - 1;
+
+        container.innerHTML = `
+          ${renderPalette()}
+          ${renderQuestionCard(q, state.currentIdx)}
+          <div class="nav-row">
+            <button type="button" class="btn" id="btnPrev" ${isFirst ? 'disabled' : ''}>← Önceki</button>
+            ${left === 0
+              ? `<button type="button" class="btn btn-primary" id="btnFinish">Sonucu Gör</button>`
+              : `<button type="button" class="btn btn-primary" id="btnNext" ${isLast ? 'disabled' : ''}>Sonraki →</button>`
+            }
+          </div>
+        `;
+
+        document.getElementById('btnTogglePalette').addEventListener('click', () => {
+          state.paletteOpen = !state.paletteOpen;
+          render();
+        });
+
+        const prev = document.getElementById('btnPrev');
+        if (prev) prev.addEventListener('click', () => {
+          if (state.currentIdx > 0) {
+            state.currentIdx--;
+            render();
+          }
+        });
+
+        const next = document.getElementById('btnNext');
+        if (next) next.addEventListener('click', () => {
+          if (state.currentIdx < state.deck.length - 1) {
+            state.currentIdx++;
+            render();
+          }
+        });
+
+        const fin = document.getElementById('btnFinish');
+        if (fin) fin.addEventListener('click', () => {
+          state.showSummary = true;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          render();
+        });
+      } else {
+        const { left } = getCounts();
+        const listHtml = state.deck.map((q, i) => renderQuestionCard(q, i)).join('');
+        container.innerHTML = `
+          ${left === 0 ? renderSummaryCard() : ''}
+          ${listHtml}
+        `;
+        if (left === 0) {
+          const rw = document.getElementById('btnSummaryRetryWrong');
+          if (rw) rw.addEventListener('click', retryWrongQuestions);
+          const ra = document.getElementById('btnSummaryRestartAll');
+          if (ra) ra.addEventListener('click', restartAll);
+          const rev = document.getElementById('btnSummaryReview');
+          if (rev) rev.style.display = 'none';
+        }
+      }
+    }
+
+    function selectOption(qIdx, oIdx) {
+      const q = state.deck[qIdx];
+      if (!q || q.selectedIdx !== null) return;
+      if (oIdx < 0 || oIdx >= q.options.length) return;
+      q.selectedIdx = oIdx;
+
+      if (state.viewMode === 'list') {
+        const oldCard = document.getElementById(`card-${qIdx}`);
+        if (oldCard) {
+          const wrapper = document.createElement('div');
+          wrapper.innerHTML = renderQuestionCard(q, qIdx);
+          oldCard.replaceWith(wrapper.firstElementChild);
+        }
+        updateHeader();
+        if (getCounts().left === 0) {
+          render();
+        }
+      } else {
+        render();
+      }
+    }
+
+    function restartAll() {
+      state.retrySubset = false;
+      state.showSummary = false;
+      state.deck = buildDeck(RAW_QUESTIONS);
+      state.currentIdx = 0;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+      showToast('Sorular ve çoktan seçmeli şıklar karıştırıldı!');
+    }
+
+    function retryWrongQuestions() {
+      const wrongIds = new Set(
+        state.deck
+          .filter((q) => q.selectedIdx !== null && !q.options[q.selectedIdx].isCorrect)
+          .map((q) => q.id)
+      );
+      if (wrongIds.size === 0) return;
+      const subset = RAW_QUESTIONS.filter((q) => wrongIds.has(q.id));
+      state.retrySubset = true;
+      state.showSummary = false;
+      state.deck = buildDeck(subset);
+      state.currentIdx = 0;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+      showToast(`${subset.length} yanlış soru karıştırıldı.`);
+    }
+
+    function applyTheme(dark) {
+      document.body.classList.toggle('dark', dark);
+      document.getElementById('iconSun').style.display = dark ? 'block' : 'none';
+      document.getElementById('iconMoon').style.display = dark ? 'none' : 'block';
+      try { localStorage.setItem('kriptoloji_quiz_theme', dark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    document.getElementById('mainContainer').addEventListener('click', (e) => {
+      const optBtn = e.target.closest('.option-btn');
+      if (optBtn && !optBtn.disabled) {
+        const qIdx = Number(optBtn.dataset.qidx);
+        const oIdx = Number(optBtn.dataset.oidx);
+        selectOption(qIdx, oIdx);
+        return;
+      }
+
+      const jumpBtn = e.target.closest('[data-jump]');
+      if (jumpBtn) {
+        state.currentIdx = Number(jumpBtn.dataset.jump);
+        state.viewMode = 'single';
+        render();
+      }
+    });
+
+    document.getElementById('btnRestart').addEventListener('click', restartAll);
+    document.getElementById('btnRetryWrong').addEventListener('click', retryWrongQuestions);
+
+    document.getElementById('btnModeSingle').addEventListener('click', () => {
+      state.showSummary = false;
+      state.viewMode = 'single';
+      render();
+    });
+
+    document.getElementById('btnModeList').addEventListener('click', () => {
+      state.showSummary = false;
+      state.viewMode = 'list';
+      render();
+    });
+
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      applyTheme(!document.body.classList.contains('dark'));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (state.viewMode !== 'single' || state.showSummary) return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      const key = e.key.toLowerCase();
+      if (key === 'arrowright') {
+        if (state.currentIdx < state.deck.length - 1) {
+          state.currentIdx++;
+          render();
+        }
+      } else if (key === 'arrowleft') {
+        if (state.currentIdx > 0) {
+          state.currentIdx--;
+          render();
+        }
+      } else if (['1', '2', '3', '4', '5'].includes(key)) {
+        selectOption(state.currentIdx, Number(key) - 1);
+      } else if (['a', 'b', 'c', 'd', 'e'].includes(key)) {
+        selectOption(state.currentIdx, key.charCodeAt(0) - 97);
+      }
+    });
+
+    try {
+      const saved = localStorage.getItem('kriptoloji_quiz_theme');
+      if (saved === 'dark') applyTheme(true);
+    } catch (e) {}
+
+    state.deck = buildDeck(RAW_QUESTIONS);
+    render();
+  </script>
+</body>
+</html>

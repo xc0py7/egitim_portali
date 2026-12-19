@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bilgisayar Ağları — 50 Soruluk Etkileşimli Test</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --green-border: #22c55e;
+      --green-text: #14532d;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --red-border: #ef4444;
+      --red-text: #7f1d1d;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --amber-text: #78350f;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    body.dark {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-alt: #18233c;
+      --border: #253352;
+      --border-strong: #33456b;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.18);
+      --green-border: #22c55e;
+      --green-text: #bbf7d0;
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.18);
+      --red-border: #ef4444;
+      --red-text: #fecaca;
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --amber-text: #fde68a;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: var(--text-soft);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-icon {
+      padding: 8px;
+      width: 34px;
+      height: 34px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+    }
+
+    .mode-btn {
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .stat-pill.correct {
+      background: var(--green-bg);
+      border-color: transparent;
+      color: var(--green-text);
+    }
+
+    .stat-pill.wrong {
+      background: var(--red-bg);
+      border-color: transparent;
+      color: var(--red-text);
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 120px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 12px;
+      color: var(--text-soft);
+      white-space: nowrap;
+      min-width: 58px;
+      text-align: right;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    .palette-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hint-text {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .palette-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .palette-panel.hidden {
+      display: none;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px;
+    }
+
+    .p-dot {
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      transition: transform 0.08s ease, border-color 0.15s ease;
+    }
+
+    .p-dot:hover {
+      border-color: var(--accent);
+    }
+
+    .p-dot.current {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .p-dot.correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+
+    .p-dot.wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .q-orig {
+      font-size: 11.5px;
+      color: var(--text-soft);
+    }
+
+    .q-text {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 18px;
+      line-height: 1.58;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 14.5px;
+      line-height: 1.48;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.995);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-label {
+      flex: 1;
+      padding-top: 3px;
+    }
+
+    .opt-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .option-btn.is-correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+      font-weight: 600;
+    }
+
+    .option-btn.is-correct .opt-letter {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .option-btn.is-correct .opt-tag {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .option-btn.is-wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+      font-weight: 600;
+    }
+
+    .option-btn.is-wrong .opt-letter {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    .option-btn.is-wrong .opt-tag {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .option-btn.is-dimmed {
+      opacity: 0.62;
+    }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border-left: 4px solid var(--green);
+      background: var(--surface-alt);
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .feedback-box.wrong {
+      border-left-color: var(--red);
+    }
+
+    .feedback-head {
+      font-weight: 700;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .feedback-box.correct .feedback-head {
+      color: var(--green);
+    }
+
+    .feedback-box.wrong .feedback-head {
+      color: var(--red);
+    }
+
+    .feedback-correct-answer {
+      margin-bottom: 6px;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .nav-row .btn {
+      padding: 10px 18px;
+      font-size: 14px;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .summary-score {
+      font-size: 46px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    .summary-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .summary-sub {
+      color: var(--text-soft);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 440px;
+      margin: 0 auto 22px;
+    }
+
+    .summary-box {
+      padding: 12px 8px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .summary-box .num {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .summary-box .lbl {
+      font-size: 12px;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .summary-box.c .num { color: var(--green); }
+    .summary-box.w .num { color: var(--red); }
+
+    .summary-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--surface);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .question-card {
+        padding: 16px;
+      }
+      .q-text {
+        font-size: 15.5px;
+      }
+      .option-btn {
+        padding: 11px 12px;
+        font-size: 14px;
+      }
+      .brand-title {
+        font-size: 15px;
+      }
+      .opt-tag {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="5" r="2.5"/>
+              <circle cx="5" cy="18" r="2.5"/>
+              <circle cx="19" cy="18" r="2.5"/>
+              <path d="M12 7.5v4.5M12 12l-5.5 4M12 12l5.5 4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">Bilgisayar Ağları Testi</div>
+            <div class="brand-sub" id="modeSubtitle">50 soru • Her yeniden çözümde sorular ve şıklar karışır</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="mode-switch" role="group" aria-label="Görünüm modu">
+            <button type="button" class="mode-btn active" id="btnModeSingle">Tek Tek</button>
+            <button type="button" class="mode-btn" id="btnModeList">Tümü</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnRestart" title="Soruların ve şıkların yerini karıştırarak baştan başla">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+              <path d="M21 3v5h-5"/>
+            </svg>
+            Yeniden Çöz
+          </button>
+          <button type="button" class="btn btn-icon" id="btnTheme" title="Koyu / Açık tema" aria-label="Tema değiştir">
+            <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-14.07 7.07 1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <span class="stat-pill correct" id="statCorrect">Doğru: 0</span>
+        <span class="stat-pill wrong" id="statWrong">Yanlış: 0</span>
+        <span class="stat-pill" id="statLeft">Kalan: 50</span>
+        <button type="button" class="btn" id="btnRetryWrong" style="display:none; padding: 3px 10px; font-size: 12px; border-radius: 999px;">
+          Yanlışları Çöz
+        </button>
+        <div class="progress-wrap">
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-text" id="progressText">0 / 50</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="mainContainer"></main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const RAW_QUESTIONS = [
+      {
+        "id": 1,
+        "question": "Bir kullanıcı aynı switch'e bağlı başka bir bilgisayara erişemiyor. IP yapılandırmaları aynı subnet'te ve doğru; kablo bağlantısı aktif. Switch'in MAC tablosunda hedef cihazın MAC adresi görünmüyor. Öncelikle hangi katman ve mekanizma incelenmelidir?",
+        "options": [
+          "Layer 1 – fiziksel sinyal seviyesi",
+          "Layer 2 – MAC öğrenme ve Ethernet iletimi",
+          "Layer 3 – TTL değeri",
+          "Layer 4 – TCP üçlü el sıkışması"
+        ],
+        "correctIndex": 1,
+        "explanation": "Kablo bağlantısı aktif olduğu için Layer 1 geçilmiştir; IP'ler aynı subnet'te ve doğru olduğu için sorun yönlendirme (Layer 3) değildir. Switch Layer 2'de çalışır; hedef cihazın MAC adresi tabloda görünmüyorsa öncelikle Layer 2 MAC öğrenme ve Ethernet çerçevesi iletimi incelenmelidir."
+      },
+      {
+        "id": 2,
+        "question": "192.168.10.77/26 adresi için doğru ağ adresi ve broadcast adresi hangisidir?",
+        "options": [
+          "Ağ 192.168.10.0 – Broadcast 192.168.10.63",
+          "Ağ 192.168.10.64 – Broadcast 192.168.10.127",
+          "Ağ 192.168.10.64 – Broadcast 192.168.10.191",
+          "Ağ 192.168.10.77 – Broadcast 192.168.10.127"
+        ],
+        "correctIndex": 1,
+        "explanation": "/26 maske 255.255.255.192'dir; host bit sayısı 32 - 26 = 6, blok büyüklüğü 256 - 192 = 64'tür. Aralıklar 0–63, 64–127, 128–191, 192–255 şeklindedir. 77 sayısı 64–127 aralığında olduğu için Ağ: 192.168.10.64, Broadcast: 192.168.10.127 olur."
+      },
+      {
+        "id": 3,
+        "question": "192.168.5.0/24 ağı dört eşit subnet'e ayrılıyor. Oluşan subnet'lerin prefix'i ve her subnet'teki kullanılabilir host sayısı nedir?",
+        "options": [
+          "/25 ve 126 host",
+          "/26 ve 62 host",
+          "/27 ve 30 host",
+          "/28 ve 14 host"
+        ],
+        "correctIndex": 1,
+        "explanation": "4 eşit parça için 2^n ≥ 4 → n = 2 bit ödünç alınır. Yeni prefix: 24 + 2 = /26. Host bit sayısı 32 - 26 = 6 olduğundan kullanılabilir host sayısı 2^6 - 2 = 62'dir."
+      },
+      {
+        "id": 4,
+        "question": "Bir bilgisayar 192.168.1.25/24 adresine, hedef 192.168.2.50 adresine erişmek istiyor. Bilgisayar hedefin kendi subnet'inde olmadığını belirlediğinde Ethernet çerçevesini ilk olarak kimin MAC adresine yöneltir?",
+        "options": [
+          "Hedef sunucunun MAC adresine",
+          "DNS sunucusunun MAC adresine",
+          "Varsayılan ağ geçidinin MAC adresine",
+          "Switch'in yönetim IP'sinin MAC adresine"
+        ],
+        "correctIndex": 2,
+        "explanation": "Kaynak ve hedef farklı subnet'lerde olduğunda bilgisayar paketi doğrudan hedefe gönderemez; IP başlığında hedef IP 192.168.2.50 kalır ama Layer 2 hedef MAC adresi Varsayılan Ağ Geçidi (Default Gateway / Router) MAC adresi olur."
+      },
+      {
+        "id": 5,
+        "question": "172.16.5.141/28 için doğru ağ adresi, broadcast ve kullanılabilir aralık hangisidir?",
+        "options": [
+          "Ağ .128, broadcast .143, host .129–.142",
+          "Ağ .144, broadcast .159, host .145–.158",
+          "Ağ .128, broadcast .159, host .129–.158",
+          "Ağ .140, broadcast .155, host .141–.154"
+        ],
+        "correctIndex": 0,
+        "explanation": "/28 maske 255.255.255.240, blok büyüklüğü 256 - 240 = 16'dır. 141 sayısı 128–143 aralığına düşer. Bu yüzden Ağ: .128, kullanılabilir host: .129–.142, Broadcast: .143 olur."
+      },
+      {
+        "id": 6,
+        "question": "Aşağıdaki adreslerden hangisi özel (private) IPv4 adres aralıklarından birinde yer alır?",
+        "options": [
+          "192.168.45.9",
+          "192.169.45.9",
+          "172.40.1.5",
+          "11.0.0.8"
+        ],
+        "correctIndex": 0,
+        "explanation": "RFC 1918 özel IPv4 aralıkları: 10.0.0.0/8, 172.16.0.0/12 (172.16–172.31) ve 192.168.0.0/16'dır. 192.168.45.9 bu aralıktadır; diğer üç adres public IP'dir."
+      },
+      {
+        "id": 7,
+        "question": "Bir bilgisayar IP adresini, subnet mask'i ve gateway'i DHCP ile alıyor. DHCP sürecinin doğru sıralaması hangisidir?",
+        "options": [
+          "Offer–Discover–Ack–Request",
+          "Discover–Offer–Request–Ack",
+          "Request–Discover–Offer–Ack",
+          "Discover–Request–Ack–Offer"
+        ],
+        "correctIndex": 1,
+        "explanation": "DHCP süreci DORA sırasıyla ilerler: Discover (istemci sunucu arar) → Offer (sunucu IP önerir) → Request (istemci IP'yi ister) → Ack (sunucu onaylar ve kiralama başlar)."
+      },
+      {
+        "id": 8,
+        "question": "Aynı LAN'daki hedef IP'nin MAC adresini öğrenmek için kullanılan mekanizma hangisidir?",
+        "options": ["DNS", "DHCP", "ARP", "NAT"],
+        "correctIndex": 2,
+        "explanation": "ARP (Address Resolution Protocol), IPv4 yerel ağında (LAN) bilinen bir IP adresine karşılık gelen MAC adresini broadcast ARP Request ve unicast ARP Reply ile öğrenir."
+      },
+      {
+        "id": 9,
+        "question": "Router'ın routing table'ında hedef ağ için daha spesifik bir rota ve ayrıca 0.0.0.0/0 rotası bulunuyor. Paket hangi rotaya göre yönlendirilir?",
+        "options": [
+          "Her zaman default route'a",
+          "En uzun prefix eşleşmesini sağlayan rotaya",
+          "En düşük IP adresli next-hop'a",
+          "MAC tablosunda ilk görülen porta"
+        ],
+        "correctIndex": 1,
+        "explanation": "Router En Uzun Prefix Eşleşmesi (Longest Prefix Match) kuralını uygular. Prefix uzunluğu en büyük (en spesifik) rota seçilir; 0.0.0.0/0 yalnızca daha spesifik rota yoksa kullanılır."
+      },
+      {
+        "id": 10,
+        "question": "Bir router'ın routing table'ında 192.168.20.0/24 ağı R2 üzerinden, 10.0.0.0/8 ağı R3 üzerinden ve default route R4 üzerinden tanımlı. 192.168.20.45 hedefli paket hangi next-hop'a gönderilir?",
+        "options": ["R2", "R3", "R4", "Doğrudan hedef host'a"],
+        "correctIndex": 0,
+        "explanation": "Hedef IP 192.168.20.45, 192.168.20.0/24 ağı içine düşer. /24 prefix'i default route'a (/0) göre daha spesifik olduğu için paket R2 next-hop'ına gönderilir."
+      },
+      {
+        "id": 11,
+        "question": "Statik yönlendirme ile dinamik yönlendirme arasındaki temel fark hangisidir?",
+        "options": [
+          "Statik yönlendirme yalnız Layer 2 adres kullanır",
+          "Statik rotalar elle tanımlanır; dinamik rotalar yönlendirme protokolleriyle öğrenilebilir",
+          "Dinamik yönlendirme yalnız tek router bulunan ağlarda çalışır",
+          "Statik yönlendirmede routing table bulunmaz"
+        ],
+        "correctIndex": 1,
+        "explanation": "Statik rotalar yönetici tarafından elle tanımlanır. Dinamik rotalar ise router'ların RIP, OSPF gibi protokollerle komşularından otomatik öğrendiği ve topoloji değişimlerine uyum sağladığı rotalardır."
+      },
+      {
+        "id": 12,
+        "question": "Router üzerinden geçen IP paketinin TTL değeri her yönlendirici geçişinde azalır. TTL'nin sıfıra ulaşması neyi önlemeye yardımcı olur?",
+        "options": [
+          "MAC adresinin değişmesini",
+          "Paketin ağda sonsuz döngüyle dolaşmasını",
+          "DNS kayıtlarının önbelleğe alınmasını",
+          "TCP portlarının açılmasını"
+        ],
+        "correctIndex": 1,
+        "explanation": "TTL (Time To Live) her router (hop) geçişinde 1 azalır. 0'a ulaştığında paket düşürülür (drop); böylece hatalı yönlendirme döngülerinde (routing loop) paketlerin ağda sonsuza kadar dolaşması engellenir."
+      },
+      {
+        "id": 13,
+        "question": "Tracert çıktısında bir ara hop için yıldızlar ve zaman aşımı görülüyor; sonraki hop'lar ise yanıt veriyor. En doğru yorum hangisidir?",
+        "options": [
+          "O hop kesinlikle arızalıdır ve trafik geçemez",
+          "Hedef sistem kapalıdır",
+          "Ara cihaz probe yanıtlarını filtreliyor veya yanıtlamıyor olabilir; yol yine devam ediyor olabilir",
+          "DNS çözümlemesi kesinlikle başarısızdır"
+        ],
+        "correctIndex": 2,
+        "explanation": "Sonraki satırlarda normal yanıtlar geliyorsa bağlantı kopmamıştır; ara cihaz güvenlik politikası gereği ICMP/probe yanıtlarını filtreliyor ama trafiği bir sonraki hop'a iletmeye devam ediyor olabilir."
+      },
+      {
+        "id": 14,
+        "question": "İstemci bir TCP bağlantısı kurarken SYN gönderiyor, karşı taraf SYN-ACK ile yanıtlıyor. Bağlantının normal üçlü el sıkışmayla tamamlanması için istemci ne gönderir?",
+        "options": ["FIN", "ACK", "RST", "DHCP Request"],
+        "correctIndex": 1,
+        "explanation": "TCP üçlü el sıkışma (Three-Way Handshake) sırası: İstemci → SYN, Sunucu → SYN-ACK, İstemci → ACK."
+      },
+      {
+        "id": 15,
+        "question": "Bir uygulama paket kaybına rağmen verinin sıralı ve güvenilir teslimini istiyor. Taşıma katmanında hangi seçim daha uygundur?",
+        "options": ["UDP", "ARP", "TCP", "ICMP"],
+        "correctIndex": 2,
+        "explanation": "TCP bağlantı odaklıdır; onay (ACK), yeniden iletim, sıralı akış ve akış/tıkanıklık kontrolü ile güvenilir veri teslimi sağlar."
+      },
+      {
+        "id": 16,
+        "question": "Canlı ses/video gibi gecikmenin düşük olmasının önemli olduğu ve uygulamanın kayıp/telafi davranışını kendisinin yönetebildiği bir akışta hangi taşıma protokolü tercih edilebilir?",
+        "options": ["UDP", "TCP zorunludur", "ARP", "SMTP"],
+        "correctIndex": 0,
+        "explanation": "UDP bağlantısızdır, el sıkışma yapmaz ve yeniden iletimle bekleme oluşturmadığı için düşük gecikme ve düşük ek yük sunar."
+      },
+      {
+        "id": 17,
+        "question": "Bir istemci aynı IP adresi ve port numarasıyla farklı sunucu süreçlerine ulaşmaya çalışıyor. Port kavramının temel işlevi hangi açıklamada doğru verilmiştir?",
+        "options": [
+          "Fiziksel kabloyu tanımlar",
+          "Aynı cihazdaki ağ hizmeti/uygulama uç noktasını ayırt etmeye yardımcı olur",
+          "IP subnet mask'ini belirler",
+          "MAC adresini DNS'e kaydeder"
+        ],
+        "correctIndex": 1,
+        "explanation": "IP adresi cihazı (bina adresi), port numarası ise cihaz üzerindeki hangi servisin/uygulamanın iletişim kurduğunu (daire/kapı numarası) ayırt eder."
+      },
+      {
+        "id": 18,
+        "question": "Aşağıdaki port–protokol eşleştirmelerinden hangisi doğrudur?",
+        "options": [
+          "53 – DNS",
+          "25 – HTTPS",
+          "443 – POP3",
+          "110 – SSH"
+        ],
+        "correctIndex": 0,
+        "explanation": "53 – DNS doğrudur. Diğerlerinin doğrusu: 25 → SMTP, 443 → HTTPS, 110 → POP3, 22 → SSH."
+      },
+      {
+        "id": 19,
+        "question": "Bir Windows istemcisinde aktif bağlantıları ve dinleyen portları incelemek isteniyor. Ders kapsamında hangi komut kullanılabilir?",
+        "options": ["nslookup", "netstat", "arp -a", "ipconfig /release"],
+        "correctIndex": 1,
+        "explanation": "netstat aktif bağlantıları (ESTABLISHED), dinleyen portları (LISTENING), yerel/uzak adresleri ve -o parametresiyle PID bilgilerini listeler."
+      },
+      {
+        "id": 20,
+        "question": "Kullanıcı web adresini tarayıcıya yazıyor. DNS çözümlemesi önbellekte bulunmuyorsa DNS'in temel görevi hangisidir?",
+        "options": [
+          "TCP bağlantısını şifrelemek",
+          "Alan adını IP adresiyle eşleştirmek",
+          "Ethernet frame'ini yönlendirmek",
+          "Kullanıcıya DHCP lease vermek"
+        ],
+        "correctIndex": 1,
+        "explanation": "DNS internetin telefon rehberidir; insan dostu alan adlarını cihazların ihtiyaç duyduğu sayısal IP adresleriyle eşleştirir."
+      },
+      {
+        "id": 21,
+        "question": "Bir DNS kaydı, alan adının IPv4 adresine karşılık gelmesini sağlar. Hangi kayıt türü bu amaçla kullanılır?",
+        "options": ["MX", "CNAME", "A", "AAAA"],
+        "correctIndex": 2,
+        "explanation": "A kaydı alan adını IPv4 adresine bağlar. AAAA IPv6 adresi, CNAME takma ad (alias), MX ise e-posta sunucusu kaydıdır."
+      },
+      {
+        "id": 22,
+        "question": "Bir alan adının e-posta alımından sorumlu sunucularını belirtmek için hangi DNS kayıt türü kullanılır?",
+        "options": ["MX", "A", "PTR yerine CNAME", "AAAA"],
+        "correctIndex": 0,
+        "explanation": "MX (Mail Exchange) kaydı, bir alan adına gelen e-postaların hangi posta sunucusuna yönlendirileceğini belirtir."
+      },
+      {
+        "id": 23,
+        "question": "HTTPS ile HTTP arasındaki temel güvenlik farkı hangi seçenekte doğru açıklanmıştır?",
+        "options": [
+          "HTTPS yalnız UDP kullanır",
+          "HTTPS, TLS ile bağlantı güvenliği/şifreleme sağlar",
+          "HTTP DNS kullanmaz",
+          "HTTPS MAC adreslerini gizler"
+        ],
+        "correctIndex": 1,
+        "explanation": "HTTP veriyi açık metin taşır. HTTPS ise HTTP iletişimini TLS katmanıyla koruyarak gizlilik, bütünlük ve sunucu doğrulaması sağlar."
+      },
+      {
+        "id": 24,
+        "question": "E-posta istemcisinden mesaj gönderimi ve sunucular arası aktarım için kullanılan protokol hangisidir?",
+        "options": ["IMAP", "POP3", "SMTP", "ARP"],
+        "correctIndex": 2,
+        "explanation": "SMTP (Simple Mail Transfer Protocol) e-posta gönderimi ve sunucular arası aktarım içindir. IMAP eşitler, POP3 indirme odaklıdır."
+      },
+      {
+        "id": 25,
+        "question": "Kullanıcının sunucudaki e-posta klasörlerini ve mesaj durumunu senkron biçimde yönetmesiyle en çok ilişkilendirilen protokol hangisidir?",
+        "options": ["IMAP", "SMTP", "DHCP", "DNS"],
+        "correctIndex": 0,
+        "explanation": "IMAP e-postaları sunucuda tutar ve farklı cihazlarda klasör yapısını ve okundu/okunmadı durumlarını senkronize eder."
+      },
+      {
+        "id": 26,
+        "question": "Bir kullanıcı alan adını doğru yazmasına rağmen yanlış IP adresine yönlendiriliyor. Şüpheli durum, DNS yanıtının yanıltılmasıyla ilgili. Bu olay hangi kavramla adlandırılır?",
+        "options": ["ARP spoofing", "DNS spoofing", "DDoS", "VLAN tagging"],
+        "correctIndex": 1,
+        "explanation": "DNS Spoofing, sahte DNS yanıtlarıyla kullanıcının doğru alan adını yazdığı hâlde yanlış bir IP adresine yönlendirilmesi saldırısıdır."
+      },
+      {
+        "id": 27,
+        "question": "Aynı yerel ağdaki saldırganın IP–MAC eşleşmesini yanıltarak trafiği kendisine yönlendirmeye çalışması hangi saldırı türüdür?",
+        "options": ["DNS spoofing", "ARP spoofing", "SYN-ACK", "DHCP renewal"],
+        "correctIndex": 1,
+        "explanation": "ARP Spoofing, aynı yerel ağda (LAN) sahte IP–MAC eşleşmeleri yayarak trafiği kendi cihazına yönlendirme saldırısıdır."
+      },
+      {
+        "id": 28,
+        "question": "Bir ağ segmentinde iletilen paketlerin gözlemlenmesi ve trafik içeriğinin incelenmesi genel olarak hangi terimle ifade edilir?",
+        "options": ["Routing", "Sniffing", "Subnetting", "NAT"],
+        "correctIndex": 1,
+        "explanation": "Sniffing (Trafik Dinleme), ağdan geçen veri paketlerinin yakalanıp içeriğinin incelenmesidir."
+      },
+      {
+        "id": 29,
+        "question": "Bir web hizmeti çok sayıda farklı kaynaktan gelen yoğun trafik nedeniyle normal kullanıcıların erişimine cevap veremiyor. Bu olay en uygun hangi kavramla açıklanır?",
+        "options": ["DDoS", "DNS A kaydı", "DHCP", "TCP ACK"],
+        "correctIndex": 0,
+        "explanation": "DDoS (Distributed Denial of Service), çok sayıda farklı kaynaktan eş zamanlı yoğun trafik göndererek hedef hizmetin kaynaklarını tüketme saldırısıdır."
+      },
+      {
+        "id": 30,
+        "question": "DoS ile DDoS arasındaki ayırt edici fark hangi seçenekte en doğru verilmiştir?",
+        "options": [
+          "DoS sadece kablosuz ağda olur; DDoS kablolu ağda",
+          "DDoS saldırı trafiğinin çok sayıda kaynaktan gelmesiyle karakterize edilir",
+          "DoS Layer 2, DDoS yalnız Layer 7 olmak zorundadır",
+          "DDoS her zaman DNS kayıtlarını değiştirir"
+        ],
+        "correctIndex": 1,
+        "explanation": "DoS tek bir kaynaktan yapılırken, DDoS (Dağıtık Hizmet Engelleme) saldırı trafiğinin çok sayıda kaynaktan eş zamanlı gelmesiyle ayırt edilir."
+      },
+      {
+        "id": 31,
+        "question": "Kurum, misafirlerin internete çıkmasını sağlarken iç sunuculara erişmesini engellemek istiyor. Ağları ayırmak ve erişimi kurallarla sınırlandırmak için en uygun yaklaşım hangisidir?",
+        "options": [
+          "Tüm cihazları aynı VLAN'a almak",
+          "Guest ve kurum ağını segmentlere/VLAN'lara ayırıp firewall/ACL ile erişimi kontrol etmek",
+          "SSID adını gizlemek tek başına yeterlidir",
+          "DHCP'yi kapatmak"
+        ],
+        "correctIndex": 1,
+        "explanation": "Mantıksal ayrım için Guest ve Personel ağları farklı VLAN'lara ayrılır ve aralarındaki trafik Firewall / ACL kurallarıyla sınırlandırılır."
+      },
+      {
+        "id": 32,
+        "question": "Firewall'ın temel görevi hangi seçenekte doğru ifade edilmiştir?",
+        "options": [
+          "Her cihaz için MAC adresi üretmek",
+          "Trafiği tanımlı güvenlik kurallarına göre izin vermek veya engellemek",
+          "DNS alan adlarını IP'ye çevirmek",
+          "Kablodaki elektrik sinyalini güçlendirmek"
+        ],
+        "correctIndex": 1,
+        "explanation": "Firewall, kaynak, hedef, port, protokol ve bağlantı durumuna göre ağ trafiğini denetleyip tanımlı kurallara göre izin veren veya engelleyen sistemdir."
+      },
+      {
+        "id": 33,
+        "question": "Bir kurum kablosuz ağında SSID'nin gizlenmesiyle ilgili en doğru değerlendirme hangisidir?",
+        "options": [
+          "Ağ şifrelemesi yerine geçer",
+          "Yetkisiz erişimi tek başına önler",
+          "Ağ adının yayınlanmasını azaltabilir ancak güçlü kimlik doğrulama/şifrelemenin yerini tutmaz",
+          "WPA3'ü otomatik etkinleştirir"
+        ],
+        "correctIndex": 2,
+        "explanation": "SSID gizlemek ağ adının sıradan listelerde görünmesini azaltabilir ama pasif dinlemeyle yine bulunabilir; WPA2/WPA3 gibi güçlü şifreleme ve kimlik doğrulamanın yerini tutmaz."
+      },
+      {
+        "id": 34,
+        "question": "Kablosuz ağ güvenliği açısından aşağıdaki seçeneklerden hangisi güncel ve daha güçlü tercih olarak ders kapsamında vurgulanmıştır?",
+        "options": [
+          "WEP",
+          "WPA (ilk sürüm)",
+          "WPA2-AES veya WPA3",
+          "Açık ağ + gizli SSID"
+        ],
+        "correctIndex": 2,
+        "explanation": "WEP ve ilk WPA eskidir/güvensizdir. Güncel ve güvenli tercih WPA2-AES (CCMP) veya destekleyen cihazlarda WPA3'tür."
+      },
+      {
+        "id": 35,
+        "question": "Bir kullanıcı Wi-Fi'ye bağlanıyor ancak internete çıkamıyor. Aynı AP'ye bağlı başka kullanıcılar internete erişebiliyor. Bu bulgu en doğru nasıl ele alınmalıdır?",
+        "options": [
+          "Kablosuz radyo kesin arızalıdır",
+          "İstemci bağlantısı var diye IP/gateway/DNS ve erişim politikası sorunları dışlanamaz; istemci yapılandırması incelenmelidir",
+          "Router'ın tüm yönlendirmesi kesin çökmüştür",
+          "Sorun mutlaka DDoS'tur"
+        ],
+        "correctIndex": 1,
+        "explanation": "Diğer kullanıcılar erişebildiğine göre AP ve router çalışmaktadır. Sorun tek kullanıcıda olduğundan o istemcinin IP, subnet mask, gateway, DNS ayarları ve erişim politikaları incelenmelidir."
+      },
+      {
+        "id": 36,
+        "question": "2.4 GHz ve 5 GHz bantlarını değerlendirirken hangi ifade daha doğrudur?",
+        "options": [
+          "2.4 GHz her koşulda daha hızlıdır",
+          "5 GHz her zaman daha uzağa ulaşır",
+          "Bant seçimi kapsama, engeller, parazit ve kapasite koşullarına göre değerlendirilir; 5 GHz genellikle daha yüksek kapasite sunabilir fakat menzili/duvar geçişi daha sınırlı olabilir",
+          "İkisi de kablolu Ethernet standardıdır"
+        ],
+        "correctIndex": 2,
+        "explanation": "2.4 GHz daha geniş kapsama ve iyi duvar geçişi sunar ancak parazitlidir. 5 GHz daha yüksek kapasite ve daha az parazit sunar, fakat menzili ve duvar geçişi daha sınırlıdır."
+      },
+      {
+        "id": 37,
+        "question": "Evil Twin olarak adlandırılan kablosuz tehdit hangi durumu anlatır?",
+        "options": [
+          "Bir router'ın iki subnet'e statik rota vermesi",
+          "Meşru ağa benzer isimle sahte erişim noktası oluşturup kullanıcıları bağlanmaya kandırma",
+          "Switch'in MAC tablosunu öğrenmesi",
+          "DHCP'nin IP dağıtması"
+        ],
+        "correctIndex": 1,
+        "explanation": "Evil Twin, saldırganın meşru bir Wi-Fi ağına benzer isimle sahte erişim noktası açarak kullanıcıları kandırıp trafiğini izleme veya bilgi çalma saldırısıdır."
+      },
+      {
+        "id": 38,
+        "question": "HTTPS/TLS kullanılması sniffing riskine karşı ne sağlar?",
+        "options": [
+          "Ağda hiçbir metadata görünmez",
+          "İletişim içeriğinin gizliliğini ve bütünlüğünü korumaya yardımcı olur; trafik özellikleri/metadata yine görülebilir",
+          "ARP spoofing'i tüm ağlarda otomatik engeller",
+          "DDoS'u imkânsız hale getirir"
+        ],
+        "correctIndex": 1,
+        "explanation": "HTTPS/TLS uygulama verisini şifreleyerek gizlilik ve bütünlük sağlar; ancak hedef IP, paket boyutu ve zamanlama gibi metadata hâlâ görülebilir."
+      },
+      {
+        "id": 39,
+        "question": "Aşağıdaki eşleştirmelerden hangisi yanlıştır?",
+        "options": [
+          "Layer 1 – bit/sinyal ve fiziksel ortam",
+          "Layer 2 – Ethernet çerçevesi ve MAC",
+          "Layer 3 – IP adresleme ve yönlendirme",
+          "Layer 4 – MAC tablosu öğrenme"
+        ],
+        "correctIndex": 3,
+        "explanation": "Layer 4 TCP, UDP, port numaraları ve uçtan uca iletimden sorumludur. MAC tablosu öğrenme Layer 2 (Switch) görevidir."
+      },
+      {
+        "id": 40,
+        "question": "Bir bilgisayarın IP adresi 192.168.1.10/24, gateway'i 192.168.2.1 olarak ayarlanmış. Aynı LAN'da normal /24 yapılandırma varsayımıyla bu gateway tanımı neden sorunludur?",
+        "options": [
+          "Gateway port numarası eksiktir",
+          "Gateway IP'si istemcinin yerel subnet'i dışında görünür; doğrudan yerel next-hop erişimi için subnet yapılandırması uyumsuzdur",
+          "/24 maskesi gateway kullanımına izin vermez",
+          "Gateway yalnız public IP olabilir"
+        ],
+        "correctIndex": 1,
+        "explanation": "Default Gateway cihazın yerel subnet'i içinde (192.168.1.0–255) olmalıdır. 192.168.2.1 farklı subnet'te olduğu için bilgisayar ARP ile gateway'in MAC adresini bulamaz."
+      },
+      {
+        "id": 41,
+        "question": "192.168.1.130/26 adresi hangi subnet'e aittir?",
+        "options": [
+          "192.168.1.0/26",
+          "192.168.1.64/26",
+          "192.168.1.128/26",
+          "192.168.1.192/26"
+        ],
+        "correctIndex": 2,
+        "explanation": "/26 maske 255.255.255.192, blok büyüklüğü 64'tür. Aralıklar 0–63, 64–127, 128–191, 192–255. 130 sayısı 128–191 aralığına düştüğünden ağ adresi 192.168.1.128/26 olur."
+      },
+      {
+        "id": 42,
+        "question": "Bir kullanıcı IP adresine ping atabiliyor ancak web uygulaması açılmıyor. Bu sonuçtan çıkarılabilecek en doğru yorum hangisidir?",
+        "options": [
+          "Web hizmeti kesin çalışıyor",
+          "IP erişimi/ICMP yanıtı alınması, TCP portu, TLS veya uygulamanın sağlıklı olduğunu tek başına kanıtlamaz",
+          "DNS kesin arızalıdır",
+          "Kullanıcı subnet mask'ini mutlaka yanlış girmiştir"
+        ],
+        "correctIndex": 1,
+        "explanation": "Ping (ICMP) yalnızca Layer 3 IP ulaşılabilirliğini test eder. Sunucudaki web servisi kapalı olabilir, TCP 80/443 portu engelli olabilir veya TLS/uygulama hatası olabilir."
+      },
+      {
+        "id": 43,
+        "question": "Bir yönlendirici hedef IP için uygun rota bulamaz; routing table'da da default route yoktur. Beklenen davranış hangisidir?",
+        "options": [
+          "Paketi tüm switch portlarına broadcast eder",
+          "Paketi DNS sunucusuna yollar",
+          "Paketi yönlendirecek bir yol bulamadığından iletemez; drop/ulaşılamaz sonucu oluşabilir",
+          "Hedef MAC'i ARP ile internet genelinde arar"
+        ],
+        "correctIndex": 2,
+        "explanation": "Hedef için eşleşen rota ve yedek 0.0.0.0/0 (default route) yoksa router paketi düşürür (drop) ve hedefe ulaşılamaz sonucu oluşabilir."
+      },
+      {
+        "id": 44,
+        "question": "Ağdaki bilgisayarlar kendi subnet'lerinde iletişim kurabiliyor ancak başka subnet'teki sunucuya erişemiyor. IP ve maskeler doğru. Sorunu sistematik incelemede hangi kontrol dizisi daha anlamlıdır?",
+        "options": [
+          "Yalnız tarayıcı önbelleğini temizlemek",
+          "Gateway yapılandırması/erişimi, router arayüzlerinin durumu, routing table ve dönüş rotasını kontrol etmek",
+          "SSID adını değiştirmek",
+          "E-posta POP3 ayarını kontrol etmek"
+        ],
+        "correctIndex": 1,
+        "explanation": "Aynı subnet içi iletişim çalışıyorsa sorun Layer 3 yönlendirmededir. Kontrol sırası: Gateway → Router arayüzleri → Routing table → Karşı tarafın dönüş rotası."
+      },
+      {
+        "id": 45,
+        "question": "Bir web isteği sırasında DNS çözümleme, hedefe yönlendirme, taşıma bağlantısı ve HTTP isteği sırasıyla farklı işlevler yürütür. DNS'in başarılı olması hangi sonucu tek başına garanti etmez?",
+        "options": [
+          "Alan adının bir IP yanıtı almış olmasını",
+          "Web sunucusunun TCP/443 veya uygulama düzeyinde erişilebilir ve sağlıklı olmasını",
+          "Resolver'ın yanıt üretmesini",
+          "DNS kayıtlarının sorgulanabilmesini"
+        ],
+        "correctIndex": 1,
+        "explanation": "DNS yalnızca alan adının IP karşılığını bulur. O IP'deki sunucunun açık olduğunu, TCP/443 portunun dinlediğini veya uygulamanın hatasız çalıştığını garanti etmez."
+      },
+      {
+        "id": 46,
+        "question": "Bir switch hedef MAC adresini MAC tablosunda bulamazsa Ethernet çerçevesi için tipik davranış hangisidir (kaynak port hariç)?",
+        "options": [
+          "Çerçeveyi yalnız router'a gönderir",
+          "Bilinmeyen unicast'i ilgili VLAN içindeki diğer uygun portlara flood eder",
+          "Hedef IP'yi DNS'e sorar",
+          "TCP bağlantısını resetler"
+        ],
+        "correctIndex": 1,
+        "explanation": "Hedef MAC tabloda yoksa (unknown unicast), switch çerçeveyi kaynak port hariç ilgili VLAN'daki diğer uygun portlara çoğaltarak gönderir (flood eder)."
+      },
+      {
+        "id": 47,
+        "question": "Aşağıdaki güvenlik önlemi–risk eşleştirmelerinden hangisi en tutarlıdır?",
+        "options": [
+          "WPA2/WPA3 – kablosuz bağlantı güvenliği; firewall/ACL – trafik erişim kontrolü; VLAN/segmentasyon – ağları ayırma",
+          "SSID gizleme – tüm saldırıları engelleme; DNS – paket şifreleme; VLAN – TLS sertifikası",
+          "DHCP – web içeriğini şifreleme; ARP – e-posta gönderme; TCP – subnet bölme",
+          "DDoS – DNS kayıt türü; sniffing – IP adresi tahsisi; firewall – MAC üretimi"
+        ],
+        "correctIndex": 0,
+        "explanation": "WPA2/WPA3 kablosuz erişimde şifreleme/kimlik doğrulama sağlar; Firewall/ACL trafiği denetler; VLAN/Segmentasyon ağı mantıksal bölümlere ayırır."
+      },
+      {
+        "id": 48,
+        "question": "Bir cihazın ipconfig /all çıktısında IPv4 adresi ve maskesi mevcut, fakat Default Gateway alanı boş. Kullanıcı farklı ağlardaki kaynaklara ulaşamıyor. En olası açıklama hangisidir?",
+        "options": [
+          "Yerel subnet içi iletişim için de her zaman DNS şarttır",
+          "Cihazın yerel ağ dışına paket göndereceği varsayılan next-hop tanımlı değildir",
+          "MAC adresi 32 bit olmalıdır",
+          "TCP üçlü el sıkışması gateway'i otomatik atar"
+        ],
+        "correctIndex": 1,
+        "explanation": "Default Gateway boşsa cihaz kendi yerel ağındaki cihazlarla konuşabilir ama farklı subnet veya internet hedefleri için varsayılan çıkış noktasını (next-hop router) bilemez."
+      },
+      {
+        "id": 49,
+        "question": "Aşağıdaki ifadelerden hangisi IP ve MAC adreslerinin görevini doğru ayırır?",
+        "options": [
+          "MAC ağlar arası yönlendirme, IP aynı LAN'da frame iletimi içindir",
+          "IP mantıksal adresleme ve ağlar arası yönlendirmede; MAC yerel bağlantıdaki Ethernet frame tesliminde kullanılır",
+          "IP yalnız Layer 2, MAC yalnız Layer 4'tür",
+          "IP ve MAC aynı adresin iki yazım biçimidir"
+        ],
+        "correctIndex": 1,
+        "explanation": "IP (Layer 3, 32-bit IPv4) mantıksal adresleme ve ağlar arası yönlendirmede; MAC (Layer 2, 48-bit) aynı yerel bağlantıdaki Ethernet frame tesliminde kullanılır."
+      },
+      {
+        "id": 50,
+        "question": "Bir kurumda kablosuz Staff ve Guest SSID'leri oluşturulmuş ancak ikisi aynı VLAN'da ve aralarında erişim kuralı yok. Yalnız SSID'lerin farklı olması neyi garanti etmez?",
+        "options": [
+          "İki farklı ağ adı yayınlanmasını",
+          "Misafirlerin kurum içi sunuculara erişememesini; gerçek izolasyon için segmentasyon ve erişim kontrolü gerekir",
+          "İstemcilerin SSID seçebilmesini",
+          "Kablosuz erişim noktası kullanılmasını"
+        ],
+        "correctIndex": 1,
+        "explanation": "İki SSID aynı VLAN'daysa ve arada Firewall/ACL yoksa misafirler kurum içi sunuculara erişebilir. Gerçek izolasyon için farklı VLAN ve erişim kuralları şarttır."
+      }
+    ];
+
+    const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+    const state = {
+      deck: [],
+      currentIdx: 0,
+      viewMode: 'single',
+      paletteOpen: false,
+      retrySubset: false,
+      showSummary: false
+    };
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = a[i];
+        a[i] = a[j];
+        a[j] = tmp;
+      }
+      return a;
+    }
+
+    function buildDeck(sourceQuestions) {
+      return shuffle(sourceQuestions).map((q) => {
+        const wrappedOptions = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.correctIndex
+        }));
+        return {
+          id: q.id,
+          question: q.question,
+          options: shuffle(wrappedOptions),
+          explanation: q.explanation,
+          selectedIdx: null
+        };
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function getCounts() {
+      let correct = 0;
+      let wrong = 0;
+      for (const q of state.deck) {
+        if (q.selectedIdx === null) continue;
+        if (q.options[q.selectedIdx].isCorrect) correct++;
+        else wrong++;
+      }
+      const total = state.deck.length;
+      const answered = correct + wrong;
+      return { correct, wrong, answered, left: total - answered, total };
+    }
+
+    function updateHeader() {
+      const { correct, wrong, answered, left, total } = getCounts();
+      document.getElementById('statCorrect').textContent = `Doğru: ${correct}`;
+      document.getElementById('statWrong').textContent = `Yanlış: ${wrong}`;
+      document.getElementById('statLeft').textContent = `Kalan: ${left}`;
+
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+      document.getElementById('progressText').textContent = `${answered} / ${total}`;
+
+      const retryBtn = document.getElementById('btnRetryWrong');
+      retryBtn.style.display = wrong > 0 ? 'inline-flex' : 'none';
+      if (wrong > 0) retryBtn.textContent = `Yanlışları Çöz (${wrong})`;
+
+      const sub = document.getElementById('modeSubtitle');
+      sub.textContent = state.retrySubset
+        ? `Yanlış tekrarı: ${total} soru • Sorular ve şıklar karışık`
+        : `${total} soru • Her yeniden çözümde sorular ve şıklar karışır`;
+
+      document.getElementById('btnModeSingle').classList.toggle('active', state.viewMode === 'single');
+      document.getElementById('btnModeList').classList.toggle('active', state.viewMode === 'list');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderQuestionCard(q, index) {
+      const answered = q.selectedIdx !== null;
+      const isUserCorrect = answered && q.options[q.selectedIdx].isCorrect;
+      const correctIdx = q.options.findIndex((o) => o.isCorrect);
+      const correctLetter = LETTERS[correctIdx];
+
+      const optionsHtml = q.options.map((opt, optIdx) => {
+        const letter = LETTERS[optIdx];
+        let cls = 'option-btn';
+        let tag = '';
+
+        if (answered) {
+          if (opt.isCorrect) {
+            cls += ' is-correct';
+            tag = `<span class="opt-tag">✓ Doğru Cevap</span>`;
+          } else if (optIdx === q.selectedIdx) {
+            cls += ' is-wrong';
+            tag = `<span class="opt-tag">✕ Seçiminiz</span>`;
+          } else {
+            cls += ' is-dimmed';
+          }
+        }
+
+        return `
+          <button
+            type="button"
+            class="${cls}"
+            data-qidx="${index}"
+            data-oidx="${optIdx}"
+            ${answered ? 'disabled' : ''}
+          >
+            <span class="opt-letter">${letter}</span>
+            <span class="opt-label">${escapeHtml(opt.text)}</span>
+            ${tag}
+          </button>
+        `;
+      }).join('');
+
+      let feedbackHtml = '';
+      if (answered) {
+        feedbackHtml = `
+          <div class="feedback-box ${isUserCorrect ? 'correct' : 'wrong'}">
+            <div class="feedback-head">
+              ${isUserCorrect ? '✓ Tebrikler, doğru cevap!' : '✕ Yanlış cevap.'}
+            </div>
+            ${!isUserCorrect ? `<div class="feedback-correct-answer">Doğru cevap: ${correctLetter}) ${escapeHtml(q.options[correctIdx].text)}</div>` : ''}
+            <div>${escapeHtml(q.explanation)}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="question-card" id="card-${index}">
+          <div class="q-meta">
+            <span class="q-badge">Soru ${index + 1} / ${state.deck.length}</span>
+            <span class="q-orig">Belge no: #${q.id}</span>
+          </div>
+          <div class="q-text">${escapeHtml(q.question)}</div>
+          <div class="options-list">
+            ${optionsHtml}
+          </div>
+          ${feedbackHtml}
+        </article>
+      `;
+    }
+
+    function renderSummaryCard() {
+      const { correct, wrong, total } = getCounts();
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const msg =
+        pct >= 90 ? 'Harika sonuç! Konulara çok hâkimsin.' :
+        pct >= 75 ? 'Çok iyi gidiyorsun, birkaç tekrar daha tamamdır.' :
+        pct >= 50 ? 'İyi bir temel var; yanlışları tekrar çözmek hızlı katkı sağlar.' :
+        'Başlangıç için güzel pratik. Yanlışlara odaklanıp tekrar deneyebilirsin.';
+
+      return `
+        <section class="summary-card">
+          <div class="summary-title">Test Tamamlandı</div>
+          <div class="summary-score">%${pct}</div>
+          <div class="summary-sub">${msg}</div>
+          <div class="summary-grid">
+            <div class="summary-box c"><div class="num">${correct}</div><div class="lbl">Doğru</div></div>
+            <div class="summary-box w"><div class="num">${wrong}</div><div class="lbl">Yanlış</div></div>
+            <div class="summary-box"><div class="num">${total}</div><div class="lbl">Toplam</div></div>
+          </div>
+          <div class="summary-actions">
+            ${wrong > 0 ? `<button type="button" class="btn btn-primary" id="btnSummaryRetryWrong">Yanlışları Karıştır &amp; Çöz (${wrong})</button>` : ''}
+            <button type="button" class="btn ${wrong === 0 ? 'btn-primary' : ''}" id="btnSummaryRestartAll">Tüm Testi Karıştır &amp; Çöz</button>
+            <button type="button" class="btn" id="btnSummaryReview">Sorulara Göz At</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPalette() {
+      const dots = state.deck.map((q, i) => {
+        let cls = 'p-dot';
+        if (i === state.currentIdx && state.viewMode === 'single') cls += ' current';
+        if (q.selectedIdx !== null) {
+          cls += q.options[q.selectedIdx].isCorrect ? ' correct' : ' wrong';
+        }
+        return `<button type="button" class="${cls}" data-jump="${i}">${i + 1}</button>`;
+      }).join('');
+
+      return `
+        <div class="palette-toggle-row">
+          <button type="button" class="btn" id="btnTogglePalette">
+            ${state.paletteOpen ? 'Soru Haritasını Gizle' : 'Soru Haritasını Göster'} (${state.deck.length})
+          </button>
+          <span class="hint-text">Kısayol: A–D veya 1–4 seç • ← → geçiş</span>
+        </div>
+        <div class="palette-panel ${state.paletteOpen ? '' : 'hidden'}" id="palettePanel">
+          <div class="palette-grid">${dots}</div>
+        </div>
+      `;
+    }
+
+    function render() {
+      updateHeader();
+      const container = document.getElementById('mainContainer');
+
+      if (state.showSummary) {
+        container.innerHTML = renderSummaryCard();
+        const rw = document.getElementById('btnSummaryRetryWrong');
+        if (rw) rw.addEventListener('click', retryWrongQuestions);
+        document.getElementById('btnSummaryRestartAll').addEventListener('click', restartAll);
+        document.getElementById('btnSummaryReview').addEventListener('click', () => {
+          state.showSummary = false;
+          state.viewMode = 'list';
+          render();
+        });
+        return;
+      }
+
+      if (state.viewMode === 'single') {
+        const q = state.deck[state.currentIdx];
+        const { left } = getCounts();
+        const isFirst = state.currentIdx === 0;
+        const isLast = state.currentIdx === state.deck.length - 1;
+
+        container.innerHTML = `
+          ${renderPalette()}
+          ${renderQuestionCard(q, state.currentIdx)}
+          <div class="nav-row">
+            <button type="button" class="btn" id="btnPrev" ${isFirst ? 'disabled' : ''}>← Önceki</button>
+            ${left === 0
+              ? `<button type="button" class="btn btn-primary" id="btnFinish">Sonucu Gör</button>`
+              : `<button type="button" class="btn btn-primary" id="btnNext" ${isLast ? 'disabled' : ''}>Sonraki →</button>`
+            }
+          </div>
+        `;
+
+        document.getElementById('btnTogglePalette').addEventListener('click', () => {
+          state.paletteOpen = !state.paletteOpen;
+          render();
+        });
+
+        const prev = document.getElementById('btnPrev');
+        if (prev) prev.addEventListener('click', () => {
+          if (state.currentIdx > 0) {
+            state.currentIdx--;
+            render();
+          }
+        });
+
+        const next = document.getElementById('btnNext');
+        if (next) next.addEventListener('click', () => {
+          if (state.currentIdx < state.deck.length - 1) {
+            state.currentIdx++;
+            render();
+          }
+        });
+
+        const fin = document.getElementById('btnFinish');
+        if (fin) fin.addEventListener('click', () => {
+          state.showSummary = true;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          render();
+        });
+      } else {
+        const { left } = getCounts();
+        const listHtml = state.deck.map((q, i) => renderQuestionCard(q, i)).join('');
+        container.innerHTML = `
+          ${left === 0 ? renderSummaryCard() : ''}
+          ${listHtml}
+        `;
+        if (left === 0) {
+          const rw = document.getElementById('btnSummaryRetryWrong');
+          if (rw) rw.addEventListener('click', retryWrongQuestions);
+          const ra = document.getElementById('btnSummaryRestartAll');
+          if (ra) ra.addEventListener('click', restartAll);
+          const rev = document.getElementById('btnSummaryReview');
+          if (rev) rev.style.display = 'none';
+        }
+      }
+    }
+
+    function selectOption(qIdx, oIdx) {
+      const q = state.deck[qIdx];
+      if (!q || q.selectedIdx !== null) return;
+      if (oIdx < 0 || oIdx >= q.options.length) return;
+      q.selectedIdx = oIdx;
+
+      if (state.viewMode === 'list') {
+        const oldCard = document.getElementById(`card-${qIdx}`);
+        if (oldCard) {
+          const wrapper = document.createElement('div');
+          wrapper.innerHTML = renderQuestionCard(q, qIdx);
+          oldCard.replaceWith(wrapper.firstElementChild);
+        }
+        updateHeader();
+        if (getCounts().left === 0) {
+          render();
+        }
+      } else {
+        render();
+      }
+    }
+
+    function restartAll() {
+      state.retrySubset = false;
+      state.showSummary = false;
+      state.deck = buildDeck(RAW_QUESTIONS);
+      state.currentIdx = 0;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+      showToast('Sorular ve şıklar yeniden karıştırıldı!');
+    }
+
+    function retryWrongQuestions() {
+      const wrongIds = new Set(
+        state.deck
+          .filter((q) => q.selectedIdx !== null && !q.options[q.selectedIdx].isCorrect)
+          .map((q) => q.id)
+      );
+      if (wrongIds.size === 0) return;
+      const subset = RAW_QUESTIONS.filter((q) => wrongIds.has(q.id));
+      state.retrySubset = true;
+      state.showSummary = false;
+      state.deck = buildDeck(subset);
+      state.currentIdx = 0;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+      showToast(`${subset.length} yanlış soru karıştırıldı.`);
+    }
+
+    function applyTheme(dark) {
+      document.body.classList.toggle('dark', dark);
+      document.getElementById('iconSun').style.display = dark ? 'block' : 'none';
+      document.getElementById('iconMoon').style.display = dark ? 'none' : 'block';
+      try { localStorage.setItem('aglar_quiz_theme', dark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    document.getElementById('mainContainer').addEventListener('click', (e) => {
+      const optBtn = e.target.closest('.option-btn');
+      if (optBtn && !optBtn.disabled) {
+        const qIdx = Number(optBtn.dataset.qidx);
+        const oIdx = Number(optBtn.dataset.oidx);
+        selectOption(qIdx, oIdx);
+        return;
+      }
+
+      const jumpBtn = e.target.closest('[data-jump]');
+      if (jumpBtn) {
+        state.currentIdx = Number(jumpBtn.dataset.jump);
+        state.viewMode = 'single';
+        render();
+      }
+    });
+
+    document.getElementById('btnRestart').addEventListener('click', restartAll);
+    document.getElementById('btnRetryWrong').addEventListener('click', retryWrongQuestions);
+
+    document.getElementById('btnModeSingle').addEventListener('click', () => {
+      state.showSummary = false;
+      state.viewMode = 'single';
+      render();
+    });
+
+    document.getElementById('btnModeList').addEventListener('click', () => {
+      state.showSummary = false;
+      state.viewMode = 'list';
+      render();
+    });
+
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      applyTheme(!document.body.classList.contains('dark'));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (state.viewMode !== 'single' || state.showSummary) return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      const key = e.key.toLowerCase();
+      if (key === 'arrowright') {
+        if (state.currentIdx < state.deck.length - 1) {
+          state.currentIdx++;
+          render();
+        }
+      } else if (key === 'arrowleft') {
+        if (state.currentIdx > 0) {
+          state.currentIdx--;
+          render();
+        }
+      } else if (['1', '2', '3', '4'].includes(key)) {
+        selectOption(state.currentIdx, Number(key) - 1);
+      } else if (['a', 'b', 'c', 'd'].includes(key)) {
+        selectOption(state.currentIdx, key.charCodeAt(0) - 97);
+      }
+    });
+
+    try {
+      const saved = localStorage.getItem('aglar_quiz_theme');
+      if (saved === 'dark') applyTheme(true);
+    } catch (e) {}
+
+    state.deck = buildDeck(RAW_QUESTIONS);
+    render();
+  </script>
+</body>
+</html>

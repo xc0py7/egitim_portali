@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sızma Testi Dersi — 120 Soruluk Sınav Uygulaması</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #166534;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #dc2626;
+      --wrong-text: #991b1b;
+    }
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: #172554;
+      --correct-bg: #052e16;
+      --correct-border: #22c55e;
+      --correct-text: #bbf7d0;
+      --wrong-bg: #450a0a;
+      --wrong-border: #ef4444;
+      --wrong-text: #fecaca;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+    }
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+    .brand h1 { margin: 0; font-size: 1.15rem; font-weight: 700; }
+    .brand p { margin: 2px 0 0; font-size: 0.82rem; color: var(--muted); }
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .seg-group {
+      display: inline-flex;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 6px 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    }
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+    button:hover:not(:disabled) { border-color: var(--primary); }
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    button.primary:hover:not(:disabled) { background: var(--primary-hover); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .badge {
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+    .badge-ok { background: var(--correct-bg); color: var(--correct-text); border-color: var(--correct-border); }
+    .badge-err { background: var(--wrong-bg); color: var(--wrong-text); border-color: var(--wrong-border); }
+    .badge-rem { background: var(--bg); color: var(--text); border-color: var(--border); }
+    .progress-wrap {
+      flex: 1;
+      min-width: 140px;
+      height: 8px;
+      background: var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.2s ease;
+    }
+    .progress-text {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .container {
+      max-width: 980px;
+      margin: 18px auto 48px;
+      padding: 0 16px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .shortcut-hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .map-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      display: none;
+    }
+    .map-panel.open { display: block; }
+    .map-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px;
+    }
+    .map-item {
+      padding: 6px 0;
+      text-align: center;
+      font-size: 0.84rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+    .map-item.current { outline: 2px solid var(--primary); font-weight: 700; }
+    .map-item.correct { background: var(--correct-bg); border-color: var(--correct-border); color: var(--correct-text); }
+    .map-item.wrong { background: var(--wrong-bg); border-color: var(--wrong-border); color: var(--wrong-text); }
+    .q-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+    .q-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
+    .q-cat-label { font-size: 0.8rem; color: var(--muted); }
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin: 0 0 16px;
+    }
+    .options { display: grid; gap: 10px; }
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-radius: 10px;
+    }
+    .opt-key {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 0.84rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .opt-btn.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+    }
+    .opt-btn.correct .opt-key {
+      background: var(--correct-border);
+      border-color: var(--correct-border);
+      color: #fff;
+    }
+    .opt-btn.wrong {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+    .opt-btn.wrong .opt-key {
+      background: var(--wrong-border);
+      border-color: var(--wrong-border);
+      color: #fff;
+    }
+    .explanation {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.9rem;
+    }
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="top-row">
+        <div class="brand">
+          <div class="brand-icon">ST</div>
+          <div>
+            <h1>Sızma Testi Dersi Testi</h1>
+            <p>40 soru (bölüm başı) • Her yeniden çözümde şıklar karışır</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <div class="seg-group">
+            <button class="seg-btn active" id="modeSingle">Tek Tek</button>
+            <button class="seg-btn" id="modeAll">Tümü</button>
+          </div>
+          <button class="primary" id="resetBtn">Yeniden Çöz</button>
+          <button id="themeBtn" title="Tema Değiştir">🌙</button>
+        </div>
+      </div>
+      <div class="stats-row">
+        <span class="badge badge-ok" id="statCorrect">Doğru: 0</span>
+        <span class="badge badge-err" id="statWrong">Yanlış: 0</span>
+        <span class="badge badge-rem" id="statRem">Kalan: 40</span>
+        <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+        <span class="progress-text" id="progressText">0 / 40</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <button id="mapToggleBtn">Soru Haritasını Göster (40)</button>
+        <button class="tab-btn active" data-cat="sunu">Sunu Çalışma Soruları</button>
+        <button class="tab-btn" data-cat="walkthrough">Infiltration_Walkthrough</button>
+        <button class="tab-btn" data-cat="cyberenumx">CYBERENUMX • SEVİYE TESPİT</button>
+      </div>
+      <div class="shortcut-hint">Kısayol: A–D veya 1–4 seç • ← → geçiş</div>
+    </div>
+
+    <div class="map-panel" id="mapPanel">
+      <div class="map-grid" id="mapGrid"></div>
+    </div>
+
+    <div id="questionsContainer"></div>
+
+    <div class="bottom-nav" id="bottomNav">
+      <button id="prevBtn">← Önceki</button>
+      <button id="nextBtn" class="primary">Sonraki →</button>
+    </div>
+  </main>
+
+  <script>
+    const QUESTION_BANK = {
+      sunu: {
+        title: "Sunu Çalışma Soruları",
+        items: [
+          { q: "Sızma testinde 'reconnaissance' aşamasının temel amacı nedir?", o: ["Zafiyet sömürmek", "Bilgi toplamak", "Rapor yazmak", "Yetki yükseltmek"], c: 1, e: "Keşif (reconnaissance) aşamasının temel amacı hedef sistem hakkında mümkün olduğunca fazla bilgi toplamaktır." },
+          { q: "Linux'ta bir dosyanın sahibi ve grubunu değiştirmek için hangi komut kullanılır?", o: ["chmod", "chown", "passwd", "usermod"], c: 1, e: "chown (change owner) komutu dosya veya dizinlerin sahibini ve grubunu değiştirir." },
+          { q: "Nmap'te açık TCP portları hızlıca taramak için en yaygın kullanılan tarama türü hangisidir?", o: ["TCP Connect Scan", "SYN Scan", "UDP Scan", "ACK Scan"], c: 1, e: "SYN Scan (-sS) tam 3'lü el sıkışma yapmadığı için hızlı ve yaygın bir TCP port tarama türüdür." },
+          { q: "Port 22 varsayılan olarak hangi servise aittir?", o: ["FTP", "Telnet", "SSH", "SMTP"], c: 2, e: "TCP 22 portu varsayılan olarak güvenli uzaktan bağlantı protokolü SSH tarafından kullanılır." },
+          { q: "Linux'ta root yetkisi gerektiren işlemleri geçici olarak yapmak için kullanılan komut hangisidir?", o: ["su", "sudo", "login", "whoami"], c: 1, e: "sudo, yetkili kullanıcıların belirli komutları geçici olarak root yetkisiyle çalıştırmasını sağlar." },
+          { q: "Bir sistemde çalışan servislerin versiyon bilgilerini tespit etmek hangi aşamada yapılır?", o: ["Keşif", "Enumeration", "Exploitation", "Post-exploitation"], c: 1, e: "Servis sürümleri, kullanıcılar ve yapılandırma detayları Enumeration aşamasında toplanır." },
+          { q: "Nmap çıktısında 'closed' port ne anlama gelir?", o: ["Firewall engelliyor", "Servis çalışıyor", "Port erişilebilir ama servis yok", "Port kapalı ve erişilemez"], c: 2, e: "closed durumu, hedefin erişilebilir olduğunu ancak o portta dinleyen bir uygulama olmadığını gösterir." },
+          { q: "Linux'ta arka planda çalışan işlemleri listelemek için hangi komut kullanılır?", o: ["jobs", "ps", "bg", "fg"], c: 0, e: "jobs komutu mevcut kabuk oturumunda arka planda çalışan veya durdurulmuş işleri listeler." },
+          { q: "Zafiyet (vulnerability) ile exploit arasındaki ilişki hangisidir?", o: ["Aynı kavramlardır", "Exploit zafiyeti kullanır", "Zafiyet exploit üretir", "Bağımsızdırlar"], c: 1, e: "Zafiyet sistemdeki güvenlik açığıdır; exploit ise bu zafiyeti istismar etmek için kullanılan kod veya yöntemdir." },
+          { q: "Ping komutunun temel amacı nedir?", o: ["Port taramak", "Servis tespit etmek", "Ağ erişimini test etmek", "DNS çözümlemek"], c: 2, e: "ping, ICMP paketleri göndererek hedef cihaza ağ üzerinden erişimi test eder." },
+          { q: "Nmap -sS taramasının TCP Connect Scan'e göre temel avantajı nedir?", o: ["Daha yavaş olması", "Tam bağlantı kurmaması", "UDP kullanması", "Firewall geçmesi"], c: 1, e: "-sS (SYN Scan) tam TCP 3-way handshake kurmadığı için daha hızlıdır." },
+          { q: "Linux'ta SUID biti ayarlanmış bir binary aşağıdakilerden hangisine yol açabilir?", o: ["Yetki düşürme", "Yetki yükseltme", "Dosya silinmesi", "Kernel panic"], c: 1, e: "SUID biti ayarlı dosya sahibinin yetkisiyle çalıştığından yetki yükseltmeye yol açabilir." },
+          { q: "False negative kavramı aşağıdakilerden hangisini ifade eder?", o: ["Yanlış açık tespiti", "Var olan açığın tespit edilememesi", "Exploit başarısı", "Sistem çökmesi"], c: 1, e: "False negative (yanlış negatif), gerçekte var olan bir zafiyetin araç tarafından kaçırılmasıdır." },
+          { q: "Nmap -A parametresi aşağıdakilerden hangilerini birlikte yapar?", o: ["Port tarama", "OS ve servis tespiti", "Exploit denemesi", "Brute force"], c: 1, e: "-A parametresi işletim sistemi tespiti (-O), versiyon tespiti (-sV), script taraması (-sC) ve traceroute'u birlikte yapar." },
+          { q: "Linux'ta ağ bağlantılarını ve dinlenen portları görmek için modern sistemlerde hangi komut tercih edilir?", o: ["netstat", "ss", "ifconfig", "route"], c: 1, e: "ss (socket statistics) komutu netstat'ın modern ve hızlı alternatifidir." },
+          { q: "Enumeration aşamasında aşağıdakilerden hangisi hedeflenmez?", o: ["Kullanıcı hesapları", "Paylaşımlar", "Servis konfigürasyonları", "Exploit payload"], c: 3, e: "Exploit payload hazırlama Enumeration değil, Exploitation aşamasına aittir." },
+          { q: "Nmap NSE scriptlerinin temel amacı nedir?", o: ["Firewall kapatmak", "Otomatik zafiyet ve servis analizi yapmak", "Exploit çalıştırmak", "Kernel taramak"], c: 1, e: "Nmap Scripting Engine (NSE), servis keşfi ve otomatik zafiyet analizi sağlar." },
+          { q: "Linux'ta /etc/shadow dosyasının okunabilmesi ne anlama gelir?", o: ["Normal kullanıcı yetkisi", "Yetki yükseltme ihtimali", "Ağ erişimi", "Servis hatası"], c: 1, e: "/etc/shadow parola hash'lerini içerir; okunabilir olması parola kırma ve yetki yükseltme ihtimali doğurur." },
+          { q: "TCP ACK scan (-sA) en çok hangi amaçla kullanılır?", o: ["Açık port tespiti", "Servis versiyonu", "Firewall kural analizi", "UDP keşfi"], c: 2, e: "ACK taraması portun güvenlik duvarı tarafından filtrelenip filtrelenmediğini anlamak için kullanılır." },
+          { q: "Privilege escalation genellikle hangi aşamada gerçekleştirilir?", o: ["Reconnaissance", "Enumeration", "Exploitation sonrası", "Raporlama"], c: 2, e: "Yetki yükseltme (privilege escalation), sisteme ilk erişim (exploitation) elde edildikten sonra yapılır." },
+          { q: "Linux'ta cron job'lar saldırgan açısından neden önemlidir?", o: ["Log tutar", "Periyodik root çalışabilir", "Ağ trafiği üretir", "Firewall yönetir"], c: 1, e: "Root yetkisiyle periyodik çalışan ve yazılabilir script çağıran cron görevleri yetki yükseltmeye yol açabilir." },
+          { q: "Nmap'te -Pn parametresi ne işe yarar?", o: ["Ping atar", "Host discovery kapatır", "UDP tarar", "DNS çözer"], c: 1, e: "-Pn parametresi host keşfini (ping kontrolünü) atlayarak hedefi canlı kabul eder." },
+          { q: "Banner grabbing aşağıdakilerden hangisi için kullanılır?", o: ["Şifre kırma", "Servis ve versiyon bilgisi alma", "DoS", "Packet sniffing"], c: 1, e: "Banner grabbing, hedef servisten yazılım ve sürüm bilgisi almak için kullanılır." },
+          { q: "Linux'ta capabilities mekanizmasının temel amacı nedir?", o: ["Root yetkisini tamamen kaldırmak", "Yetkileri parçalı hale getirmek", "Dosya şifrelemek", "Log yönetmek"], c: 1, e: "Capabilities, root ayrıcalıklarını parçalara ayırarak programlara yalnızca ihtiyaç duydukları yetkiyi verir." },
+          { q: "Bir servisin default credential kullanması hangi risk sınıfına girer?", o: ["Bilgi sızıntısı", "Zayıf kimlik doğrulama", "DoS", "Misconfiguration"], c: 1, e: "Varsayılan kullanıcı adı/parola kullanımı doğrudan zayıf kimlik doğrulama riski oluşturur." },
+          { q: "Nmap çıktısında 'filtered' port görülmesi genellikle neyi gösterir?", o: ["Port kapalı", "Servis çalışıyor", "Firewall/ACL müdahalesi", "Kernel hatası"], c: 2, e: "filtered durumu, güvenlik duvarı veya ACL kurallarının tarama paketlerini engellediğini gösterir." },
+          { q: "Linux'ta PATH hijacking saldırısı hangi varsayıma dayanır?", o: ["Kernel exploit", "Yanlış environment değişkeni", "Zayıf parola", "Açık port"], c: 1, e: "PATH ortam değişkeninde güvenilmeyen/yazılabilir dizinlerin bulunması istismar edilir." },
+          { q: "Web servislerinde enumeration sırasında ilk bakılması gereken dosyalardan biri hangisidir?", o: ["robots.txt", "passwd", "shadow", "fstab"], c: 0, e: "robots.txt dosyası arama motorlarından gizlenen ancak keşfedilebilecek dizin yollarını içerebilir." },
+          { q: "Bir pentest raporunda teknik detaylardan sonra en kritik bölüm hangisidir?", o: ["Komut çıktıları", "Risk ve etki analizi", "Payload listesi", "Loglar"], c: 1, e: "Risk ve Etki Analizi, bulguların kuruma olan iş etkisini ve önceliğini gösteren en kritik bölümdür." },
+          { q: "Nmap'te tüm TCP portlarını taramak için hangi ifade doğrudur?", o: ["-p 1-1024", "-p-", "-F", "--top-ports"], c: 1, e: "-p- parametresi 1'den 65535'e kadar tüm TCP portlarının taranmasını sağlar." },
+          { q: "Linux'ta SUID + misconfigured PATH kombinasyonu aşağıdakilerden hangisine yol açabilir?", o: ["Dosya silme", "Local privilege escalation", "Remote code execution", "DoS"], c: 1, e: "SUID binary'sinin tam yol belirtmeden çağırdığı komut, PATH manipülasyonuyla yerel yetki yükseltmeye yol açabilir." },
+          { q: "Nmap -sA taramasında tüm portlar 'unfiltered' görünüyorsa en doğru yorum hangisidir?", o: ["Tüm portlar açık", "Firewall yok veya stateful değil", "Servisler kapalı", "UDP engelli"], c: 1, e: "unfiltered yanıtı, paketlerin engellenmediğini yani durum bilgili (stateful) bir firewall olmadığını gösterir." },
+          { q: "LD_PRELOAD tekniği aşağıdakilerden hangisini istismar etmeye yöneliktir?", o: ["Kernel modülleri", "Dinamik kütüphane yükleme sırası", "Ağ yığını", "Dosya izinleri"], c: 1, e: "LD_PRELOAD, belirtilen paylaşımlı kütüphanenin (.so) diğerlerinden önce yüklenmesini sağlar." },
+          { q: "Bir sistemde cron job üzerinden root shell elde edilmesi hangi kategoriye girer?", o: ["Remote exploit", "Misconfiguration kaynaklı privilege escalation", "Kernel exploit", "Brute force"], c: 1, e: "Yazılabilir cron görevi üzerinden root yetkisi alınması yanlış yapılandırma kaynaklı yetki yükseltmedir." },
+          { q: "Blind SQL Injection'ın tespiti neden zordur?", o: ["Firewall engeller", "Doğrudan çıktı vermez", "Payload yoktur", "GET çalışmaz"], c: 1, e: "Blind SQL Injection saldırısında veritabanı yanıtları ekrana doğrudan yansıtılmaz." },
+          { q: "Nmap timing template T5 kullanımı hangi riski doğurur?", o: ["Yanlış port sonucu", "IDS/IPS tetiklenmesi", "UDP atlanması", "DNS çözümleme"], c: 1, e: "-T5 en agresif ve gürültülü tarama hızıdır; IDS/IPS sistemlerini kolayca tetikler." },
+          { q: "Linux'ta /proc/self/environ dosyasının okunabilmesi neye işaret edebilir?", o: ["Bilgi sızıntısı", "Yetki yükseltme vektörü", "Ağ hatası", "Disk doluluğu"], c: 0, e: "/proc/self/environ sürecin ortam değişkenlerini içerdiği için bilgi sızıntısına işaret edebilir." },
+          { q: "Bir pentestte 'living off the land' yaklaşımı neyi ifade eder?", o: ["Exploit kullanmamak", "Mevcut sistem araçlarını kullanmak", "Kernel exploit", "Brute force"], c: 1, e: "Living off the Land, dışarıdan araç indirmek yerine hedefte kurulu yerleşik araçları kullanma tekniğidir." },
+          { q: "Nmap ile yapılan taramaların SIEM tarafında tespiti genellikle hangi metrikle yapılır?", o: ["CPU kullanımı", "Anormal bağlantı sayısı ve port sekansı", "Disk I/O", "DNS kayıtları"], c: 1, e: "Port taramaları kısa sürede tek kaynaktan çok sayıda porta yapılan anormal bağlantı sekanslarıyla tespit edilir." },
+          { q: "Gerçek dünya pentestlerinde neden exploit çalıştırmadan önce manuel doğrulama yapılır?", o: ["Zaman kazanmak", "Yanlış pozitif ve sistem çökmesini önlemek", "Exploit çalışmaz", "Firewall kapatmak"], c: 1, e: "Manuel doğrulama hem false positive raporlamayı hem de sistem çökmesi riskini önler." }
+        ]
+      },
+      walkthrough: {
+        title: "Infiltration_Walkthrough",
+        items: [
+          { q: "Infiltration makinesinde ilk aşamada yapılan Nmap taramasında kaç adet açık servis tespit edilmiştir?", o: ["1", "2", "3", "4"], c: 1, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "Nmap taramasında açık bulunan servislerden biri hangisidir?", o: ["FTP", "SSH", "Telnet", "SMB"], c: 1, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "Web servisi üzerinde dizin keşfi için walkthrough'da tercih edilen araç hangisidir?", o: ["dirb", "ffuf", "gobuster", "nikto"], c: 1, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "Fuzzing sonucunda keşfedilen kritik dizin ve yazılım versiyonu hangisidir?", o: ["/admin - Apache 2.4", "/websvn - WebSVN 2.6.0", "/phpmyadmin – 5.2", "/dav - WebDAV"], c: 1, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "WebSVN 2.6.0 için searchsploit ile bulunan exploit'in türü nedir?", o: ["SQL Injection", "Remote Code Execution (Unauthenticated)", "XSS", "Directory Traversal"], c: 1, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "WebSVN exploit kodunda payload'un düzeltilmesi gereken kritik kısım nedir?", o: ["Kullanıcı adı", "Hedef IP adresi", "Port numarası", "User-Agent"], c: 1, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "İlk erişim sağlandıktan sonra elde edilen shell kullanıcısı hangisidir?", o: ["root", "svn", "www-data", "john"], c: 2, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "Makinede yatay yetki yükseltme için home dizini altında tespit edilen kullanıcı hangisidir?", o: ["alice", "svn", "plone", "admin"], c: 1, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "SUID biti olan binary'yi bulmak için kullanılan komut aşağıdakilerden hangisidir?", o: ["find / -perm -u=s", "ls -la /usr/bin", "ps aux | grep root", "cat /etc/passwd"], c: 0, e: "Linux'ta find / -perm -u=s komutu SUID biti aktif olan binary'leri aramak için kullanılır." },
+          { q: "Walkthrough'da SUID biti ile yetki yükseltmede kullanılan binary hangisidir?", o: ["/usr/bin/passwd", "/usr/bin/time", "/bin/su", "/usr/bin/find"], c: 1, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "/usr/bin/time binary'sinin yetkileri incelendiğinde owner ve group olarak ne görülür?", o: ["root:root", "svn:www-data", "www-data:svn", "root:svn"], c: 1, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "GTFOBins kullanılarak /usr/bin/time ile yetki yükseltme komutu çalıştırıldığında hangi kullanıcıya geçilir?", o: ["root", "www-data", "svn", "john"], c: 2, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "SVN kullanıcısı olduktan sonra SSH anahtarını almak için bakılan dosya yolu hangisidir?", o: ["~/.ssh/id_rsa", "/etc/ssh/ssh_host_rsa_key", "/home/svn/.ssh/authorized_keys", "/root/.ssh/id_rsa"], c: 0, e: "Kullanıcıların özel SSH anahtarı varsayılan olarak ~/.ssh/id_rsa yolunda bulunur." },
+          { q: "İndirilen id_rsa dosyasının durumu nedir?", o: ["Şifresiz", "Encrypted (passphrase korumalı)", "Public key", "Corrupt"], c: 1, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "SSH anahtarının passphrase'ini kırmak için kullanılan araç zinciri hangisidir?", o: ["ssh2john → john", "john → hashcat", "hydra → ssh2john", "crunch → john"], c: 0, e: "ssh2john aracı özel anahtarı John the Ripper'ın kırabileceği hash formatına dönüştürür." },
+          { q: "SSH anahtarının passphrase'i nedir?", o: ["50cent", "iamtheking", "password123", "root"], c: 1, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "SSH ile svn kullanıcısı olarak bağlandıktan sonra lokal servisleri görmek için kullanılan komut hangisidir?", o: ["netstat -tuln", "ss -tupln", "lsof -i", "ps aux"], c: 1, e: "ss -tupln komutu dinlenen TCP/UDP portlarını ve ilgili süreçleri listeler." },
+          { q: "Lokal olarak çalışan ve dışarıdan erişilemeyen web servisinin portu nedir?", o: ["80", "8080", "1234", "443"], c: 1, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "SSH tunneling komutunda lokal port forward için kullanılan örnek port nedir?", o: ["8080", "1234", "2222", "4444"], c: 1, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "Tünelleme sonrası Kali browser'dan hangi adrese erişilir?", o: ["http://192.168.1.124:8080", "http://127.0.0.1:1234", "http://localhost:8080", "http://svn:8080"], c: 1, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "Plone web uygulamasında brute-force saldırısı için kullanılan araç hangisidir?", o: ["Hydra", "Burp Suite Intruder", "ffuf", "Medusa"], c: 1, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "Brute-force sırasında payload position olarak işaretlenen alanlar hangileridir?", o: ["_ac_username ve _ac_password", "username ve password", "login ve pass", "user ve pass"], c: 0, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "Kullanılan wordlist dosyası hangisidir?", o: ["/usr/share/wordlists/rockyou.txt", "/usr/share/wordlists/dirb/common.txt", "/usr/share/wordlists/fasttrack.txt", "/usr/share/seclists/Passwords/Common-Credentials"], c: 0, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: 'Burp Intruder\'da "Redirections" ayarı ne olarak seçilmiştir?', o: ["Never", "On-site only", "Always", "In-scope only"], c: 1, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "Başarılı brute-force sonucu john kullanıcısının şifresi nedir?", o: ["iamtheking", "50cent", "password", "root"], c: 1, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "Plone uygulamasında authenticated RCE exploit'i aramak için kullanılan yöntem nedir?", o: ["searchsploit Plone", 'Google "Plone authenticated RCE"', "Metasploit", "Burp"], c: 1, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "Kullanılan Plone exploit'in CVE numarası nedir?", o: ["CVE-2021-38633", "CVE-2023-22633", "CVE-2021-32633", "CVE-2022-1254"], c: 2, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "Exploit kodunda kullanılan parametreler arasında -H neyi ifade eder?", o: ["Hedef IP", "Kali IP adresi", "Kullanıcı adı", "Port"], c: 0, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "Exploit çalıştırıldıktan sonra elde edilen yetki seviyesi nedir?", o: ["www-data", "svn", "root", "john"], c: 2, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "Root shell alındıktan sonra flag dosyasını okumak için kullanılan komut hangisidir?", o: ["cat /root/flag.txt", "cat root.txt", "cat /root/root.txt", "ls /root"], c: 2, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: 'Walkthrough\'da "living off the land" yaklaşımına örnek olan teknik hangisidir?', o: ["Hazır exploit kullanmak", "SUID binary'sini (time) istismar etmek", "Metasploit kullanmak", "Kernel exploit"], c: 1, e: "Living off the Land, dışarıdan araç yüklemek yerine sistemde zaten bulunan araçları kullanmayı ifade eder." },
+          { q: "SSH tunneling tekniği hangi amaçla kullanılmıştır?", o: ["Dışarıdan lokal servise erişim", "Root shell almak", "Parola kırmak", "Dosya indirmek"], c: 0, e: "SSH lokal port yönlendirme, yalnızca sunucu içinden erişilebilen servisleri yerel makineye taşımak için kullanılır." },
+          { q: "False positive önlemek için manuel doğrulama yapılması gereken aşama hangisidir?", o: ["Reconnaissance", "Exploitation", "Post-exploitation", "Reporting"], c: 1, e: "Yanlış pozitifleri elemek için doğrulama Exploitation öncesinde/sırasında manuel olarak yapılır." },
+          { q: "/etc/shadow dosyasının okunabilmesi neye işaret eder?", o: ["Yetki yükseltme vektörü", "Normal kullanıcı yetkisi", "Servis hatası", "Ağ erişimi"], c: 0, e: "/etc/shadow parola hash'lerini içerir; okunabilir olması yetki yükseltme vektörüdür." },
+          { q: "Nmap -sS taramasının avantajı nedir?", o: ["Tam TCP 3-way handshake yapmaz", "UDP tarar", "Daha yavaş çalışır", "Firewall'u geçemez"], c: 0, e: "SYN Scan tam 3'lü el sıkışma kurmadığı için hızlı ve nispeten gizlidir." },
+          { q: "SUID + misconfigured PATH kombinasyonu hangi saldırıya yol açar?", o: ["Local privilege escalation", "Remote code execution", "DoS", "Bilgi sızıntısı"], c: 0, e: "Mutlak yol belirtilmeden çalışan SUID binary'si, PATH hijacking ile yerel yetki yükseltmeye yol açabilir." },
+          { q: "LD_PRELOAD tekniği neyi istismar eder?", o: ["Dinamik kütüphane yükleme sırasını", "Kernel modüllerini", "Dosya izinlerini", "Ağ yığınını"], c: 0, e: "LD_PRELOAD ortam değişkeni paylaşımlı kütüphanelerin yükleme sırasını değiştirir." },
+          { q: "Plone'da login formunda brute-force yapılmasının nedeni nedir?", o: ["rockyou wordlist'inde parola olması", "Default credential", "CAPTCHA yok", "Rate-limit yok"], c: 3, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." },
+          { q: "Pentest raporunda en kritik bölüm hangisidir?", o: ["Risk ve etki analizi", "Komut çıktıları", "Payload listesi", "Loglar"], c: 0, e: "Risk ve Etki Analizi raporun en kritik bölümüdür." },
+          { q: "Infiltration makinesinde root yetkisine ulaşıldıktan sonra en son yapılan işlem nedir?", o: ["Flag okumak", "Backdoor bırakmak", "Log temizlemek", "Sistem kapatma"], c: 0, e: "Bu soru Infiltration makinesinin uygulamalı çözüm adımlarına dayandığı için ek açıklama eklenmemiştir." }
+        ]
+      },
+      cyberenumx: {
+        title: "CYBERENUMX • SEVİYE TESPİT",
+        items: [
+          { q: 'Yetki yükseltme raporunda "etki" bölümü nasıl yazılmalıdır?', o: ["Sadece kullanılan komutun adı yazılmalıdır", "Bulgunun iş veya sistem güvenliğine etkisi, erişilebilecek yetki seviyesi ve olası sonuçlar açıkça belirtilmelidir", "Hiç teknik detay verilmemelidir", "Yalnızca saldırganın kişisel tahminleri eklenmelidir"], c: 1, e: "Etki açıklaması, bulgunun neden önemli olduğunu gösterir. Hangi yetkiye erişilebileceği, hangi varlıkların etkilenebileceği ve riskin sonucu netleştirilmelidir." },
+          { q: '"Credential reuse" privesc zincirlerinde neden sık görülür?', o: ["Çünkü parolalar işletim sistemi tarafından otomatik yayınlanır", "Çünkü aynı veya benzer parola farklı yerel, servis veya domain hesaplarında tekrar kullanılabilir", "Çünkü tüm hesapların parolası varsayılan olarak aynıdır", "Çünkü hash değerleri her zaman açık metne çevrilir"], c: 1, e: "Parola tekrar kullanımı saldırganın düşük yetkili bir kimlik bilgisini daha yetkili hesaplarda denemesine yol açabilir. Bu nedenle hesap ayrımı ve güçlü parola politikası önemlidir." },
+          { q: "Bir Linux sisteminde dünya tarafından yazılabilir ama sticky bit bulunmayan ortak dizin neden risklidir?", o: ["Kullanıcılar birbirlerinin dosyalarını silebilir veya değiştirebilir; bu durum dosya değiştirme zincirleriyle kötüye kullanılabilir", "Dizin otomatik olarak sadece okunur hale gelir", "Sticky bit yoksa dizin görünmez olur", "Bu durum yalnızca ekran çözünürlüğünü etkiler"], c: 0, e: "Ortak yazılabilir dizinlerde sticky bit yoksa kullanıcılar başkalarının dosyalarına müdahale edebilir. Bu, geçici dosya ve symlink tabanlı saldırı zincirlerine zemin hazırlayabilir." },
+          { q: "Linux'ta getcap -r / 2>/dev/null komutunun güvenlik incelemesindeki amacı nedir?", o: ["Dosya sistemi sıcaklığını ölçmek", "Açık UDP portlarını kapatmak", "Capability atanmış dosyaları bulmak ve beklenmeyen ayrıcalıkları tespit etmek", "Kullanıcı parolalarını sıfırlamak"], c: 2, e: "Linux capabilities, bazı binary'lere sınırlı ayrıcalıklar verebilir. Yanlış atanmış capability'ler SUID kadar tehlikeli yetki yükseltme yolları oluşturabilir." },
+          { q: "/etc/sudoers içinde geniş wildcard kullanımı neden risklidir?", o: ["Wildcard'lar komut parametrelerini beklenenden geniş eşleştirerek kısıtlamaların aşılmasına yol açabilir", "Wildcard kullanımı sudo'yu tamamen kapatır", "Wildcard sadece yorum satırlarında geçerlidir", "Bu ayar kullanıcı adını otomatik değiştirir"], c: 0, e: "sudoers kurallarında geniş desenler beklenmeyen argüman kombinasyonlarına izin verebilir. Bu da komutun güvenli kullanım sınırlarını aşabilir." },
+          { q: "Kernel exploit değerlendirmesinde en dikkatli olunması gereken nokta hangisidir?", o: ["Kernel exploitleri her zaman zararsızdır", "Sürüm, yapılandırma ve sistem kararlılığı doğrulanmadan çalıştırmak çökme veya veri kaybı yaratabilir", "Kernel sürümü hiçbir zaman güvenlikle ilişkili değildir", "Exploit çalıştırmak raporlama gerektirmez"], c: 1, e: "Kernel exploitleri yüksek risklidir. Yetkili test ortamında bile sürüm uyumu, exploit güvenilirliği ve iş sürekliliği etkisi dikkatle değerlendirilmelidir." },
+          { q: "Bir Linux sisteminde /tmp dizininin noexec mount seçeneğiyle bağlanması hangi riski azaltmaya yardımcı olur?", o: ["Geçici dizine bırakılan dosyaların doğrudan çalıştırılmasını zorlaştırır", "Tüm dosyaları otomatik şifreler", "Kullanıcı parolalarını yeniler", "Kernel sürümünü yükseltir"], c: 0, e: "noexec seçeneği, ilgili dosya sisteminden doğrudan executable çalıştırmayı engeller. Tek başına tam koruma değildir ancak bazı privesc zincirlerini zorlaştırır." },
+          { q: "Cron job dosyalarının veya cron tarafından çağrılan scriptlerin yazılabilir olması neden önemlidir?", o: ["Cron yalnızca kullanıcı arayüzü rengini değiştirir", "Yazılabilir cron dosyaları otomatik olarak silinir", "Zamanlanmış görev yüksek yetkiyle çalışıyorsa yazılabilir script yetki yükseltmeye dönüşebilir", "Cron job'lar hiçbir zaman otomatik çalışmaz"], c: 2, e: "Cron görevleri belirli kullanıcı bağlamında otomatik çalışır. Root cron'un çağırdığı yazılabilir dosya, saldırgana root komut çalıştırma fırsatı verebilir." },
+          { q: "PATH hijacking senaryosunda temel zafiyet hangi durumda ortaya çıkar?", o: ["Komutların mutlak yol ile çağrılması", "Ayrıcalıklı scriptin güvenilmeyen dizindeki aynı isimli komutu çalıştırması", "Dosya sisteminin salt okunur bağlanması", "Kullanıcının shell geçmişini temizlemesi"], c: 1, e: "Ayrıcalıklı script komutları mutlak yol belirtmeden çağırır ve PATH içinde yazılabilir dizin önde olursa saldırgan aynı isimli zararlı komutu çalıştırabilir." },
+          { q: "Linux capabilities kapsamında cap_setuid+ep yetkisine sahip beklenmeyen bir binary neden risklidir?", o: ["İlgili binary kullanıcı kimliğini değiştirme yeteneği kazanabilir ve root benzeri etki oluşturabilir", "Bu yetki yalnızca ekran çözünürlüğünü değiştirir", "Dosya sadece okunamaz hale gelir", "Ağ kartını fiziksel olarak devre dışı bırakır"], c: 0, e: "cap_setuid yetkisi süreç kimliğini değiştirme kabiliyeti verir. Yanlış binary üzerinde bulunması ayrıcalık sınırlarının aşılmasına yol açabilir." },
+          { q: "Bir servis root olarak çalışıyor ve çağırdığı /opt/backup/run.sh dosyası düşük yetkili kullanıcı tarafından yazılabiliyor. En doğru değerlendirme hangisidir?", o: ["Script yazılabilir olduğunda servis daha güvenli olur", "Bu yalnızca disk alanı tüketimi problemidir", "Root servisleri script dosyalarını hiçbir zaman çalıştırmaz", "Kullanıcı script içine komut ekleyerek servis tetiklendiğinde root bağlamında çalıştırabilir"], c: 3, e: "Ayrıcalıklı servislerin çağırdığı yazılabilir dosyalar kritik yanlış yapılandırmadır. Servis yeniden başladığında saldırganın eklediği kod yüksek yetkiyle çalışabilir." },
+          { q: "Bir Linux sisteminde /etc/shadow dosyasının normal kullanıcılara okunabilir olması hangi riski oluşturur?", o: ["Web sunucusu otomatik kapanır", "DNS kayıtları değişir", "Parola hash'leri ele geçirilip çevrimdışı parola kırma denemelerine konu olabilir", "Tüm SUID bitleri otomatik temizlenir"], c: 2, e: "/etc/shadow parola hash'lerini içerir ve yalnızca yetkili hesaplarca okunmalıdır. Okunabilir olması hesap ele geçirme ve yetki yükseltme zincirini kolaylaştırır." },
+          { q: "find / -perm -4000 -type f 2>/dev/null komutunun yetki yükseltme analizindeki amacı nedir?", o: ["Aktif TCP bağlantılarını listelemek", "SUID biti set edilmiş çalıştırılabilir dosyaları tespit etmek", "Tüm kullanıcıların parola yaşını değiştirmek", "DNS çözümleme hatalarını düzeltmek"], c: 1, e: "SUID dosyalar, çalıştırıldığında dosya sahibinin yetkisiyle çalışabilir. Beklenmeyen veya yanlış yapılandırılmış SUID binary'ler yerel yetki yükseltme riski doğurabilir." },
+          { q: "Bir pentestte bulunan kritik zafiyetin müşteriyle hemen paylaşılması hangi süreçle ilişkilidir?", o: ["Acil bildirim veya ara raporlama", "Pasif DNS toplama", "Görsel tema seçimi", "Dosya sıkıştırma"], c: 0, e: "Kritik ve aktif sömürülebilir bulgular final raporu beklenmeden güvenli iletişim kanalıyla bildirilmelidir. Bu riskin hızlı azaltılmasını sağlar." },
+          { q: "Bir web uygulaması pentestinde kimlik doğrulama testleri hangi nedenle ayrı bir aşama gibi ele alınmalıdır?", o: ["Çünkü yalnızca CSS dosyalarını ilgilendirir", "Çünkü kullanıcı rolleri, oturum yönetimi ve erişim kontrolü kritik saldırı yüzeyidir", "Çünkü port taraması yapmayı engeller", "Çünkü DNS kayıtlarını otomatik düzeltir"], c: 1, e: "Kimlik doğrulama ve yetkilendirme hataları hesap ele geçirme, rol atlama ve yatay/dikey yetki ihlallerine yol açabilir." },
+          { q: 'Zafiyet doğrulama aşamasında "kanıtla ama zarar verme" yaklaşımı neyi ifade eder?', o: ["Zafiyetin etkisini gösterecek sınırlı ve kontrollü kanıt üretmeyi", "Her zafiyeti üretim sisteminde tam sömürmeyi", "Tüm veritabanını dışarı aktarmayı", "Kapsam dokümanını yok saymayı"], c: 0, e: "Pentestte amaç riski ispatlamaktır; gereksiz veri çekme, kalıcı değişiklik veya hizmet kesintisi oluşturmak doğru değildir." },
+          { q: "Bir port taramasından sonra 22, 80 ve 445 numaralı portların açık olduğu görülüyor. Pentest metodolojisinde bir sonraki mantıklı adım hangisidir?", o: ["Doğrudan raporu kapatmak", "Açık servislerin sürüm, konfigürasyon ve erişim kontrollerini ayrıntılı enumere etmek", "Kapsam dışı IP aralıklarını taramak", "Tüm kullanıcı parolalarını sıfırlamak"], c: 1, e: "Port keşfinden sonra servis enumerasyonu yapılır. Sürüm, banner, yetki modeli, anonim erişim ve yanlış yapılandırma bilgileri sömürü kararını besler." },
+          { q: "Keşif aşamasında pasif bilgi toplama ile aktif bilgi toplama arasındaki temel fark nedir?", o: ["Pasif keşif hedef sistemle doğrudan etkileşimi en aza indirir; aktif keşif hedefe paket veya istek gönderir", "Pasif keşif sadece root kullanıcıyla yapılır", "Aktif keşif hiçbir log üretmez", "Pasif keşif yalnızca exploit çalıştırmak anlamına gelir"], c: 0, e: "Pasif keşif OSINT gibi kaynaklardan hedefe dokunmadan bilgi toplar. Aktif keşif port taraması veya servis sorgusu gibi doğrudan etkileşim içerir." },
+          { q: '"Attack surface" kavramı en doğru şekilde nasıl açıklanır?', o: ["Bir sistemin monitör çözünürlüğü", "Yalnızca kapalı portların toplamı", "Sadece güvenlik duvarı marka bilgisi", "Saldırganın etkileşime geçebileceği servis, kullanıcı, API ve giriş noktalarının bütünü"], c: 3, e: "Saldırı yüzeyi, sistemin dışarıdan veya içeriden hedef alınabilecek tüm erişim noktalarını ifade eder. Yüzey küçüldükçe risk yönetimi kolaylaşır." },
+          { q: "Bir web uygulamasında kullanıcı girdisinin sunucu tarafında doğrulanmaması en çok hangi güvenlik prensibinin ihlaline örnektir?", o: ["Fiziksel güvenlik", "Yedekleme rotasyonu", "Girdi doğrulama ve güvenli tasarım", "Zaman senkronizasyonu"], c: 2, e: "Kullanıcı girdileri güvenilmez kabul edilmeli ve sunucu tarafında doğrulanmalıdır. Aksi durumda enjeksiyon, XSS veya mantık hataları ortaya çıkabilir." },
+          { q: "CVE ve CVSS kavramları için en doğru eşleştirme hangisidir?", o: ["CVE parola politikasıdır, CVSS antivirüs motorudur", "CVE zafiyet kimliği sağlar, CVSS zafiyetin şiddetini puanlamaya yarar", "CVE ağ protokolüdür, CVSS dosya sıkıştırma biçimidir", "CVE sadece zararlı IP listeleridir, CVSS sadece log formatıdır"], c: 1, e: "CVE, bilinen zafiyetlere benzersiz kimlik verir. CVSS ise bu zafiyetlerin teknik şiddetini sayısal olarak değerlendirmek için kullanılır." },
+          { q: 'Bir güvenlik alarmında "false positive" ne anlama gelir?', o: ["Gerçek saldırının sistem tarafından kaçırılması", "Bir zafiyetin kesinlikle sömürülebilir olması", "Alarmın yalnızca gece saatlerinde oluşması", "Zararlı olmayan bir olayın saldırı gibi alarm üretmesi"], c: 3, e: "False positive, güvenlik sisteminin normal veya zararsız bir aktiviteyi tehdit olarak işaretlemesidir. Operasyonel yükü artırabilir." },
+          { q: "Bir saldırganın sisteme eriştikten sonra olay kayıtlarını silmeye çalışması MITRE ATT&CK içinde en çok hangi taktikle ilişkilidir?", o: ["Discovery", "Initial Access", "Defense Evasion", "Collection"], c: 2, e: "Log silme, tespit edilmekten kaçınma amacı taşır. Bu davranış savunma mekanizmalarını atlatma yani Defense Evasion taktiğiyle ilişkilendirilir." },
+          { q: 'Bir kurum, güvenlik olaylarını değerlendirirken "gizlilik" ilkesinin ihlal edilip edilmediğini anlamak istiyor. Aşağıdaki durumlardan hangisi bu ilkeye en doğrudan örnektir?', o: ["Yetkisiz bir kişinin müşteri veritabanındaki kayıtları görüntülemesi", "Bir dosyanın hash değerinin yedek kopyayla uyuşmaması", "Web uygulamasının DDoS nedeniyle erişilemez hale gelmesi", "Sistem saatinin NTP ile senkronize olmaması"], c: 0, e: "Gizlilik, bilginin sadece yetkili kişiler tarafından erişilebilir olmasını ifade eder. Yetkisiz görüntüleme doğrudan gizlilik ihlalidir." },
+          { q: "Bir web uygulamasında admin:admin gibi varsayılan kimlik bilgileri çalışıyorsa bulgunun ana nedeni nedir?", o: ["DNSSEC zorunluluğu", "Kernel exploit uyumluluğu", "TLS sertifika süresi", "Varsayılan veya zayıf kimlik bilgisi yönetimi"], c: 3, e: "Varsayılan kimlik bilgileri değiştirilmediğinde yetkisiz erişim riski oluşur. Bu, zayıf hesap yapılandırması ve güvenli kurulum eksikliğidir." },
+          { q: 'grep -Ri "api_key" . komutu bir kaynak kod dizininde neyi arar?', o: ["Aktif TCP bağlantılarını", "API anahtarı ifşası olabilecek metinleri", "Disk hatalarını", "Kernel modüllerini"], c: 1, e: "Bu komut mevcut dizinden başlayarak büyük/küçük harf duyarsız biçimde api_key ifadesini arar. Secret sızıntısı kontrolünde temel bir adımdır." },
+          { q: "Bir Linux sisteminde PATH değişkeninde mevcut dizinin (.) en başta olması neden sakıncalıdır?", o: ["Kullanıcı komut yazdığında aynı isimli yerel zararlı dosya önce çalışabilir", "Kabuk geçmişi otomatik silinir", "DNS sorguları şifrelenir", "Dosya izinleri 600 olur"], c: 0, e: "PATH içinde özellikle başta ise saldırgan aynı isimli dosyayı çalışma dizinine koyarak yanlış komut çalıştırılmasına yol açabilir." },
+          { q: "id komutu Linux'ta hangi bilgiyi gösterir?", o: ["Açık TCP portlarını", "Geçerli kullanıcının UID, GID ve grup üyeliklerini", "DNS MX kayıtlarını", "Web sunucusu sürümünü"], c: 1, e: "id komutu kullanıcı kimliği, birincil grup ve ek grup üyeliklerini gösterir. Yetki analizi için temel komutlardan biridir." },
+          { q: "Bir hedefte ftp anonymous login allowed tespit edilirse ilk güvenli analiz adımı hangisidir?", o: ["Hedef dosyaları silmek", "Servisi kapatmak", "Kullanıcı parolalarını değiştirmek", "Kapsam dahilinde anonim erişimle hangi dosyaların okunabildiğini ve yazılabildiğini kontrol etmek"], c: 3, e: "Anonim FTP erişimi bilgi sızıntısı veya yazma izni açısından değerlendirilir. Test yetki ve kapsam sınırları içinde kontrollü yapılmalıdır." },
+          { q: "Bir servis hesabının home dizininde okunabilir .bash_history dosyası bulunursa neden incelenir?", o: ["Dosya yalnızca resim içerir", "Bu dosya port taraması yapar", "Önceki komutlarda hassas parametre veya parola kalmış olabilir", "Bu dosya tüm kullanıcıları kilitler"], c: 2, e: "Shell geçmişi yanlışlıkla komut satırında yazılmış parolalar, tokenlar veya yönetim komutları içerebilir." },
+          { q: "Bir Linux sisteminde find / -writable -type d 2>/dev/null neyi bulmaya çalışır?", o: ["Yazılabilir dizinleri", "Yalnızca root süreçlerini", "DNS kayıtlarını", "Kernel exploitlerini"], c: 0, e: "Yazılabilir dizinler dosya bırakma, PATH hijacking veya yanlış cron/script zincirleri açısından kontrol edilir." },
+          { q: "sudo -l çıktısında sadece /usr/bin/systemctl restart app.service izni varsa hangi ek kontrol önemlidir?", o: ["Ekran çözünürlüğü", "İlgili servis unit dosyası ve çağırdığı dosyaların yazılabilir olup olmadığı", "Klavye düzeni", "Ping paket boyutu"], c: 1, e: "systemctl ile restart izni tek başına kritik olmayabilir; ancak servis root ile çalışıyor ve unit/script yazılabilirse yetki yükseltme mümkün olabilir." },
+          { q: "Bir web uygulamasında id=1' isteği sunucu tarafında SQL hatası döndürüyorsa bu bulgu neyi düşündürür?", o: ["DNS cache poisoning'i", "SQL injection ihtimalini", "Kernel privilege escalation'ı", "ARP tablosu bozulmasını"], c: 1, e: "Tek tırnak karakteri sonrası SQL hatası alınması, girişin sorguya güvenli aktarılmadığını gösterebilir. Bu durum SQL injection testleri için güçlü bir işarettir." },
+          { q: "Bir sistemde uname -a komutu hangi bilgi için kullanılır?", o: ["Kullanıcı parolalarının hash değeri", "Web uygulaması oturum tokenı", "DNS zone dosyaları", "Kernel ve sistem mimarisi bilgisi"], c: 3, e: "uname -a kernel sürümü ve mimari gibi temel sistem bilgilerini verir. Bu bilgiler uyumluluk ve güvenlik araştırması için kullanılır." },
+          { q: "ls -la çıktısında .ssh dizini görülmesi pentest açısından neden önemlidir?", o: ["Mutlaka root shell içerir", "Sadece log dosyalarını saklar", "Gizli dizin olduğu için potansiyel anahtar ve konfigürasyon dosyaları içerebilir", "Açık portları listeler"], c: 2, e: ".ssh dizini authorized_keys, config veya özel anahtarlar gibi erişimle ilgili dosyalar içerebilir. İzinler ve içerik dikkatli değerlendirilir." },
+          { q: "Bir Nmap sonucunda 22/tcp open ssh OpenSSH 7.2p2 bilgisi görülüyor. Bu bilgi tek başına ne sağlar?", o: ["Root parolasını açıklar", "Hedefte shell açıldığını kanıtlar", "Firewall'ın kapalı olduğunu kesinleştirir", "Servisin sürümünü ve olası araştırma yönünü gösterir"], c: 3, e: "Sürüm bilgisi, zafiyet araştırması ve yapılandırma kontrolü için başlangıç noktasıdır. Tek başına istismar kanıtı veya kimlik bilgisi sağlamaz." },
+          { q: "curl -I https://hedef komutu hangi bilgiyi hızlıca kontrol etmek için uygundur?", o: ["HTTP cevap başlıklarını", "Sistemdeki kullanıcı listesini", "Açık UDP portlarını", "Disk bölümlerini"], c: 0, e: "-I seçeneği gövdeyi indirmeden HTTP header bilgilerini ister. Güvenlik başlıkları, sunucu bilgisi ve yönlendirme durumu hızlıca görülebilir." },
+          { q: 'grep -R "password" /var/www 2>/dev/null komutu pentest sırasında neyi amaçlar?', o: ["Web sunucusunu yeniden başlatmak", "Tüm parolaları otomatik kırmak", "Web dizinlerinde parola benzeri ifadeleri aramak", "Ağdaki canlı hostları bulmak"], c: 2, e: "Bu komut web dizinleri altında password kelimesini özyinelemeli arar. Amaç, yanlışlıkla bırakılmış konfigürasyon veya kimlik bilgisi sızıntılarını tespit etmektir." },
+          { q: "Bir Linux sisteminde getcap -r / 2>/dev/null çıktısında /usr/bin/python3 cap_setuid+ep görülürse neden tehlikelidir?", o: ["Python artık ağ bağlantısı kuramaz", "Python süreçleri kullanıcı kimliği değiştirme kapasitesiyle kötüye kullanılabilir", "Python dosyaları otomatik şifreler", "Python sadece root tarafından silinebilir"], c: 1, e: "Linux capabilities, bazı root yetkilerini parçalara ayırır. cap_setuid+ep gibi yetenekler yanlış binary üzerinde varsa yetki yükseltme açısından kritik olabilir." },
+          { q: "Bir pentest sırasında nmap -sV -sC -p- hedef komutunun temel amacı nedir?", o: ["Yalnızca en yaygın 100 portu kapatmak", "Sadece UDP servislerini listelemek", "Tüm portları tarayıp servis sürümü ve varsayılan script sonuçlarını almak", "Hedefteki tüm dosyaları indirmek"], c: 2, e: "-p- tüm TCP portlarını kapsar, -sV servis/sürüm tespiti yapar, -sC ise varsayılan NSE scriptlerini çalıştırır." }
+        ]
+      }
+    };
+
+    const LETTERS = ["A", "B", "C", "D"];
+    let activeCat = "sunu";
+    let viewMode = "single";
+    const state = {};
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function initCategory(catKey) {
+      const items = QUESTION_BANK[catKey].items.map(item => {
+        const indexed = item.o.map((text, idx) => ({ text, isCorrect: idx === item.c }));
+        const sh = shuffle(indexed);
+        return {
+          q: item.q,
+          e: item.e,
+          options: sh.map(x => x.text),
+          correctIndex: sh.findIndex(x => x.isCorrect)
+        };
+      });
+      state[catKey] = {
+        questions: items,
+        answers: new Array(items.length).fill(null),
+        currentIndex: 0
+      };
+    }
+
+    Object.keys(QUESTION_BANK).forEach(initCategory);
+
+    const mapPanel = document.getElementById("mapPanel");
+    const mapGrid = document.getElementById("mapGrid");
+    const mapToggleBtn = document.getElementById("mapToggleBtn");
+    const qContainer = document.getElementById("questionsContainer");
+    const bottomNav = document.getElementById("bottomNav");
+
+    function createQuestionCard(qObj, index, total, userAns, catTitle, onSelect) {
+      const card = document.createElement("div");
+      card.className = "q-card";
+
+      const head = document.createElement("div");
+      head.className = "q-head";
+      head.innerHTML = `<span class="q-pill">Soru ${index + 1} / ${total}</span><span class="q-cat-label">${catTitle}</span>`;
+      card.appendChild(head);
+
+      const qText = document.createElement("p");
+      qText.className = "q-text";
+      qText.textContent = qObj.q;
+      card.appendChild(qText);
+
+      const optsWrap = document.createElement("div");
+      optsWrap.className = "options";
+      qObj.options.forEach((optText, optIdx) => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.innerHTML = `<span class="opt-key">${LETTERS[optIdx]}</span><span>${optText}</span>`;
+        if (userAns !== null) {
+          btn.disabled = true;
+          if (optIdx === qObj.correctIndex) btn.classList.add("correct");
+          else if (optIdx === userAns) btn.classList.add("wrong");
+        }
+        btn.addEventListener("click", () => onSelect(optIdx));
+        optsWrap.appendChild(btn);
+      });
+      card.appendChild(optsWrap);
+
+      if (userAns !== null) {
+        const exp = document.createElement("div");
+        exp.className = "explanation";
+        exp.innerHTML = `<strong>Açıklama:</strong> ${qObj.e}`;
+        card.appendChild(exp);
+      }
+
+      return card;
+    }
+
+    function render() {
+      const s = state[activeCat];
+      const total = s.questions.length;
+      const catTitle = QUESTION_BANK[activeCat].title;
+
+      let correct = 0, wrong = 0;
+      s.answers.forEach((a, i) => {
+        if (a === null) return;
+        if (a === s.questions[i].correctIndex) correct++;
+        else wrong++;
+      });
+      const answered = correct + wrong;
+      const rem = total - answered;
+
+      document.getElementById("statCorrect").textContent = `Doğru: ${correct}`;
+      document.getElementById("statWrong").textContent = `Yanlış: ${wrong}`;
+      document.getElementById("statRem").textContent = `Kalan: ${rem}`;
+      document.getElementById("progressBar").style.width = `${(answered / total) * 100}%`;
+      document.getElementById("progressText").textContent = `${answered} / ${total}`;
+
+      qContainer.innerHTML = "";
+      if (viewMode === "single") {
+        const cur = s.questions[s.currentIndex];
+        qContainer.appendChild(
+          createQuestionCard(cur, s.currentIndex, total, s.answers[s.currentIndex], catTitle, (optIdx) => {
+            s.answers[s.currentIndex] = optIdx;
+            render();
+          })
+        );
+        bottomNav.style.display = "flex";
+        document.getElementById("prevBtn").disabled = s.currentIndex === 0;
+        document.getElementById("nextBtn").disabled = s.currentIndex === total - 1;
+      } else {
+        s.questions.forEach((qObj, idx) => {
+          qContainer.appendChild(
+            createQuestionCard(qObj, idx, total, s.answers[idx], catTitle, (optIdx) => {
+              s.answers[idx] = optIdx;
+              render();
+            })
+          );
+        });
+        bottomNav.style.display = "none";
+      }
+
+      mapGrid.innerHTML = "";
+      s.questions.forEach((q, i) => {
+        const m = document.createElement("button");
+        m.className = "map-item";
+        m.textContent = i + 1;
+        if (viewMode === "single" && i === s.currentIndex) m.classList.add("current");
+        if (s.answers[i] !== null) {
+          m.classList.add(s.answers[i] === q.correctIndex ? "correct" : "wrong");
+        }
+        m.addEventListener("click", () => {
+          s.currentIndex = i;
+          viewMode = "single";
+          document.getElementById("modeSingle").classList.add("active");
+          document.getElementById("modeAll").classList.remove("active");
+          render();
+        });
+        mapGrid.appendChild(m);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        render();
+      });
+    });
+
+    mapToggleBtn.addEventListener("click", () => {
+      mapPanel.classList.toggle("open");
+      mapToggleBtn.textContent = mapPanel.classList.contains("open")
+        ? "Soru Haritasını Gizle (40)"
+        : "Soru Haritasını Göster (40)";
+    });
+
+    document.getElementById("modeSingle").addEventListener("click", () => {
+      viewMode = "single";
+      document.getElementById("modeSingle").classList.add("active");
+      document.getElementById("modeAll").classList.remove("active");
+      render();
+    });
+    document.getElementById("modeAll").addEventListener("click", () => {
+      viewMode = "all";
+      document.getElementById("modeAll").classList.add("active");
+      document.getElementById("modeSingle").classList.remove("active");
+      render();
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      const s = state[activeCat];
+      if (s.currentIndex > 0) { s.currentIndex--; render(); }
+    });
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      const s = state[activeCat];
+      if (s.currentIndex < s.questions.length - 1) { s.currentIndex++; render(); }
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      initCategory(activeCat);
+      render();
+    });
+
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      document.getElementById("themeBtn").textContent = document.body.classList.contains("dark") ? "☀️" : "🌙";
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (viewMode !== "single") return;
+      const s = state[activeCat];
+      const key = e.key.toLowerCase();
+      const map = { a: 0, b: 1, c: 2, d: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+      if (key in map && s.answers[s.currentIndex] === null) {
+        s.answers[s.currentIndex] = map[key];
+        render();
+      } else if (e.key === "ArrowLeft" && s.currentIndex > 0) {
+        s.currentIndex--;
+        render();
+      } else if (e.key === "ArrowRight" && s.currentIndex < s.questions.length - 1) {
+        s.currentIndex++;
+        render();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
