@@ -1,23 +1,33 @@
-100`;
-      document.getElementById('finalScore').textContent = `${state.score} / 100`;
-      const msgEl = document.getElementById('finalMsg');
-      if (state.answered === 20) {
-        if (state.score >= 80) msgEl.textContent = '🎉 Harika! 80 ve üzeri puan aldınız — sınava hazırsınız.';
-        else if (state.score >= 60) msgEl.textContent = '👍 İyi durumdasınız (60–75). Yanlış yaptığınız soruların haftasını tekrar etmeniz yeterli.';
-        else msgEl.textContent = '📚 60 altı: Gerekçeli yanıtlardaki kavramlara ve Sık Karıştırılan Çiftler tablosuna dönün.';
-      } else { msgEl.textContent = `Şu ana kadar ${state.answered} / 20 soru yanıtlandı. Kalan soruları çözün.`; }
-    }
-    function resetQuiz() {
-      state.answered = 0; state.score = 0;
-      document.querySelectorAll('.q-card').forEach(card => {
-        card.dataset.done = '0';
-        card.querySelectorAll('.opt-btn').forEach(b => { b.disabled = false; b.classList.remove('correct', 'wrong'); });
-        const fb = card.querySelector('.feedback'); if (fb) fb.hidden = true;
-        const st = card.querySelector('.q-status'); if (st) { st.textContent = ''; st.className = 'q-status'; }
-      });
-      secondsLeft = 40 * 60; timerRunning = true; updateTimerUI(); updateSummary();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+
+    document.addEventListener('keydown', (e) => {
+      if (state.viewMode !== 'single' || state.showSummary) return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      const key = e.key.toLowerCase();
+      if (key === 'arrowright') {
+        if (state.currentIdx < state.deck.length - 1) {
+          state.currentIdx++;
+          render();
+        }
+      } else if (key === 'arrowleft') {
+        if (state.currentIdx > 0) {
+          state.currentIdx--;
+          render();
+        }
+      } else if (['1', '2', '3', '4'].includes(key)) {
+        selectOption(state.currentIdx, Number(key) - 1);
+      } else if (['a', 'b', 'c', 'd'].includes(key)) {
+        selectOption(state.currentIdx, key.charCodeAt(0) - 97);
+      }
+    });
+
+    try {
+      const saved = localStorage.getItem('bgys_deneme_02_theme');
+      if (saved === 'dark') applyTheme(true);
+    } catch (e) {}
+
+    state.deck = buildDeck(RAW_QUESTIONS);
+    render();
   </script>
 </body>
 </html>
