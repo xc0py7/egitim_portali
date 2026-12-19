@@ -3,327 +3,821 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Siber Güvenlik Sınav Merkezi</title>
+  <title>Linux Sistem Yönetimi ve Komut Satırı — Etkileşimli Test</title>
   <style>
     :root {
-      --bg: #f4f6fb;
+      --bg: #f4f6fa;
       --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
+      --surface-alt: #f8fafc;
       --border: #e2e8f0;
-      --primary: #2563eb;
-      --primary-hover: #1d4ed8;
-      --primary-soft: #eff6ff;
-      --ok-bg: #dcfce7;
-      --ok-text: #166534;
-      --soon-bg: #f1f5f9;
-      --soon-text: #475569;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --green-border: #22c55e;
+      --green-text: #14532d;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --red-border: #ef4444;
+      --red-text: #7f1d1d;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --amber-text: #78350f;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
     }
+
     body.dark {
-      --bg: #0f172a;
-      --surface: #1e293b;
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-alt: #18233c;
+      --border: #253352;
+      --border-strong: #33456b;
       --text: #f1f5f9;
-      --muted: #94a3b8;
-      --border: #334155;
-      --primary: #3b82f6;
-      --primary-hover: #60a5fa;
-      --primary-soft: #172554;
-      --ok-bg: #052e16;
-      --ok-text: #bbf7d0;
-      --soon-bg: #334155;
-      --soon-text: #cbd5e1;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.18);
+      --green-border: #22c55e;
+      --green-text: #bbf7d0;
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.18);
+      --red-border: #ef4444;
+      --red-text: #fecaca;
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --amber-text: #fde68a;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
     }
-    .topbar {
+
+    button { font-family: inherit; cursor: pointer; }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
       background: var(--surface);
       border-bottom: 1px solid var(--border);
-      padding: 16px 20px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
     }
-    .topbar-inner {
-      max-width: 1040px;
+
+    .header-inner {
+      max-width: 960px;
       margin: 0 auto;
+      padding: 12px 16px 10px;
       display: flex;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top {
+      display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
     }
-    .brand {
+
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
       display: flex;
       align-items: center;
-      gap: 12px;
+      justify-content: center;
+      flex-shrink: 0;
     }
-    .brand-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 11px;
-      background: var(--primary-soft);
-      color: var(--primary);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 1.1rem;
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .brand h1 { margin: 0; font-size: 1.2rem; font-weight: 700; }
-    .brand p { margin: 2px 0 0; font-size: 0.84rem; color: var(--muted); }
-    button.theme-btn {
-      font-family: inherit;
-      cursor: pointer;
-      border-radius: 8px;
-      border: 1px solid var(--border);
+
+    .brand-sub { font-size: 12px; color: var(--text-soft); }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
       background: var(--surface);
       color: var(--text);
-      padding: 8px 12px;
-      font-size: 0.9rem;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:hover:not(:disabled) { background: var(--surface-alt); border-color: var(--text-soft); }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-icon { padding: 8px; width: 34px; height: 34px; }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+    }
+
+    .mode-btn {
+      padding: 5px 10px;
+      font-size: 12px;
       font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
     }
-    button.theme-btn:hover { border-color: var(--primary); }
-    main {
-      max-width: 1040px;
-      width: 100%;
-      margin: 28px auto 48px;
-      padding: 0 20px;
-      flex: 1;
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
     }
-    .intro { margin-bottom: 22px; }
-    .intro h2 { margin: 0 0 6px; font-size: 1.35rem; }
-    .intro p { margin: 0; color: var(--muted); font-size: 0.95rem; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 16px;
+
+    .stats-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.5px; font-weight: 600; }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
     }
-    .card {
+
+    .stat-pill.correct { background: var(--green-bg); border-color: transparent; color: var(--green-text); }
+    .stat-pill.wrong { background: var(--red-bg); border-color: transparent; color: var(--red-text); }
+
+    .progress-wrap { flex: 1; min-width: 120px; display: flex; align-items: center; gap: 8px; }
+    .progress-track { flex: 1; height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
+    .progress-text { font-size: 12px; color: var(--text-soft); white-space: nowrap; min-width: 58px; text-align: right; }
+
+    .container { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
+
+    .palette-toggle-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+    .hint-text { font-size: 12px; color: var(--text-soft); }
+
+    .palette-panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
     }
-    .card:hover:not(.soon) {
-      transform: translateY(-2px);
-      border-color: var(--primary);
-    }
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .badge {
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 99px;
-    }
-    .badge-ok { background: var(--ok-bg); color: var(--ok-text); }
-    .badge-soon { background: var(--soon-bg); color: var(--soon-text); }
-    .q-count {
-      font-size: 0.8rem;
+    .palette-panel.hidden { display: none; }
+    .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; }
+
+    .p-dot {
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 12px;
       font-weight: 600;
-      color: var(--muted);
+      transition: transform 0.08s ease, border-color 0.15s ease;
     }
-    .card h3 { margin: 8px 0 6px; font-size: 1.08rem; }
-    .card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
-    .btn-go {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      text-decoration: none;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.9rem;
-      padding: 10px 14px;
-      border-radius: 9px;
-      transition: background 0.15s ease;
-    }
-    .btn-go:hover { background: var(--primary-hover); }
-    .card.soon { opacity: 0.78; }
-    .btn-disabled {
-      display: inline-flex;
-      justify-content: center;
-      align-items: center;
-      background: var(--soon-bg);
-      color: var(--soon-text);
-      font-weight: 600;
-      font-size: 0.88rem;
-      padding: 10px 14px;
-      border-radius: 9px;
-      cursor: default;
-    }
-    footer {
-      border-top: 1px solid var(--border);
+    .p-dot:hover { border-color: var(--accent); }
+    .p-dot.current { outline: 2px solid var(--accent); outline-offset: 1px; color: var(--accent); font-weight: 700; }
+    .p-dot.correct { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
+    .p-dot.wrong { background: var(--red-bg); border-color: var(--red-border); color: var(--red-text); }
+
+    .question-card {
       background: var(--surface);
-      padding: 14px 20px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .q-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .q-orig { font-size: 11.5px; color: var(--text-soft); }
+
+    .q-text {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 18px;
+      line-height: 1.58;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 14.5px;
+      line-height: 1.48;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+    }
+    .option-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+    .option-btn:active:not(:disabled) { transform: scale(0.995); }
+    .option-btn:disabled { cursor: default; }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .opt-label { flex: 1; padding-top: 3px; }
+    .opt-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .option-btn.is-correct { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); font-weight: 600; }
+    .option-btn.is-correct .opt-letter { background: var(--green); border-color: var(--green); color: #ffffff; }
+    .option-btn.is-correct .opt-tag { background: var(--green); color: #ffffff; }
+    .option-btn.is-wrong { background: var(--red-bg); border-color: var(--red-border); color: var(--red-text); font-weight: 600; }
+    .option-btn.is-wrong .opt-letter { background: var(--red); border-color: var(--red); color: #ffffff; }
+    .option-btn.is-wrong .opt-tag { background: var(--red); color: #ffffff; }
+    .option-btn.is-dimmed { opacity: 0.62; }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border-left: 4px solid var(--green);
+      background: var(--surface-alt);
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      animation: fadeIn 0.2s ease;
+    }
+    .feedback-box.wrong { border-left-color: var(--red); }
+    .feedback-head { font-weight: 700; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+    .feedback-box.correct .feedback-head { color: var(--green); }
+    .feedback-box.wrong .feedback-head { color: var(--red); }
+    .feedback-correct-answer { margin-bottom: 6px; color: var(--text); font-weight: 600; font-size: 13.5px; }
+
+    .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
+    .nav-row .btn { padding: 10px 18px; font-size: 14px; }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 22px;
       text-align: center;
-      font-size: 0.82rem;
-      color: var(--muted);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .summary-score { font-size: 46px; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; line-height: 1.1; margin: 6px 0; }
+    .summary-title { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+    .summary-sub { color: var(--text-soft); font-size: 14px; margin-bottom: 18px; }
+    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 440px; margin: 0 auto 22px; }
+    .summary-box { padding: 12px 8px; border-radius: 12px; background: var(--surface-alt); border: 1px solid var(--border); }
+    .summary-box .num { font-size: 22px; font-weight: 800; }
+    .summary-box .lbl { font-size: 12px; color: var(--text-soft); font-weight: 600; }
+    .summary-box.c .num { color: var(--green); }
+    .summary-box.w .num { color: var(--red); }
+    .summary-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--surface);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 600px) {
+      .question-card { padding: 16px; }
+      .q-text { font-size: 15.5px; }
+      .option-btn { padding: 11px 12px; font-size: 14px; }
+      .brand-title { font-size: 15px; }
+      .opt-tag { display: none; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-icon">SG</div>
-        <div>
-          <h1>Siber Güvenlik Sınav Merkezi</h1>
-          <p>Siber Güvenlik Sertifikasyon Programı • Çevrimiçi Çalışma Portalı</p>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 17 10 11 4 5"/>
+              <line x1="12" y1="19" x2="20" y2="19"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">Linux Sistem Yönetimi &amp; CLI Testi</div>
+            <div class="brand-sub" id="modeSubtitle">20 soru • Her yeniden çözümde sorular ve şıklar karışır</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="mode-switch" role="group" aria-label="Görünüm modu">
+            <button type="button" class="mode-btn active" id="btnModeSingle">Tek Tek</button>
+            <button type="button" class="mode-btn" id="btnModeList">Tümü</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnRestart" title="Soruların ve şıkların yerini karıştırarak baştan başla">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+              <path d="M21 3v5h-5"/>
+            </svg>
+            Yeniden Çöz
+          </button>
+          <button type="button" class="btn btn-icon" id="btnTheme" title="Koyu / Açık tema" aria-label="Tema değiştir">
+            <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-14.07 7.07 1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
         </div>
       </div>
-      <button class="theme-btn" id="themeBtn" title="Tema Değiştir">🌙</button>
+
+      <div class="stats-bar">
+        <span class="stat-pill correct" id="statCorrect">Doğru: 0</span>
+        <span class="stat-pill wrong" id="statWrong">Yanlış: 0</span>
+        <span class="stat-pill" id="statLeft">Kalan: 20</span>
+        <button type="button" class="btn" id="btnRetryWrong" style="display:none; padding: 3px 10px; font-size: 12px; border-radius: 999px;">
+          Yanlışları Çöz
+        </button>
+        <div class="progress-wrap">
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-text" id="progressText">0 / 20</div>
+        </div>
+      </div>
     </div>
   </header>
 
-  <main>
-    <div class="intro">
-      <h2>Dersler ve Sınavlar</h2>
-      <p>Çalışmak istediğin dersi seç. Her sınav kendi içinde bağımsız değerlendirilir ve şıklar her yeniden çözümde otomatik karışır.</p>
-    </div>
-
-    <div class="grid">
-      <article class="card">
-        <div>
-          <div class="card-top">
-            <span class="badge badge-ok">Hazır</span>
-            <span class="q-count">120 Soru • 3 Bölüm</span>
-          </div>
-          <h3>Açıklık Tarama ve Sızma Testi</h3>
-          <p>Sunu Çalışma Soruları, Infiltration_Walkthrough ve CYBERENUMX • SEVİYE TESPİT testleri.</p>
-        </div>
-        <a class="btn-go" href="sizma_testi_ve_aciklik_tarama.html">Sınava Gir →</a>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-top">
-            <span class="badge badge-ok">Hazır</span>
-            <span class="q-count">50 Soru</span>
-          </div>
-          <h3>Bilgisayar Ağları</h3>
-          <p>TCP/UDP, port ve soket kavramları, ağ güvenliği ve kablosuz tehditler.</p>
-        </div>
-        <a class="btn-go" href="bilgisayar_aglari.html">Sınava Gir →</a>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-top">
-            <span class="badge badge-ok">Hazır</span>
-            <span class="q-count">80 Soru</span>
-          </div>
-          <h3>Kriptoloji</h3>
-          <p>Simetrik/asimetrik şifreleme, hash fonksiyonları, dijital imzalar ve kriptografik protokoller.</p>
-        </div>
-        <a class="btn-go" href="kriptoloji.html">Sınava Gir →</a>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-top">
-            <span class="badge badge-ok">Hazır</span>
-            <span class="q-count">250 Soru</span>
-          </div>
-          <h3>Siber Savunma Mekanizmaları</h3>
-          <p>Güvenlik duvarları, IDS/IPS, SIEM, uç nokta koruması ve derinlemesine savunma mimarisi.</p>
-        </div>
-        <a class="btn-go" href="siber_savunma_mekanizmalari.html">Sınava Gir →</a>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-top">
-            <span class="badge badge-ok">Hazır</span>
-            <span class="q-count">60 Soru</span>
-          </div>
-          <h3>Siber Tehdit Avcılığı</h3>
-          <p>Proaktif tehdit avcılığı metodolojileri, hipotez geliştirme, log ve anomali analizi.</p>
-        </div>
-        <a class="btn-go" href="siber_tehdit_avciligi.html">Sınava Gir →</a>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-top">
-            <span class="badge badge-ok">Hazır</span>
-            <span class="q-count">120 Soru</span>
-          </div>
-          <h3>Siber Tehdit İstihbaratı</h3>
-          <p>OSINT, tehdit aktörleri, IOC analizi, istihbarat döngüsü ve tedarik zinciri senaryoları.</p>
-        </div>
-        <a class="btn-go" href="siber_tehdit_istihbarat.html">Sınava Gir →</a>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-top">
-            <span class="badge badge-ok">Hazır</span>
-            <span class="q-count">11 Deneme</span>
-          </div>
-          <h3>Bilgi Güvenliği Yönetim Sistemi (BGYS)</h3>
-          <p>ISO/IEC 27001:2023 deneme sınavları (01–11), risk yönetimi ve denetim süreçleri.</p>
-        </div>
-        <a class="btn-go" href="bilgi_guvenligi_yonetim_sistemi/index.html">Denemelere Gir →</a>
-      </article>
-
-      <article class="card soon">
-        <div>
-          <div class="card-top">
-            <span class="badge badge-soon">Yakında</span>
-            <span class="q-count">Planlandı</span>
-          </div>
-          <h3>Zararlı Yazılım Analizi</h3>
-          <p>Statik/dinamik analiz, PE başlıkları, Process Monitor ve davranış analizi.</p>
-        </div>
-        <span class="btn-disabled">HTML Bekleniyor</span>
-      </article>
-
-      <article class="card">
-        <div>
-          <div class="card-top">
-            <span class="badge badge-ok">Hazır</span>
-            <span class="q-count">20 Soru</span>
-          </div>
-          <h3>Linux</h3>
-          <p>Sistem yönetimi, kullanıcı/izin yapısı, ağ araçları ve komut satırı güvenliği.</p>
-        </div>
-        <a class="btn-go" href="linux.html">Sınava Gir →</a>
-      </article>
-    </div>
-  </main>
-
-  <footer>
-    Siber Güvenlik Sınav Merkezi • GitHub Pages ile barındırılmaktadır
-  </footer>
+  <main class="container" id="mainContainer"></main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const themeBtn = document.getElementById("themeBtn");
-    if (localStorage.getItem("sg_theme") === "dark") {
-      document.body.classList.add("dark");
-      themeBtn.textContent = "☀️";
+    const RAW_QUESTIONS = [
+      {"id": 1, "category": "Temel Komutlar", "question": "Mevcut çalışma dizininin mutlak yolunu (absolute path) ekrana yazdıran ve ardından kullanıcının kendi ev dizinine (home directory) en kısa yoldan geçiş yapmasını sağlayan komut ikilisi hangisidir?", "options": ["cwd && cd /", "pwd && cd ~", "whereami && cd ..", "dir && cd –"], "correctIndex": 1, "explanation": "pwd mevcut mutlak yolu yazdırır; cd ~ (veya argümansız cd) kullanıcıyı ev dizinine götürür. Tuzak notu: A: cd / kök dizine gider. C: whereami standart değildir, cd .. bir üste çıkar. D: cd - önceki dizine döner."},
+      {"id": 2, "category": "FHS & Dizinler", "question": "Linux Dosya Sistemi Hiyerarşisi Standardına (FHS) göre sistem genelindeki servis yapılandırma dosyalarının ve sistem log kayıtlarının tutulduğu dizinler sırasıyla hangileridir?", "options": ["/bin ve /tmp", "/usr ve /proc", "/opt ve /dev", "/etc ve /var/log"], "correctIndex": 3, "explanation": "Sistem yapılandırmaları /etc altında, günlük kayıtları ise /var/log dizininde tutulur. Tuzak notu: A: Geçici dosyalar /tmp'dedir. B: /proc sanal çekirdek/süreç bilgisidir. C: /dev aygıt düğümleridir."},
+      {"id": 3, "category": "Dosya & Dizin", "question": "Henüz var olmayan üst dizinleriyle birlikte tek bir komutla 'proje/2026/ubuntu/loglar' dizin ağacını hata almadan oluşturmak için hangi komut çalıştırılmalıdır?", "options": ["mkdir -r proje/2026/ubuntu/loglar", "mkdir -p proje/2026/ubuntu/loglar", "mkdir -f proje/2026/ubuntu/loglar", "mkpath proje/2026/ubuntu/loglar"], "correctIndex": 1, "explanation": "mkdir -p parametresi eksik üst dizinleri otomatik oluşturur ve dizin varsa hata vermez. Tuzak notu: A/C: mkdir'de bu bayraklar üst dizin zinciri için kullanılmaz. D: Standart Linux komutu değildir."},
+      {"id": 4, "category": "Dosya & Dizin", "question": "İçerisinde alt dizinler ve dosyalar bulunan 'eski_yedek' klasörünü, her bir dosya ve alt klasör için kullanıcıdan tek tek silme onayı alarak güvenli biçimde silen komut hangisidir?", "options": ["rmdir -i eski_yedek", "rm -rf eski_yedek", "rm -ri eski_yedek", "del -r eski_yedek"], "correctIndex": 2, "explanation": "rm -ri özyinelemeli (-r) ve etkileşimli onaylı (-i) silme yapar. Tuzak notu: A: rmdir yalnızca boş dizinleri siler. B: -f onay istemeden zorla siler. D: Linux'ta standart değildir."},
+      {"id": 5, "category": "Arama & Filtre", "question": "Uzantısı '.log' olan ve '/var/log' dizini altında yer alan yalnızca normal dosyaları (dizinleri hariç tutarak) aramak için kullanılacak doğru find komutu hangisidir?", "options": ["find /var/log -type f -name '*.log'", "find /var/log -name '*.log' -dir", "locate -f '*.log' /var/log", "find -type d -name '*.log' /var/log"], "correctIndex": 0, "explanation": "-type f normal dosyaları seçer, -name '*.log' uzantıyı filtreler. Tuzak notu: B: -dir geçerli find ifadesi değildir. C: locate veritabanı tabanlıdır. D: -type d dizinleri arar."},
+      {"id": 6, "category": "Arşivleme", "question": "Bir klasörü gzip algoritmasıyla sıkıştırılmış '.tar.gz' arşivi haline getirmek ve ardından bu arşivi açmadan içindeki dosya listesini görüntülemek için kullanılan komutlar sırasıyla hangileridir?", "options": ["tar -xzvf arsiv.tar.gz klasor/ ve tar -lzvf arsiv.tar.gz", "tar -czvf arsiv.tar.gz klasor/ ve tar -tzvf arsiv.tar.gz", "tar -tzvf arsiv.tar.gz klasor/ ve tar -czvf arsiv.tar.gz", "gzip -c klasor/ ve tar -xvf arsiv.tar.gz"], "correctIndex": 1, "explanation": "-czvf gzip sıkıştırmalı arşiv oluşturur (-c), -tzvf içeriği listeler (-t). Tuzak notu: A: -x çıkarma yapar. C: Sıra ters. D: gzip doğrudan dizini tek başına tar arşivi yapmaz."},
+      {"id": 7, "category": "Metin & Analiz", "question": "Bir log dosyasındaki toplam satır sayısını hesaplamak için kullanılan 'wc' parametresi aşağıdakilerden hangisidir?", "options": ["wc -w dosya.log", "wc -c dosya.log", "wc -l dosya.log", "wc -m dosya.log"], "correctIndex": 2, "explanation": "wc -l satır (line) sayısını verir. Tuzak notu: A: -w kelime sayısı. B: -c bayt sayısı. D: -m karakter sayısı."},
+      {"id": 8, "category": "Kimlik & İzinler", "question": "Şifrelenmiş kullanıcı parola özetlerinin (hash) ve parola geçerlilik sürelerinin yalnızca root ve shadow grubunun okuyabileceği kısıtlı izinlerle saklandığı dosya hangisidir?", "options": ["/etc/passwd", "/etc/shadow", "/etc/group", "/etc/sudoers"], "correctIndex": 1, "explanation": "Parola özetleri ve yaşlandırma bilgileri /etc/shadow dosyasında tutulur. Tuzak notu: A: Kullanıcı hesap bilgileri (genel okunabilir). C: Grup tanımları. D: sudo yetki kuralları."},
+      {"id": 9, "category": "Kimlik & İzinler", "question": "Bir 'yedekle.sh' betiğine dosya sahibi için okuma, yazma ve çalıştırma; grup için okuma ve çalıştırma; diğer kullanıcılar için ise hiçbir erişim izni vermeyen sayısal chmod komutu hangisidir?", "options": ["chmod 755 yedekle.sh", "chmod 750 yedekle.sh", "chmod 640 yedekle.sh", "chmod 700 yedekle.sh"], "correctIndex": 1, "explanation": "Sahip 7 (rwx), grup 5 (r-x), diğerleri 0 (---) → 750. Tuzak notu: A: Diğerlerine r-x verir. C: Çalıştırma (x) hakkı yok. D: Gruba erişim vermez."},
+      {"id": 10, "category": "Kimlik & İzinler", "question": "'/var/www/proje' dizininin ve içerisindeki tüm alt dosya/klasörlerin sahibini 'www-data', grubunu ise 'developers' olarak değiştiren komut hangisidir?", "options": ["sudo chown www-data:developers /var/www/proje", "chmod -R www-data:developers /var/www/proje", "sudo chgrp -R www-data:developers /var/www/proje", "sudo chown -R www-data:developers /var/www/proje"], "correctIndex": 3, "explanation": "chown -R özyinelemeli olarak sahibini ve grubunu değiştirir; sondaki fazla sudo kaldırıldı. Tuzak notu: A: -R olmadığı için alt öğelere inmez. B: chmod izin değiştirir. C: chgrp grup değiştirir."},
+      {"id": 11, "category": "Süreç Yönetimi", "question": "Sistemde o anda çalışan tüm süreçleri kullanıcı, PID, CPU/RAM kullanım yüzdesi ve çalıştırılan tam komut argümanlarıyla birlikte listeleyen klasik komut hangisidir?", "options": ["ps -l", "jobs -l", "ps aux", "pgrep -a"], "correctIndex": 2, "explanation": "ps aux tüm kullanıcıların süreçlerini CPU/bellek yüzdeleri ve tam komutla listeler. Tuzak notu: A: Yalnızca geçerli kabuk/oturum odaklıdır. B: Mevcut kabuktaki arka plan işlerini gösterir. D: İsimle eşleşen PID arar."},
+      {"id": 12, "category": "Servis Yönetimi", "question": "Ubuntu ve Kali Linux'ta 'ssh' servisini anlık olarak başlatmak ve sistem her yeniden başlatıldığında otomatik olarak açılmasını sağlamak için kullanılan komutlar hangileridir?", "options": ["systemctl enable ssh && systemctl start ssh", "systemctl start ssh && systemctl enable ssh", "service ssh boot && service ssh run", "systemctl reload ssh && systemctl status ssh"], "correctIndex": 1, "explanation": "Önce systemctl start ssh ile başlatılır, sonra systemctl enable ssh ile açılışa alınır. Tuzak notu: A: Komut sırası ters. C: Geçerli service argümanları değil. D: Yalnızca yeniden yükler ve durum gösterir."},
+      {"id": 13, "category": "Zamanlama", "question": "Bir kullanıcının her gece saat 02:30'da otomatik olarak bir yedekleme betiği çalıştırması için düzenlediği zamanlanmış görev tablosunu (crontab) açan komut hangisidir?", "options": ["crontab -l", "systemctl edit cron", "at 02:30", "crontab -e"], "correctIndex": 3, "explanation": "crontab -e mevcut kullanıcının cron tablosunu düzenlemek için açar. Tuzak notu: A: Yalnızca listeler. B: Servis birimini düzenler. C: Tek seferlik zamanlama yapar."},
+      {"id": 14, "category": "Paket Yönetimi", "question": "Ubuntu ve Kali Linux'ta 'sudo apt update' ve 'sudo apt full-upgrade' komutlarının işlevleri arasındaki temel fark nedir?", "options": ["apt update sadece çekirdeği günceller; apt full-upgrade uygulamaları kaldırır", "apt update depolardaki güncel paket listelerini indirir; apt full-upgrade bağımlılık değişikliklerini çözerek kurulu paketleri yeni sürümlerine yükseltir", "İkisi tamamen aynı işi yapar; full-upgrade sadece daha hızlıdır", "apt update yerel .deb paketlerini kurar; apt full-upgrade önbelleği temizler"], "correctIndex": 1, "explanation": "apt update indeksleri yeniler, apt full-upgrade bağımlılıkları çözerek paket sürümlerini yükseltir. Tuzak notu: A/C/D: Paket yöneticisi işlevlerinin karıştırılması."},
+      {"id": 15, "category": "Ağ & Port", "question": "Sistemde o anda dinlemede (LISTEN) olan tüm TCP ve UDP portlarını, sayısal port numaraları ve bu portları açan süreçlerin PID/program adlarıyla birlikte listeleyen komut hangisidir?", "options": ["ss -tulpn", "ip -s link", "ping -c 4", "dig +short"], "correctIndex": 0, "explanation": "ss -tulpn TCP/UDP dinleme soketlerini (-tul), sayısal portları (-n) ve süreçleri (-p) gösterir. Tuzak notu: B: Arayüz istatistikleri. C: ICMP erişilebilirlik testi. D: DNS sorgusu."},
+      {"id": 16, "category": "Ağ & DNS", "question": "Belirli bir alan adının (örneğin example.com) yalnızca IPv4 (A) kaydını sorgulayıp ekstra başlık bilgileri olmadan doğrudan IP adresini döndüren DNS sorgu komutu hangisidir?", "options": ["ss -r example.com", "traceroute -n example.com", "ping -a example.com", "dig +short example.com A"], "correctIndex": 3, "explanation": "dig +short example.com A yalnızca A kaydının çıktısını verir. Tuzak notu: A/B/C: DNS kayıt sorgusu yerine soket, rota veya ping komutları."},
+      {"id": 17, "category": "Ağ Analizi", "question": "Wireshark tarafından kaydedilmiş '.pcap' uzantılı paket yakalama dosyalarını grafik arayüz açmadan doğrudan terminal ekranında filtrelemek ve analiz etmek için kullanılan araç hangisidir?", "options": ["tshark", "iwconfig", "traceroute", "ss"], "correctIndex": 0, "explanation": "tshark, Wireshark ekosisteminin komut satırı paket analiz aracıdır. Tuzak notu: B: Kablosuz arayüz bilgisi. C: Rota takibi. D: Soket durumu."},
+      {"id": 18, "category": "Dosya & Dizin", "question": "Bir dizin içerisindeki gizli dosyalar dahil tüm öğeleri, izinleri, sahiplik bilgileri ve insan tarafından okunabilir (KB, MB, GB) dosya boyutlarıyla listelemek için hangi komut kullanılır?", "options": ["ls -la", "ls -lh", "ls -lah", "ls -Ral"], "correctIndex": 2, "explanation": "ls -lah gizli dosyaları (-a), uzun listeyi (-l) ve okunabilir boyutları (-h) birleştirir. Tuzak notu: A: Boyutlar bayt cinsindendir. B: Gizli dosyalar eksik. D: -R alt dizinleri de özyinelemeli açar."},
+      {"id": 19, "category": "Dosya Meta Veri", "question": "Bir dosyanın inode numarasını, blok boyutunu ve Access (erişim), Modify (içerik değişikliği), Change (meta veri değişikliği) zaman damgalarını ayrıntılı gösteren komut hangisidir?", "options": ["ls -l", "stat", "touch -t", "df -i"], "correctIndex": 1, "explanation": "stat komutu inode, blok boyutu ve Access/Modify/Change zaman damgalarını ayrıntılı listeler. Tuzak notu: A: Özet liste. C: Zaman damgası ayarlar. D: Dosya sistemi inode kullanımını gösterir."},
+      {"id": 20, "category": "Kimlik & İzinler", "question": "Mevcut bir kullanıcıyı (ogrenci1) mevcut ek grup üyeliklerini kaybetmeden 'sudo' ve 'docker' gruplarına dahil etmek için hangi komut kullanılmalıdır?", "options": ["sudo usermod -G sudo,docker ogrenci1", "sudo adduser -g sudo,docker ogrenci1", "sudo groupadd -u ogrenci1 sudo,docker", "sudo usermod -aG sudo,docker ogrenci1"], "correctIndex": 3, "explanation": "usermod -aG mevcut ek grupları koruyarak (append) yeni grupları ekler. Tuzak notu: A: -G tek başına mevcut ek grupların üzerine yazar. B/C: Geçersiz grup ekleme kullanımı."}
+    ];
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    const state = {
+      deck: [],
+      currentIdx: 0,
+      viewMode: 'single',
+      paletteOpen: false,
+      retrySubset: false,
+      showSummary: false
+    };
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = a[i];
+        a[i] = a[j];
+        a[j] = tmp;
+      }
+      return a;
     }
-    themeBtn.addEventListener("click", () => {
-      document.body.classList.toggle("dark");
-      const isDark = document.body.classList.contains("dark");
-      themeBtn.textContent = isDark ? "☀️" : "🌙";
-      localStorage.setItem("sg_theme", isDark ? "dark" : "light");
+
+    function buildDeck(sourceQuestions) {
+      return shuffle(sourceQuestions).map((q) => {
+        const wrappedOptions = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.correctIndex
+        }));
+        return {
+          id: q.id,
+          category: q.category,
+          question: q.question,
+          options: shuffle(wrappedOptions),
+          explanation: q.explanation,
+          selectedIdx: null
+        };
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function getCounts() {
+      let correct = 0;
+      let wrong = 0;
+      for (const q of state.deck) {
+        if (q.selectedIdx === null) continue;
+        if (q.options[q.selectedIdx].isCorrect) correct++;
+        else wrong++;
+      }
+      const total = state.deck.length;
+      const answered = correct + wrong;
+      return { correct, wrong, answered, left: total - answered, total };
+    }
+
+    function updateHeader() {
+      const { correct, wrong, answered, left, total } = getCounts();
+      document.getElementById('statCorrect').textContent = `Doğru: ${correct}`;
+      document.getElementById('statWrong').textContent = `Yanlış: ${wrong}`;
+      document.getElementById('statLeft').textContent = `Kalan: ${left}`;
+
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+      document.getElementById('progressText').textContent = `${answered} / ${total}`;
+
+      const retryBtn = document.getElementById('btnRetryWrong');
+      retryBtn.style.display = wrong > 0 ? 'inline-flex' : 'none';
+      if (wrong > 0) retryBtn.textContent = `Yanlışları Çöz (${wrong})`;
+
+      const sub = document.getElementById('modeSubtitle');
+      sub.textContent = state.retrySubset
+        ? `Yanlış tekrarı: ${total} soru • Sorular ve şıklar karışık`
+        : `${total} soru • Her yeniden çözümde sorular ve şıklar karışır`;
+
+      document.getElementById('btnModeSingle').classList.toggle('active', state.viewMode === 'single');
+      document.getElementById('btnModeList').classList.toggle('active', state.viewMode === 'list');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderQuestionCard(q, index) {
+      const answered = q.selectedIdx !== null;
+      const isUserCorrect = answered && q.options[q.selectedIdx].isCorrect;
+      const correctIdx = q.options.findIndex((o) => o.isCorrect);
+      const correctLetter = LETTERS[correctIdx];
+
+      const optionsHtml = q.options.map((opt, optIdx) => {
+        const letter = LETTERS[optIdx];
+        let cls = 'option-btn';
+        let tag = '';
+        if (answered) {
+          if (opt.isCorrect) {
+            cls += ' is-correct';
+            tag = `<span class="opt-tag">✓ Doğru Cevap</span>`;
+          } else if (optIdx === q.selectedIdx) {
+            cls += ' is-wrong';
+            tag = `<span class="opt-tag">✕ Seçiminiz</span>`;
+          } else {
+            cls += ' is-dimmed';
+          }
+        }
+        return `
+          <button type="button" class="${cls}" data-qidx="${index}" data-oidx="${optIdx}" ${answered ? 'disabled' : ''}>
+            <span class="opt-letter">${letter}</span>
+            <span class="opt-label">${escapeHtml(opt.text)}</span>
+            ${tag}
+          </button>
+        `;
+      }).join('');
+
+      let feedbackHtml = '';
+      if (answered) {
+        feedbackHtml = `
+          <div class="feedback-box ${isUserCorrect ? 'correct' : 'wrong'}">
+            <div class="feedback-head">${isUserCorrect ? '✓ Tebrikler, doğru cevap!' : '✕ Yanlış cevap.'}</div>
+            ${!isUserCorrect ? `<div class="feedback-correct-answer">Doğru cevap: ${correctLetter}) ${escapeHtml(q.options[correctIdx].text)}</div>` : ''}
+            <div>${escapeHtml(q.explanation)}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="question-card" id="card-${index}">
+          <div class="q-meta">
+            <span class="q-badge">Soru ${index + 1} / ${state.deck.length} · ${escapeHtml(q.category)}</span>
+            <span class="q-orig">Belge no: #${q.id}</span>
+          </div>
+          <div class="q-text">${escapeHtml(q.question)}</div>
+          <div class="options-list">${optionsHtml}</div>
+          ${feedbackHtml}
+        </article>
+      `;
+    }
+
+    function renderSummaryCard() {
+      const { correct, wrong, total } = getCounts();
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const msg =
+        pct >= 90 ? 'Harika sonuç! Konulara çok hâkimsin.' :
+        pct >= 75 ? 'Çok iyi gidiyorsun, birkaç tekrar daha tamamdır.' :
+        pct >= 50 ? 'İyi bir temel var; yanlışları tekrar çözmek hızlı katkı sağlar.' :
+        'Başlangıç için güzel pratik. Yanlışlara odaklanıp tekrar deneyebilirsin.';
+
+      return `
+        <section class="summary-card">
+          <div class="summary-title">Test Tamamlandı</div>
+          <div class="summary-score">%${pct}</div>
+          <div class="summary-sub">${msg}</div>
+          <div class="summary-grid">
+            <div class="summary-box c"><div class="num">${correct}</div><div class="lbl">Doğru</div></div>
+            <div class="summary-box w"><div class="num">${wrong}</div><div class="lbl">Yanlış</div></div>
+            <div class="summary-box"><div class="num">${total}</div><div class="lbl">Toplam</div></div>
+          </div>
+          <div class="summary-actions">
+            ${wrong > 0 ? `<button type="button" class="btn btn-primary" id="btnSummaryRetryWrong">Yanlışları Karıştır &amp; Çöz (${wrong})</button>` : ''}
+            <button type="button" class="btn ${wrong === 0 ? 'btn-primary' : ''}" id="btnSummaryRestartAll">Tüm Testi Karıştır &amp; Çöz</button>
+            <button type="button" class="btn" id="btnSummaryReview">Sorulara Göz At</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPalette() {
+      const dots = state.deck.map((q, i) => {
+        let cls = 'p-dot';
+        if (i === state.currentIdx && state.viewMode === 'single') cls += ' current';
+        if (q.selectedIdx !== null) cls += q.options[q.selectedIdx].isCorrect ? ' correct' : ' wrong';
+        return `<button type="button" class="${cls}" data-jump="${i}">${i + 1}</button>`;
+      }).join('');
+
+      return `
+        <div class="palette-toggle-row">
+          <button type="button" class="btn" id="btnTogglePalette">
+            ${state.paletteOpen ? 'Soru Haritasını Gizle' : 'Soru Haritasını Göster'} (${state.deck.length})
+          </button>
+          <span class="hint-text">Kısayol: A–D veya 1–4 seç • ← → geçiş</span>
+        </div>
+        <div class="palette-panel ${state.paletteOpen ? '' : 'hidden'}" id="palettePanel">
+          <div class="palette-grid">${dots}</div>
+        </div>
+      `;
+    }
+
+    function render() {
+      updateHeader();
+      const container = document.getElementById('mainContainer');
+
+      if (state.showSummary) {
+        container.innerHTML = renderSummaryCard();
+        const rw = document.getElementById('btnSummaryRetryWrong');
+        if (rw) rw.addEventListener('click', retryWrongQuestions);
+        document.getElementById('btnSummaryRestartAll').addEventListener('click', restartAll);
+        document.getElementById('btnSummaryReview').addEventListener('click', () => {
+          state.showSummary = false;
+          state.viewMode = 'list';
+          render();
+        });
+        return;
+      }
+
+      if (state.viewMode === 'single') {
+        const q = state.deck[state.currentIdx];
+        const { left } = getCounts();
+        const isFirst = state.currentIdx === 0;
+        const isLast = state.currentIdx === state.deck.length - 1;
+
+        container.innerHTML = `
+          ${renderPalette()}
+          ${renderQuestionCard(q, state.currentIdx)}
+          <div class="nav-row">
+            <button type="button" class="btn" id="btnPrev" ${isFirst ? 'disabled' : ''}>← Önceki</button>
+            ${left === 0
+              ? `<button type="button" class="btn btn-primary" id="btnFinish">Sonucu Gör</button>`
+              : `<button type="button" class="btn btn-primary" id="btnNext" ${isLast ? 'disabled' : ''}>Sonraki →</button>`
+            }
+          </div>
+        `;
+
+        document.getElementById('btnTogglePalette').addEventListener('click', () => {
+          state.paletteOpen = !state.paletteOpen;
+          render();
+        });
+        document.getElementById('btnPrev').addEventListener('click', () => {
+          if (state.currentIdx > 0) { state.currentIdx--; render(); }
+        });
+        const next = document.getElementById('btnNext');
+        if (next) next.addEventListener('click', () => {
+          if (state.currentIdx < state.deck.length - 1) { state.currentIdx++; render(); }
+        });
+        const fin = document.getElementById('btnFinish');
+        if (fin) fin.addEventListener('click', () => {
+          state.showSummary = true;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          render();
+        });
+      } else {
+        const { left } = getCounts();
+        const listHtml = state.deck.map((q, i) => renderQuestionCard(q, i)).join('');
+        container.innerHTML = `${left === 0 ? renderSummaryCard() : ''}${listHtml}`;
+        if (left === 0) {
+          const rw = document.getElementById('btnSummaryRetryWrong');
+          if (rw) rw.addEventListener('click', retryWrongQuestions);
+          document.getElementById('btnSummaryRestartAll').addEventListener('click', restartAll);
+          const rev = document.getElementById('btnSummaryReview');
+          if (rev) rev.style.display = 'none';
+        }
+      }
+    }
+
+    function selectOption(qIdx, oIdx) {
+      const q = state.deck[qIdx];
+      if (!q || q.selectedIdx !== null) return;
+      q.selectedIdx = oIdx;
+
+      if (state.viewMode === 'list') {
+        const oldCard = document.getElementById(`card-${qIdx}`);
+        if (oldCard) {
+          const wrapper = document.createElement('div');
+          wrapper.innerHTML = renderQuestionCard(q, qIdx);
+          oldCard.replaceWith(wrapper.firstElementChild);
+        }
+        updateHeader();
+        if (getCounts().left === 0) render();
+      } else {
+        render();
+      }
+    }
+
+    function restartAll() {
+      state.retrySubset = false;
+      state.showSummary = false;
+      state.deck = buildDeck(RAW_QUESTIONS);
+      state.currentIdx = 0;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+      showToast('Sorular ve şıklar yeniden karıştırıldı!');
+    }
+
+    function retryWrongQuestions() {
+      const wrongIds = new Set(
+        state.deck
+          .filter((q) => q.selectedIdx !== null && !q.options[q.selectedIdx].isCorrect)
+          .map((q) => q.id)
+      );
+      if (wrongIds.size === 0) return;
+      const subset = RAW_QUESTIONS.filter((q) => wrongIds.has(q.id));
+      state.retrySubset = true;
+      state.showSummary = false;
+      state.deck = buildDeck(subset);
+      state.currentIdx = 0;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+      showToast(`${subset.length} yanlış soru karıştırıldı.`);
+    }
+
+    function applyTheme(dark) {
+      document.body.classList.toggle('dark', dark);
+      document.getElementById('iconSun').style.display = dark ? 'block' : 'none';
+      document.getElementById('iconMoon').style.display = dark ? 'none' : 'block';
+      try { localStorage.setItem('linux_quiz_theme', dark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    document.getElementById('mainContainer').addEventListener('click', (e) => {
+      const optBtn = e.target.closest('.option-btn');
+      if (optBtn && !optBtn.disabled) {
+        selectOption(Number(optBtn.dataset.qidx), Number(optBtn.dataset.oidx));
+        return;
+      }
+      const jumpBtn = e.target.closest('[data-jump]');
+      if (jumpBtn) {
+        state.currentIdx = Number(jumpBtn.dataset.jump);
+        state.viewMode = 'single';
+        render();
+      }
     });
+
+    document.getElementById('btnRestart').addEventListener('click', restartAll);
+    document.getElementById('btnRetryWrong').addEventListener('click', retryWrongQuestions);
+    document.getElementById('btnModeSingle').addEventListener('click', () => { state.showSummary = false; state.viewMode = 'single'; render(); });
+    document.getElementById('btnModeList').addEventListener('click', () => { state.showSummary = false; state.viewMode = 'list'; render(); });
+    document.getElementById('btnTheme').addEventListener('click', () => applyTheme(!document.body.classList.contains('dark')));
+
+    document.addEventListener('keydown', (e) => {
+      if (state.viewMode !== 'single' || state.showSummary) return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      const key = e.key.toLowerCase();
+      if (key === 'arrowright' && state.currentIdx < state.deck.length - 1) { state.currentIdx++; render(); }
+      else if (key === 'arrowleft' && state.currentIdx > 0) { state.currentIdx--; render(); }
+      else if (['1', '2', '3', '4'].includes(key)) selectOption(state.currentIdx, Number(key) - 1);
+      else if (['a', 'b', 'c', 'd'].includes(key)) selectOption(state.currentIdx, key.charCodeAt(0) - 97);
+    });
+
+    try {
+      const saved = localStorage.getItem('linux_quiz_theme');
+      if (saved === 'dark') applyTheme(true);
+    } catch (e) {}
+
+    state.deck = buildDeck(RAW_QUESTIONS);
+    render();
   </script>
 </body>
 </html>
