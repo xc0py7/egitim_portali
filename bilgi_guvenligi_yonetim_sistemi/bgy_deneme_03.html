@@ -1,28 +1,1178 @@
-                        answers[q.no] = btn.getAttribute('data-key');
-                        render();
-                    });
-                });
-            }
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BGYS Deneme Sınavı 03 — Etkileşimli Test</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --green-border: #22c55e;
+      --green-text: #14532d;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --red-border: #ef4444;
+      --red-text: #7f1d1d;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --amber-text: #78350f;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
 
-            document.getElementById('prev-btn').addEventListener('click', () => {
-                if (currentIndex > 0) { currentIndex--; render(); }
-            });
-            document.getElementById('next-btn').addEventListener('click', () => {
-                if (currentIndex < EXAM.questions.length - 1) { currentIndex++; render(); }
-            });
+    body.dark {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-alt: #18233c;
+      --border: #253352;
+      --border-strong: #33456b;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --text-soft: #94a3b8;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.16);
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.18);
+      --green-border: #22c55e;
+      --green-text: #bbf7d0;
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.18);
+      --red-border: #ef4444;
+      --red-text: #fecaca;
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.16);
+      --amber-text: #fde68a;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 16px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: var(--text-soft);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn-icon {
+      padding: 8px;
+      width: 34px;
+      height: 34px;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 2px;
+    }
+
+    .mode-btn {
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    }
+
+    .stats-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .stat-pill.correct {
+      background: var(--green-bg);
+      border-color: transparent;
+      color: var(--green-text);
+    }
+
+    .stat-pill.wrong {
+      background: var(--red-bg);
+      border-color: transparent;
+      color: var(--red-text);
+    }
+
+    .progress-wrap {
+      flex: 1;
+      min-width: 120px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .progress-track {
+      flex: 1;
+      height: 8px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .progress-text {
+      font-size: 12px;
+      color: var(--text-soft);
+      white-space: nowrap;
+      min-width: 58px;
+      text-align: right;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    .palette-toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hint-text {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .palette-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .palette-panel.hidden {
+      display: none;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      gap: 6px;
+    }
+
+    .p-dot {
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      transition: transform 0.08s ease, border-color 0.15s ease;
+    }
+
+    .p-dot:hover {
+      border-color: var(--accent);
+    }
+
+    .p-dot.current {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .p-dot.correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+    }
+
+    .p-dot.wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+
+    .passage-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+    }
+
+    .passage-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .q-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .q-orig {
+      font-size: 11.5px;
+      color: var(--text-soft);
+    }
+
+    .q-text {
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 18px;
+      line-height: 1.58;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 14.5px;
+      line-height: 1.48;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.995);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .opt-label {
+      flex: 1;
+      padding-top: 3px;
+    }
+
+    .opt-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .option-btn.is-correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+      font-weight: 600;
+    }
+
+    .option-btn.is-correct .opt-letter {
+      background: var(--green);
+      border-color: var(--green);
+      color: #ffffff;
+    }
+
+    .option-btn.is-correct .opt-tag {
+      background: var(--green);
+      color: #ffffff;
+    }
+
+    .option-btn.is-wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+      font-weight: 600;
+    }
+
+    .option-btn.is-wrong .opt-letter {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    .option-btn.is-wrong .opt-tag {
+      background: var(--red);
+      color: #ffffff;
+    }
+
+    .option-btn.is-dimmed {
+      opacity: 0.62;
+    }
+
+    .feedback-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border-left: 4px solid var(--green);
+      background: var(--surface-alt);
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .feedback-box.wrong {
+      border-left-color: var(--red);
+    }
+
+    .feedback-head {
+      font-weight: 700;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .feedback-box.correct .feedback-head {
+      color: var(--green);
+    }
+
+    .feedback-box.wrong .feedback-head {
+      color: var(--red);
+    }
+
+    .feedback-correct-answer {
+      margin-bottom: 6px;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 13.5px;
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .nav-row .btn {
+      padding: 10px 18px;
+      font-size: 14px;
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .summary-score {
+      font-size: 46px;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    .summary-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .summary-sub {
+      color: var(--text-soft);
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 440px;
+      margin: 0 auto 22px;
+    }
+
+    .summary-box {
+      padding: 12px 8px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    .summary-box .num {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .summary-box .lbl {
+      font-size: 12px;
+      color: var(--text-soft);
+      font-weight: 600;
+    }
+
+    .summary-box.c .num { color: var(--green); }
+    .summary-box.w .num { color: var(--red); }
+
+    .summary-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--text);
+      color: var(--surface);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .question-card {
+        padding: 16px;
+      }
+      .q-text {
+        font-size: 15.5px;
+      }
+      .option-btn {
+        padding: 11px 12px;
+        font-size: 14px;
+      }
+      .brand-title {
+        font-size: 15px;
+      }
+      .opt-tag {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">BGYS Deneme Sınavı 03</div>
+            <div class="brand-sub" id="modeSubtitle">20 soru • Her yeniden çözümde sorular ve şıklar karışır</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <div class="mode-switch" role="group" aria-label="Görünüm modu">
+            <button type="button" class="mode-btn active" id="btnModeSingle">Tek Tek</button>
+            <button type="button" class="mode-btn" id="btnModeList">Tümü</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="btnRestart" title="Soruların ve şıkların yerini karıştırarak baştan başla">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+              <path d="M21 3v5h-5"/>
+            </svg>
+            Yeniden Çöz
+          </button>
+          <button type="button" class="btn btn-icon" id="btnTheme" title="Koyu / Açık tema" aria-label="Tema değiştir">
+            <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+              <circle cx="12" cy="12" r="4"/>
+              <path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-14.07 7.07 1.41-1.41M17.66 6.34l1.41-1.41"/>
+            </svg>
+            <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="stats-bar">
+        <span class="stat-pill correct" id="statCorrect">Doğru: 0</span>
+        <span class="stat-pill wrong" id="statWrong">Yanlış: 0</span>
+        <span class="stat-pill" id="statLeft">Kalan: 20</span>
+        <button type="button" class="btn" id="btnRetryWrong" style="display:none; padding: 3px 10px; font-size: 12px; border-radius: 999px;">
+          Yanlışları Çöz
+        </button>
+        <div class="progress-wrap">
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <div class="progress-text" id="progressText">0 / 20</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="mainContainer"></main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const RAW_QUESTIONS = [{"id": 1, "question": "1. Polatlı'daki bir test kampanyasına ait ölçüm sonuçlarından birinin, kimse fark etmeden sonradan değiştirildiği anlaşılmıştır. Veriler kurum dışına çıkmamış, sistemde bir kesinti de yaşanmamıştır. Öncelikle hangi güvenlik özelliği bozulmuştur?", "options": ["Bütünlük", "Gizlilik", "Erişilebilirlik", "Hiçbiri; kesinti yaşanmadığı için güvenlik etkilenmemiştir"], "correctIndex": 0, "explanation": "Yetkisiz değişiklik doğrudan bütünlük (integrity) ihlalidir."}, {"id": 2, "passageTitle": "Okuma Parçası 1 - Varlık envanterinden iki satır", "passage": "Kritiklik skoru = en yüksek (G, B, E) puanı x İB. G (gizlilik), B (bütünlük), E (erişilebilirlik) 1-4; İB (iş sürecine bağımlılık) 1-3 arasında puanlanır. Skor 9-12: Çok yüksek, 6-8: Yüksek, 3-4: Orta, 1-2: Düşük.\nV-05: İK sistemi (özlük dosyaları, izin, performans) | Sahip: İK Direktörlüğü | Koruyucu: BT Müdürlüğü | G:4, B:3, E:2, İB:2\nV-18: Bulut bordro hizmetindeki çalışan ücret verileri | Sahip: Bordrom (tedarikçi) | Koruyucu: Bordrom (tedarikçi) | G:4, B:3, E:2, İB:2\nEk bilgi: Bordro süreci Mali İşler Direktörlüğü'nce yürütülür. Bordro uygulaması Bordrom'un sunucularında çalışır.", "question": "2. V-05'in kritiklik skoru ve seviyesi nedir?", "options": ["6 - Yüksek", "9 - Çok yüksek", "8 - Yüksek", "12 - Çok yüksek"], "correctIndex": 2, "explanation": "En yüksek (4, 3, 2) = 4; 4 x 2 = 8 (Yüksek)."}, {"id": 3, "passageTitle": "Okuma Parçası 1 - Varlık envanterinden iki satır", "passage": "Kritiklik skoru = en yüksek (G, B, E) puanı x İB. G (gizlilik), B (bütünlük), E (erişilebilirlik) 1-4; İB (iş sürecine bağımlılık) 1-3 arasında puanlanır. Skor 9-12: Çok yüksek, 6-8: Yüksek, 3-4: Orta, 1-2: Düşük.\nV-05: İK sistemi (özlük dosyaları, izin, performans) | Sahip: İK Direktörlüğü | Koruyucu: BT Müdürlüğü | G:4, B:3, E:2, İB:2\nV-18: Bulut bordro hizmetindeki çalışan ücret verileri | Sahip: Bordrom (tedarikçi) | Koruyucu: Bordrom (tedarikçi) | G:4, B:3, E:2, İB:2\nEk bilgi: Bordro süreci Mali İşler Direktörlüğü'nce yürütülür. Bordro uygulaması Bordrom'un sunucularında çalışır.", "question": "3. V-18 satırındaki \"Varlık sahibi: Bordrom\" ifadesi için hangisi doğrudur?", "options": ["Doğrudur; veriler Bordrom'un sunucularında durduğuna göre verinin sahibi de koruyucusu da Bordrom'dur.", "Yanlıştır; verinin sahibi Mali İşler Direktörlüğü'dür. Bordrom hizmeti sunar; veri ve sorumluluk Demirkale'de kalır.", "Yanlıştır; verinin sahibi BT Müdürlüğü'dür, çünkü kurumdaki bütün bilgi sistemleri BT'nin sorumluluğundadır.", "Yanlıştır; bulut hizmetlerinde tutulan veriler kurumun varlığı sayılmadığından bu satır envanterden tümüyle çıkarılmalıdır."], "correctIndex": 1, "explanation": "Hizmet tedarikçide olsa da veri sahipliği ve hesap verebilirlik kurumda (Mali İşler) kalır."}, {"id": 4, "question": "4. Gizlilik dereceli bilgilerin işlendiği sistemler BGYS kapsamı dışındadır. Ancak bazı Ar-Ge mühendisleri, kapsam içindeki PLM'den aldıkları tasarım bilgilerini bu alandaki çalışmalarında da kullanmaktadır. Kapsam beyanında bu durum nasıl ele alınmalıdır?", "options": ["Hiç anılmamalıdır; kapsam dışındaki sistemlerle ilgili hiçbir konu BGYS belgelerinde yer alamaz.", "Gizlilik dereceli sistemler de kapsama alınmalı ve bütün ayrıntılarıyla belgelendirme denetçisinin incelemesine açılmalıdır.", "PLM de kapsam dışına çıkarılmalıdır; kapsam dışı bir alanla bilgi alışverişi yapan sistem kapsamda kalamaz.", "Sistemler kapsam dışında kalır; kapsam içiyle aralarındaki bilgi alışverişi arayüz olarak tanımlanıp kurala bağlanır."], "correctIndex": 3, "explanation": "Kapsam içi ve dışı arasındaki bilgi akışı arayüz olarak tanımlanıp kontrollere bağlanır."}, {"id": 5, "question": "5. Risk değerlendirmesinde sekiz riskten beşi kabul eşiğinin üzerinde çıkmıştır; bu yılın bütçesi yalnızca üçünü işlemeye yetmektedir. Bütçe dışında kalan iki yüksek risk için en doğru yaklaşım hangisidir?", "options": ["Risk kaydından çıkarılırlar; işlenemeyecek risklerin kayıtta görünmesi denetimde sorun yaratır.", "Hiçbir işlem yapılmaz; gelecek yılın bütçesi çıkana kadar bu riskler için herhangi bir karar alınmasına gerek yoktur.", "Yeniden puanlanırlar; skorları kabul eşiğinin altına inecek biçimde olasılık puanları düşürülür.", "Bütçe gerektirmeyen önlemler aranır; kalan riski kimin, hangi gerekçeyle, ne zamana kadar kabul ettiği yazılır."], "correctIndex": 3, "explanation": "Bütçe yetersizliği riski silmez veya puanı düşürmez; kayıtlı risk kabulü ve alternatif önlemler gerekir."}, {"id": 6, "question": "6. SoA taslağında fiziksel kontrollerin tümü için yalnızca \"Uygulanamaz\" yazılmış, gerekçe belirtilmemiştir. Demirkale'nin Ankara'da bir sunucu odası ve bir Ar-Ge katı vardır. Hangisi doğrudur?", "options": ["Uygundur; kurum, Ek A'daki dilediği kontrolü herhangi bir gerekçe göstermeden hariç tutabilir.", "Uygun değildir; hariç tutmanın gerekçesi yazılmalıdır. Fiziksel alanları olan bir kurumda bu kontroller gereklidir.", "Uygun değildir; Ek A'daki 93 kontrolün tamamı istisnasız her kurumda uygulanmak zorundadır.", "Uygundur; tesis güvenliği dış bir firmaya verildiği için fiziksel kontroller artık Demirkale'nin konusu değildir, firmanındır."], "correctIndex": 1, "explanation": "SoA'da hariç tutulan her kontrolün gerekçesi açıkça yazılmalıdır."}, {"id": 7, "question": "7. Demirkale'nin 2019 tarihli politikasında şu madde yer almaktadır: \"Yedekler düzenli olarak alınır.\" Equifax vakasından çıkarılan derse göre bu maddede öncelikle neler eksiktir?", "options": ["Sorumlu, süre ve ölçüm: Kim, ne sıklıkta alır; nasıl izlenir ve kime raporlanır?", "Yedekleme yazılımının markası, sürüm numarası ve lisans bitiş tarihi.", "Maddenin daha resmî bir dille ve daha uzun cümlelerle yazılması.", "Yedeklerin alındığı sunucuların teknik yapılandırma ayrıntıları."], "correctIndex": 0, "explanation": "Uygulanabilir politika sahip, süre, ölçüm, istisna ve gözetim tanımı içerir."}, {"id": 8, "passageTitle": "Okuma Parçası 2 - Ar-Ge katı gözlem turu notları", "passage": "Salı, 18:40 - CISO ekibinin mesai sonrası gözlem turu\n1. Kartlı kapıdan giren bir mühendis, arkasından gelen ve yaka kartı olmayan bir kişiye kapıyı tutmuştur. Kişinin bir kargo görevlisi olduğu sonradan anlaşılmıştır.\n2. Üç masada DKT-300 devre şeması çıktıları açıkta bırakılmıştır. İki bilgisayarın ekranı kilitlenmemiştir; birinin monitörünün altında parola yazılı bir not vardır.\n3. Koridordaki hurda kutusunda, arızalandığı için sökülmüş iki sabit disk durmaktadır. BT: \"Bozuk zaten; hurdacı haftaya alacak.\"", "question": "8. 1. gözlem için en uygun önlem hangisidir?", "options": ["Kapıya bir kamera takılması; kimin girdiği sonradan kayıtlardan izlenebileceği için başka önlem gerekmez.", "Kapıyı tutan mühendisin tespit edilip hakkında disiplin soruşturması açılması ve durumun bütün Ar-Ge katına duyurulması.", "Herkesin kendi kartıyla geçmesi; ziyaretçilerin kayıt altında ve refakatle girmesi; kuralın duyurulup izlenmesi.", "Kargo teslimlerinin tümüyle yasaklanması ve kargo firmalarının binaya hiçbir koşulda alınmaması."], "correctIndex": 2, "explanation": "Tailgating'e karşı kartlı geçiş disiplini, kayıt ve refakat uygulaması esastır."}, {"id": 9, "passageTitle": "Okuma Parçası 2 - Ar-Ge katı gözlem turu notları", "passage": "Salı, 18:40 - CISO ekibinin mesai sonrası gözlem turu\n1. Kartlı kapıdan giren bir mühendis, arkasından gelen ve yaka kartı olmayan bir kişiye kapıyı tutmuştur. Kişinin bir kargo görevlisi olduğu sonradan anlaşılmıştır.\n2. Üç masada DKT-300 devre şeması çıktıları açıkta bırakılmıştır. İki bilgisayarın ekranı kilitlenmemiştir; birinin monitörünün altında parola yazılı bir not vardır.\n3. Koridordaki hurda kutusunda, arızalandığı için sökülmüş iki sabit disk durmaktadır. BT: \"Bozuk zaten; hurdacı haftaya alacak.\"", "question": "9. 2. gözlem öncelikle hangi kontrollerle ilgilidir?", "options": ["Görevler ayrılığı ve ayrıcalıklı erişim hakları", "Temiz masa ve temiz ekran; parolanın korunması", "Bilgi yedekleme ve ağların ayrımı", "Tedarikçi ilişkilerinde bilgi güvenliği"], "correctIndex": 1, "explanation": "Açık belgeler, kilitlenmemiş ekranlar ve yazılı parola notu temiz masa/ekran ve kimlik bilgisi korumasıdır."}, {"id": 10, "passageTitle": "Okuma Parçası 2 - Ar-Ge katı gözlem turu notları", "passage": "Salı, 18:40 - CISO ekibinin mesai sonrası gözlem turu\n1. Kartlı kapıdan giren bir mühendis, arkasından gelen ve yaka kartı olmayan bir kişiye kapıyı tutmuştur. Kişinin bir kargo görevlisi olduğu sonradan anlaşılmıştır.\n2. Üç masada DKT-300 devre şeması çıktıları açıkta bırakılmıştır. İki bilgisayarın ekranı kilitlenmemiştir; birinin monitörünün altında parola yazılı bir not vardır.\n3. Koridordaki hurda kutusunda, arızalandığı için sökülmüş iki sabit disk durmaktadır. BT: \"Bozuk zaten; hurdacı haftaya alacak.\"", "question": "10. 3. gözlem için hangisi doğrudur?", "options": ["Diskler olduğu gibi hurdaya verilmemeli; içindeki bilgi geri getirilemeyecek biçimde yok edilip tutanak tutulmalıdır.", "Sorun yoktur; arızalanmış bir diskten veri okunamayacağı için disklerin hurdaya verilmesinde herhangi bir sakınca bulunmaz.", "Diskler isteyen çalışanlara dağıtılabilir; kurum çalışanlarında kaldıkları sürece bir risk oluşturmazlar.", "Diskler hurdacıya verilirken yalnızca kaç adet disk verildiğini gösteren bir teslim fişi alınması yeterlidir."], "correctIndex": 0, "explanation": "Arızalı diskten veri kurtarılabileceğinden güvenli imha ve tutanak gerekir."}, {"id": 11, "question": "11. Gece yaşanan bir arızayı gidermek için bir yazılım mühendisi, kaynak kod deposunda kalıcı yönetici yetkisi istemektedir: \"Her seferinde izin beklemeyeyim.\" En doğru karar hangisidir?", "options": ["Kalıcı yönetici yetkisi verilir; arızaların hızlı giderilmesi her zaman en az yetki ilkesinden önce gelir.", "Hiçbir koşulda yönetici yetkisi verilmez; arıza ne kadar acil olursa olsun ertesi sabaha bırakılır.", "Mühendise, yönetici yetkisi olan bir BT çalışanının kullanıcı adı ve parolası telefonla bildirilir.", "Yetki onaylı, süreli (ör. iki saat) ve kayıtlı olarak verilir; süre dolunca kendiliğinden kalkar."], "correctIndex": 3, "explanation": "Ayrıcalıklı erişim (JIT/cam kırma) onaylı, süreli ve kayıtlı verilmelidir."}, {"id": 12, "passageTitle": "Okuma Parçası 3 - İç denetim bulgu özeti: tedarikçi yönetimi", "passage": "İç denetim 2026/2 - Tedarikçi yönetimi süreci\nTedarikçi Yönetimi Prosedürü: \"Kritik tedarikçiler için sözleşme öncesinde ve ardından yılda bir bilgi güvenliği değerlendirmesi yapılır.\"\nDenetçi, kritik olarak işaretlenmiş 14 tedarikçinin dosyasını incelemiştir. 9 dosyada hiçbir değerlendirme kaydı yoktur. Kurumda, tedarikçilerin hangi bilgiye ve sisteme eriştiğini gösteren bir liste bulunmamaktadır. Değerlendirmeyi kimin yapacağı prosedürde yazılı değildir.\nSatın Alma Şefi: \"Hepsi yıllardır çalıştığımız, bildiğimiz firmalar.\"\nÖnerilen DÖF: \"Eksik 9 değerlendirme bu ay içinde yapılacaktır. DÖF kapatılabilir.\"", "question": "12. Bulgu nasıl sınıflandırılmalıdır?", "options": ["Gözlemdir; yazılı bir prosedür bulunduğu için durum henüz uygunsuzluk sayılmaz.", "Minördür; 60'ı aşkın tedarikçi içinde yalnızca 9 dosyada eksik bulunmuştur.", "Majördür; örneklemin çoğunda kayıt yoktur, süreç sistematik olarak işlememektedir.", "Uygunsuzluk değildir; uzun süredir çalışılan firmalar için ayrıca değerlendirme aranmaz."], "correctIndex": 2, "explanation": "Örneklemin çoğunda kayıt olmaması ve sürecin tanımsızlığı majör uygunsuzluktur."}, {"id": 13, "passageTitle": "Okuma Parçası 3 - İç denetim bulgu özeti: tedarikçi yönetimi", "passage": "İç denetim 2026/2 - Tedarikçi yönetimi süreci\nTedarikçi Yönetimi Prosedürü: \"Kritik tedarikçiler için sözleşme öncesinde ve ardından yılda bir bilgi güvenliği değerlendirmesi yapılır.\"\nDenetçi, kritik olarak işaretlenmiş 14 tedarikçinin dosyasını incelemiştir. 9 dosyada hiçbir değerlendirme kaydı yoktur. Kurumda, tedarikçilerin hangi bilgiye ve sisteme eriştiğini gösteren bir liste bulunmamaktadır. Değerlendirmeyi kimin yapacağı prosedürde yazılı değildir.\nSatın Alma Şefi: \"Hepsi yıllardır çalıştığımız, bildiğimiz firmalar.\"\nÖnerilen DÖF: \"Eksik 9 değerlendirme bu ay içinde yapılacaktır. DÖF kapatılabilir.\"", "question": "13. Önerilen DÖF neden yetersizdir?", "options": ["Bir aylık süre kısadır; süre üç aya çıkarılırsa DÖF yeterli hale gelir ve kapatılabilir.", "DÖF'ü Satın Alma değil CISO yazmalıdır; içerik doğrudur, yalnızca yazan kişi yanlıştır.", "Yalnızca düzeltmedir; kök neden (sürecin sorumlusu ve tedarikçi listesi yok) giderilmedikçe sorun tekrar eder.", "Yetersiz değildir; eksik değerlendirmeler tamamlandığında uygunsuzluğun nedeni de ortadan kalkmış olur."], "correctIndex": 2, "explanation": "Eksik kayıtları tamamlamak düzeltmedir; kök neden (sorumlu ve envanter) giderilmelidir."}, {"id": 14, "passageTitle": "Okuma Parçası 3 - İç denetim bulgu özeti: tedarikçi yönetimi", "passage": "İç denetim 2026/2 - Tedarikçi yönetimi süreci\nTedarikçi Yönetimi Prosedürü: \"Kritik tedarikçiler için sözleşme öncesinde ve ardından yılda bir bilgi güvenliği değerlendirmesi yapılır.\"\nDenetçi, kritik olarak işaretlenmiş 14 tedarikçinin dosyasını incelemiştir. 9 dosyada hiçbir değerlendirme kaydı yoktur. Kurumda, tedarikçilerin hangi bilgiye ve sisteme eriştiğini gösteren bir liste bulunmamaktadır. Değerlendirmeyi kimin yapacağı prosedürde yazılı değildir.\nSatın Alma Şefi: \"Hepsi yıllardır çalıştığımız, bildiğimiz firmalar.\"\nÖnerilen DÖF: \"Eksik 9 değerlendirme bu ay içinde yapılacaktır. DÖF kapatılabilir.\"", "question": "14. Denetçi, bulgunun \"yaygınlaştırılmasını\" da istemektedir. Bu ne anlama gelir?", "options": ["Bulgunun bütün çalışanlara e-postayla ayrıntılı biçimde duyurulması.", "Denetim raporunun tedarikçilerle paylaşılması.", "Aynı denetimin her ay yeniden yapılması.", "Aynı sorunun başka yerlerde de olup olmadığına bakılması."], "correctIndex": 3, "explanation": "Yaygınlaştırma, benzer eksikliklerin diğer sistem/süreçlerde de taranmasıdır."}, {"id": 15, "question": "15. Bir tedarikçinin sunduğu ISO/IEC 27001 belgesinin güvenilirliği değerlendirilirken, belgeyi veren kuruluş hakkında öncelikle neye bakılır?", "options": ["Kuruluşun web sitesinin ve logosunun ne kadar profesyonel göründüğüne.", "Kuruluşun akredite olup olmadığına; belge akreditasyon kayıtlarından doğrulanabilir.", "Kuruluşun belgelendirme hizmeti için ne kadar ücret aldığına.", "Kuruluşun merkezinin tedarikçiyle aynı şehirde bulunup bulunmadığına."], "correctIndex": 1, "explanation": "Belgelendirme kuruluşunun akreditasyonu (ör. TÜRKAK), kapsam ve geçerlilik doğrulanmalıdır."}, {"id": 16, "question": "16. BT Müdürü: \"Yedek veri merkezimiz var; sistemleri orada iki günde ayağa kaldırırız. Demek ki iş sürekliliği planımız hazır.\" En doğru değerlendirme hangisidir?", "options": ["Eksiktir; bu felaket kurtarmadır. İş sürekliliği, o iki günde teslimat, destek ve maaş işlerinin nasıl süreceğini de planlar.", "Doğrudur; felaket kurtarma ile iş sürekliliği aynı şeyin iki farklı adıdır ve yedek veri merkezi ikisini de karşılar.", "Yanlıştır; yedek veri merkezi kurmak ISO/IEC 27001'e aykırıdır, çünkü verinin iki ayrı yerde tutulması riski artırır.", "Doğrudur; iş sürekliliği yalnızca BT'nin sorumluluğundadır ve iş birimlerinin bu konuda bir katkısı gerekmez."], "correctIndex": 0, "explanation": "Felaket kurtarma sistemleri geri getirir; iş sürekliliği kritik iş süreçlerinin devamını kapsar."}, {"id": 17, "question": "17. Satın alma biriminde iki şifreleme ürünü karşılaştırılmaktadır: biri EAL2, diğeri EAL4 düzeyinde Common Criteria sertifikalıdır. Bir yönetici: \"EAL4 olan iki kat daha güvenlidir; onu alalım.\" Hangisi doğrudur?", "options": ["Doğrudur; EAL düzeyi ürünün güvenlik gücünü gösteren bir puandır ve yüksek puanlı ürün daha güvenlidir.", "Doğrudur; EAL4 ve üzeri sertifikaya sahip ürünlerde sonradan güvenlik açığı çıkması mümkün değildir.", "Yanlıştır; EAL düzeyi düştükçe ürün daha güvenli hale gelir, bu nedenle EAL2 olan ürün tercih edilmelidir.", "Yanlıştır; EAL incelemenin ne kadar derin yapıldığını gösterir. Sertifikanın kapsamı ve sürümü de karşılaştırılmalıdır."], "correctIndex": 3, "explanation": "EAL değerlendirme derinliğini gösterir; kapsam ve sürüm birlikte incelenmelidir."}, {"id": 18, "question": "18. Erişim yetkilerinin üç ayda bir gözden geçirilmesini hem ISO/IEC 27001 hem KVKK'nın özel nitelikli veriler için öngördüğü önlemler hem de kamu müşterisinin sözleşme eki istemektedir. En verimli yaklaşım hangisidir?", "options": ["Tek bir gözden geçirme yapıp kaydı, karşıladığı bütün gereklilikleri gösteren bir etiketle saklamak.", "Her kaynak için ayrı zamanlarda ayrı bir gözden geçirme yapmak ve ayrı ayrı kayıt tutmak.", "Yalnızca en katı görünen kaynağın istediğini yapmak; diğer kaynakları dikkate almamak.", "ISO/IEC 27001 belgesi alınana kadar sabırla beklemek; belge diğer gereklilikleri de kendiliğinden karşılar."], "correctIndex": 0, "explanation": "Ortak kontrol seti tek kanıtı ilgili tüm gerekliliklerle etiketleyerek tekrarları önler."}, {"id": 19, "passageTitle": "Okuma Parçası 4 - Bir oltalama bildirimi", "passage": "Perşembe\n14:20 - Bir Ar-Ge mühendisi, \"BT Destek\" imzalı bir e-postadaki bağlantıya tıklayıp kullanıcı adını ve parolasını girdiğini fark eder.\n14:25 - Mühendis durumu telefonla BT'ye bildirir.\n14:40 - BT, hesabın parolasını sıfırlar. Kayıtlarda, 14:22'de yurt dışındaki bir adresten bu hesapla PLM'de oturum açıldığı ve bir tasarım klasörünün görüntülendiği görülür.\n15:10 - Mühendisin yöneticisi: \"Böyle bir e-postaya nasıl tıklarsın? Bir daha olursa tutanak tutarım.\"", "question": "19. 14:22'deki oturum nasıl ele alınmalıdır?", "options": ["Parola sıfırlandığı için konu kapanmıştır; ayrıca bir kayıt açılmasına ya da kimseye haber verilmesine gerek yoktur.", "Her gün görülen sıradan bir olaydır; bir zarar ortaya çıkana kadar yalnızca izlemeye devam edilmesi yeterlidir.", "İhlal olayı olarak sınıflandırılıp kayıt açılmalı, CISO'ya yükseltilmeli ve ilgili kayıtlar korunmalıdır.", "Derhal kriz ilan edilmeli; kurumun bütün ağı ve bütün sistemleri inceleme bitene kadar kapatılmalıdır."], "correctIndex": 2, "explanation": "Yetkisiz oturum ihlal olayı olarak kaydedilir, yükseltilir ve log/delilleri korunur."}, {"id": 20, "passageTitle": "Okuma Parçası 4 - Bir oltalama bildirimi", "passage": "Perşembe\n14:20 - Bir Ar-Ge mühendisi, \"BT Destek\" imzalı bir e-postadaki bağlantıya tıklayıp kullanıcı adını ve parolasını girdiğini fark eder.\n14:25 - Mühendis durumu telefonla BT'ye bildirir.\n14:40 - BT, hesabın parolasını sıfırlar. Kayıtlarda, 14:22'de yurt dışındaki bir adresten bu hesapla PLM'de oturum açıldığı ve bir tasarım klasörünün görüntülendiği görülür.\n15:10 - Mühendisin yöneticisi: \"Böyle bir e-postaya nasıl tıklarsın? Bir daha olursa tutanak tutarım.\"", "question": "20. Yöneticinin 15:10'daki tepkisi için hangisi doğrudur?", "options": ["Doğrudur; sert bir uyarı diğer çalışanlar için caydırıcı olur ve benzer hataların tekrarlanmasının önüne geçer.", "Yanlıştır; hatasını beş dakikada bildiren çalışan olayı küçültmüştür. Azarlanan çalışan bir daha bildirmez.", "Doğrudur; disiplin süreci, kasıt olup olmadığına bakılmaksızın her hata için işletilmelidir.", "Yanlıştır; çünkü çalışanları uyarma yetkisi yöneticilerde değil yalnızca CISO'dadır."], "correctIndex": 1, "explanation": "Cezalandırıcı tepki bildirim kültürünü zedeler; disiplin kasıt/ağır ihmal içindir."}];
+    const LETTERS = ['A', 'B', 'C', 'D'];
+
+    const state = {
+      deck: [],
+      currentIdx: 0,
+      viewMode: 'single',
+      paletteOpen: false,
+      retrySubset: false,
+      showSummary: false
+    };
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = a[i];
+        a[i] = a[j];
+        a[j] = tmp;
+      }
+      return a;
+    }
+
+    function buildDeck(sourceQuestions) {
+      return shuffle(sourceQuestions).map((q) => {
+        const wrappedOptions = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.correctIndex
+        }));
+        return {
+          id: q.id,
+          passageTitle: q.passageTitle || '',
+          passage: q.passage || '',
+          question: q.question,
+          options: shuffle(wrappedOptions),
+          explanation: q.explanation,
+          selectedIdx: null
+        };
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function getCounts() {
+      let correct = 0;
+      let wrong = 0;
+      for (const q of state.deck) {
+        if (q.selectedIdx === null) continue;
+        if (q.options[q.selectedIdx].isCorrect) correct++;
+        else wrong++;
+      }
+      const total = state.deck.length;
+      const answered = correct + wrong;
+      return { correct, wrong, answered, left: total - answered, total };
+    }
+
+    function updateHeader() {
+      const { correct, wrong, answered, left, total } = getCounts();
+      document.getElementById('statCorrect').textContent = `Doğru: ${correct}`;
+      document.getElementById('statWrong').textContent = `Yanlış: ${wrong}`;
+      document.getElementById('statLeft').textContent = `Kalan: ${left}`;
+
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+      document.getElementById('progressText').textContent = `${answered} / ${total}`;
+
+      const retryBtn = document.getElementById('btnRetryWrong');
+      retryBtn.style.display = wrong > 0 ? 'inline-flex' : 'none';
+      if (wrong > 0) retryBtn.textContent = `Yanlışları Çöz (${wrong})`;
+
+      const sub = document.getElementById('modeSubtitle');
+      sub.textContent = state.retrySubset
+        ? `Yanlış tekrarı: ${total} soru • Sorular ve şıklar karışık`
+        : `${total} soru • Her yeniden çözümde sorular ve şıklar karışır`;
+
+      document.getElementById('btnModeSingle').classList.toggle('active', state.viewMode === 'single');
+      document.getElementById('btnModeList').classList.toggle('active', state.viewMode === 'list');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderQuestionCard(q, index) {
+      const answered = q.selectedIdx !== null;
+      const isUserCorrect = answered && q.options[q.selectedIdx].isCorrect;
+      const correctIdx = q.options.findIndex((o) => o.isCorrect);
+      const correctLetter = LETTERS[correctIdx];
+
+      const passageHtml = q.passage ? `
+        <div class="passage-card">
+          ${q.passageTitle ? `<div class="passage-title">${escapeHtml(q.passageTitle)}</div>` : ''}
+          ${escapeHtml(q.passage)}
+        </div>
+      ` : '';
+
+      const optionsHtml = q.options.map((opt, optIdx) => {
+        const letter = LETTERS[optIdx];
+        let cls = 'option-btn';
+        let tag = '';
+
+        if (answered) {
+          if (opt.isCorrect) {
+            cls += ' is-correct';
+            tag = `<span class="opt-tag">✓ Doğru Cevap</span>`;
+          } else if (optIdx === q.selectedIdx) {
+            cls += ' is-wrong';
+            tag = `<span class="opt-tag">✕ Seçiminiz</span>`;
+          } else {
+            cls += ' is-dimmed';
+          }
         }
 
-        document.getElementById('reset-btn').addEventListener('click', () => {
-            answers = {};
-            currentIndex = 0;
-            secondsLeft = EXAM.duration_min * 60;
-            document.getElementById('timer').textContent = '⏱ 40:00';
-            startTimer();
-            render();
+        return `
+          <button
+            type="button"
+            class="${cls}"
+            data-qidx="${index}"
+            data-oidx="${optIdx}"
+            ${answered ? 'disabled' : ''}
+          >
+            <span class="opt-letter">${letter}</span>
+            <span class="opt-label">${escapeHtml(opt.text)}</span>
+            ${tag}
+          </button>
+        `;
+      }).join('');
+
+      let feedbackHtml = '';
+      if (answered) {
+        feedbackHtml = `
+          <div class="feedback-box ${isUserCorrect ? 'correct' : 'wrong'}">
+            <div class="feedback-head">
+              ${isUserCorrect ? '✓ Tebrikler, doğru cevap!' : '✕ Yanlış cevap.'}
+            </div>
+            ${!isUserCorrect ? `<div class="feedback-correct-answer">Doğru cevap: ${correctLetter}) ${escapeHtml(q.options[correctIdx].text)}</div>` : ''}
+            <div>${escapeHtml(q.explanation)}</div>
+          </div>
+        `;
+      }
+
+      return `
+        <article class="question-card" id="card-${index}">
+          <div class="q-meta">
+            <span class="q-badge">Soru ${index + 1} / ${state.deck.length}</span>
+            <span class="q-orig">Belge no: #${q.id}</span>
+          </div>
+          ${passageHtml}
+          <div class="q-text">${escapeHtml(q.question)}</div>
+          <div class="options-list">
+            ${optionsHtml}
+          </div>
+          ${feedbackHtml}
+        </article>
+      `;
+    }
+
+    function renderSummaryCard() {
+      const { correct, wrong, total } = getCounts();
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const msg =
+        pct >= 80 ? 'Harika! 80 ve üzeri puan aldınız — sınava hazırsınız.' :
+        pct >= 60 ? 'İyi durumdasınız (60–75). Yanlış yaptığınız soruların haftasını tekrar edin.' :
+        '60 altı: Gerekçeli yanıtlardaki kavramlara ve sık karıştırılan çiftlere dönün.';
+
+      return `
+        <section class="summary-card">
+          <div class="summary-title">Test Tamamlandı</div>
+          <div class="summary-score">%${pct}</div>
+          <div class="summary-sub">${msg}</div>
+          <div class="summary-grid">
+            <div class="summary-box c"><div class="num">${correct}</div><div class="lbl">Doğru</div></div>
+            <div class="summary-box w"><div class="num">${wrong}</div><div class="lbl">Yanlış</div></div>
+            <div class="summary-box"><div class="num">${total}</div><div class="lbl">Toplam</div></div>
+          </div>
+          <div class="summary-actions">
+            ${wrong > 0 ? `<button type="button" class="btn btn-primary" id="btnSummaryRetryWrong">Yanlışları Karıştır &amp; Çöz (${wrong})</button>` : ''}
+            <button type="button" class="btn ${wrong === 0 ? 'btn-primary' : ''}" id="btnSummaryRestartAll">Tüm Testi Karıştır &amp; Çöz</button>
+            <button type="button" class="btn" id="btnSummaryReview">Sorulara Göz At</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderPalette() {
+      const dots = state.deck.map((q, i) => {
+        let cls = 'p-dot';
+        if (i === state.currentIdx && state.viewMode === 'single') cls += ' current';
+        if (q.selectedIdx !== null) {
+          cls += q.options[q.selectedIdx].isCorrect ? ' correct' : ' wrong';
+        }
+        return `<button type="button" class="${cls}" data-jump="${i}">${i + 1}</button>`;
+      }).join('');
+
+      return `
+        <div class="palette-toggle-row">
+          <button type="button" class="btn" id="btnTogglePalette">
+            ${state.paletteOpen ? 'Soru Haritasını Gizle' : 'Soru Haritasını Göster'} (${state.deck.length})
+          </button>
+          <span class="hint-text">Kısayol: A–D veya 1–4 seç • ← → geçiş</span>
+        </div>
+        <div class="palette-panel ${state.paletteOpen ? '' : 'hidden'}" id="palettePanel">
+          <div class="palette-grid">${dots}</div>
+        </div>
+      `;
+    }
+
+    function render() {
+      updateHeader();
+      const container = document.getElementById('mainContainer');
+
+      if (state.showSummary) {
+        container.innerHTML = renderSummaryCard();
+        const rw = document.getElementById('btnSummaryRetryWrong');
+        if (rw) rw.addEventListener('click', retryWrongQuestions);
+        document.getElementById('btnSummaryRestartAll').addEventListener('click', restartAll);
+        document.getElementById('btnSummaryReview').addEventListener('click', () => {
+          state.showSummary = false;
+          state.viewMode = 'list';
+          render();
+        });
+        return;
+      }
+
+      if (state.viewMode === 'single') {
+        const q = state.deck[state.currentIdx];
+        const { left } = getCounts();
+        const isFirst = state.currentIdx === 0;
+        const isLast = state.currentIdx === state.deck.length - 1;
+
+        container.innerHTML = `
+          ${renderPalette()}
+          ${renderQuestionCard(q, state.currentIdx)}
+          <div class="nav-row">
+            <button type="button" class="btn" id="btnPrev" ${isFirst ? 'disabled' : ''}>← Önceki</button>
+            ${left === 0
+              ? `<button type="button" class="btn btn-primary" id="btnFinish">Sonucu Gör</button>`
+              : `<button type="button" class="btn btn-primary" id="btnNext" ${isLast ? 'disabled' : ''}>Sonraki →</button>`
+            }
+          </div>
+        `;
+
+        document.getElementById('btnTogglePalette').addEventListener('click', () => {
+          state.paletteOpen = !state.paletteOpen;
+          render();
         });
 
-        startTimer();
+        const prev = document.getElementById('btnPrev');
+        if (prev) prev.addEventListener('click', () => {
+          if (state.currentIdx > 0) {
+            state.currentIdx--;
+            render();
+          }
+        });
+
+        const next = document.getElementById('btnNext');
+        if (next) next.addEventListener('click', () => {
+          if (state.currentIdx < state.deck.length - 1) {
+            state.currentIdx++;
+            render();
+          }
+        });
+
+        const fin = document.getElementById('btnFinish');
+        if (fin) fin.addEventListener('click', () => {
+          state.showSummary = true;
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          render();
+        });
+      } else {
+        const { left } = getCounts();
+        const listHtml = state.deck.map((q, i) => renderQuestionCard(q, i)).join('');
+        container.innerHTML = `
+          ${left === 0 ? renderSummaryCard() : ''}
+          ${listHtml}
+        `;
+        if (left === 0) {
+          const rw = document.getElementById('btnSummaryRetryWrong');
+          if (rw) rw.addEventListener('click', retryWrongQuestions);
+          const ra = document.getElementById('btnSummaryRestartAll');
+          if (ra) ra.addEventListener('click', restartAll);
+          const rev = document.getElementById('btnSummaryReview');
+          if (rev) rev.style.display = 'none';
+        }
+      }
+    }
+
+    function selectOption(qIdx, oIdx) {
+      const q = state.deck[qIdx];
+      if (!q || q.selectedIdx !== null) return;
+      q.selectedIdx = oIdx;
+
+      if (state.viewMode === 'list') {
+        const oldCard = document.getElementById(`card-${qIdx}`);
+        if (oldCard) {
+          const wrapper = document.createElement('div');
+          wrapper.innerHTML = renderQuestionCard(q, qIdx);
+          oldCard.replaceWith(wrapper.firstElementChild);
+        }
+        updateHeader();
+        if (getCounts().left === 0) {
+          render();
+        }
+      } else {
         render();
-    </script>
+      }
+    }
+
+    function restartAll() {
+      state.retrySubset = false;
+      state.showSummary = false;
+      state.deck = buildDeck(RAW_QUESTIONS);
+      state.currentIdx = 0;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+      showToast('Sorular ve şıklar yeniden karıştırıldı!');
+    }
+
+    function retryWrongQuestions() {
+      const wrongIds = new Set(
+        state.deck
+          .filter((q) => q.selectedIdx !== null && !q.options[q.selectedIdx].isCorrect)
+          .map((q) => q.id)
+      );
+      if (wrongIds.size === 0) return;
+      const subset = RAW_QUESTIONS.filter((q) => wrongIds.has(q.id));
+      state.retrySubset = true;
+      state.showSummary = false;
+      state.deck = buildDeck(subset);
+      state.currentIdx = 0;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      render();
+      showToast(`${subset.length} yanlış soru karıştırıldı.`);
+    }
+
+    function applyTheme(dark) {
+      document.body.classList.toggle('dark', dark);
+      document.getElementById('iconSun').style.display = dark ? 'block' : 'none';
+      document.getElementById('iconMoon').style.display = dark ? 'none' : 'block';
+      try { localStorage.setItem('bgys_deneme_03_theme', dark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    document.getElementById('mainContainer').addEventListener('click', (e) => {
+      const optBtn = e.target.closest('.option-btn');
+      if (optBtn && !optBtn.disabled) {
+        const qIdx = Number(optBtn.dataset.qidx);
+        const oIdx = Number(optBtn.dataset.oidx);
+        selectOption(qIdx, oIdx);
+        return;
+      }
+
+      const jumpBtn = e.target.closest('[data-jump]');
+      if (jumpBtn) {
+        state.currentIdx = Number(jumpBtn.dataset.jump);
+        state.viewMode = 'single';
+        render();
+      }
+    });
+
+    document.getElementById('btnRestart').addEventListener('click', restartAll);
+    document.getElementById('btnRetryWrong').addEventListener('click', retryWrongQuestions);
+
+    document.getElementById('btnModeSingle').addEventListener('click', () => {
+      state.showSummary = false;
+      state.viewMode = 'single';
+      render();
+    });
+
+    document.getElementById('btnModeList').addEventListener('click', () => {
+      state.showSummary = false;
+      state.viewMode = 'list';
+      render();
+    });
+
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      applyTheme(!document.body.classList.contains('dark'));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (state.viewMode !== 'single' || state.showSummary) return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      const key = e.key.toLowerCase();
+      if (key === 'arrowright') {
+        if (state.currentIdx < state.deck.length - 1) {
+          state.currentIdx++;
+          render();
+        }
+      } else if (key === 'arrowleft') {
+        if (state.currentIdx > 0) {
+          state.currentIdx--;
+          render();
+        }
+      } else if (['1', '2', '3', '4'].includes(key)) {
+        selectOption(state.currentIdx, Number(key) - 1);
+      } else if (['a', 'b', 'c', 'd'].includes(key)) {
+        selectOption(state.currentIdx, key.charCodeAt(0) - 97);
+      }
+    });
+
+    try {
+      const saved = localStorage.getItem('bgys_deneme_03_theme');
+      if (saved === 'dark') applyTheme(true);
+    } catch (e) {}
+
+    state.deck = buildDeck(RAW_QUESTIONS);
+    render();
+  </script>
 </body>
 </html>
