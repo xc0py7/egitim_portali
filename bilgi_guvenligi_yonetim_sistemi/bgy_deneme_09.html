@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deneme Sınavı 09 – MSÜ Alparslan Savunma Bilimleri ve Millî Güvenlik Enstitüsü</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f0f3f7;
+      --text: #1a202c;
+      --text-muted: #4a5568;
+      --border: #d5dce6;
+      --primary: #1e3a5f;
+      --primary-hover: #152b47;
+      --accent: #2b6cb0;
+      --success-bg: #e6f4ea;
+      --success-border: #2e7d32;
+      --success-text: #1b5e20;
+      --error-bg: #fce8e6;
+      --error-border: #c62828;
+      --error-text: #8e1c1c;
+      --trap-bg: #fff8e1;
+      --trap-border: #f59e0b;
+      --trap-text: #78350f;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273549;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #60a5fa;
+      --success-bg: #064e3b;
+      --success-border: #10b981;
+      --success-text: #d1fae5;
+      --error-bg: #7f1d1d;
+      --error-border: #ef4444;
+      --error-text: #fee2e2;
+      --trap-bg: #451a03;
+      --trap-border: #f59e0b;
+      --trap-text: #fef3c7;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+    body.dark .title-group h1 { color: var(--accent); }
+    .title-group p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { border-color: var(--accent); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .container {
+      max-width: 1400px;
+      margin: 20px auto;
+      padding: 0 20px 60px;
+    }
+
+    .glossary-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .glossary-box summary {
+      padding: 12px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--surface-alt);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .glossary-box summary::-webkit-details-marker { display: none; }
+    .glossary-content {
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+    .glossary-item {
+      background: var(--surface-alt);
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .passage-section {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 20px;
+      margin-bottom: 32px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .passage-section {
+        grid-template-columns: 1fr;
+      }
+      .passage-card {
+        position: static !important;
+      }
+    }
+
+    .passage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 18px 20px;
+      position: sticky;
+      top: 86px;
+      box-shadow: var(--shadow);
+    }
+    body.dark .passage-card { border-left-color: var(--accent); }
+    .passage-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+    body.dark .passage-card h2 { color: var(--accent); }
+    .passage-card p {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      text-align: justify;
+    }
+    .passage-card p:last-child { margin-bottom: 0; }
+
+    .questions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .q-number {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+    body.dark .q-number { color: var(--accent); }
+    .q-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .q-text {
+      margin: 0 0 12px;
+      font-weight: 600;
+      font-size: 0.97rem;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-btn {
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.93rem;
+      line-height: 1.45;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: var(--accent);
+    }
+    .option-btn:disabled { cursor: default; }
+
+    .opt-letter {
+      font-weight: 700;
+      min-width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+    .option-btn.correct .opt-letter {
+      background: var(--success-border);
+      color: #fff;
+      border-color: var(--success-border);
+    }
+
+    .option-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+    .option-btn.wrong .opt-letter {
+      background: var(--error-border);
+      color: #fff;
+      border-color: var(--error-border);
+    }
+
+    .feedback {
+      margin-top: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .feedback.show { display: flex; }
+
+    .rationale-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      border-left: 4px solid var(--success-border);
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+    .rationale-box.is-wrong {
+      border-left-color: var(--error-border);
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .trap-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      border-left: 4px solid var(--trap-border);
+      background: var(--trap-bg);
+      color: var(--trap-text);
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-top: 24px;
+      text-align: center;
+    }
+    .summary-card h2 {
+      margin: 0 0 8px;
+      color: var(--primary);
+    }
+    body.dark .summary-card h2 { color: var(--accent); }
+    .summary-card p { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="title-group">
+        <h1>Deneme Sınavı 09 – Kamu Genel Müdürlüğü</h1>
+        <p>MSÜ Alparslan Savunma Bilimleri ve Millî Güvenlik Enstitüsü · Bilgi Güvenliği Yönetimi (Hafta 1–6)</p>
+      </div>
+      <div class="controls">
+        <span class="stat-pill" id="timer">Süre: 40:00</span>
+        <span class="stat-pill" id="score">Puan: 0 / 100</span>
+        <span class="stat-pill" id="progress">Cevaplanan: 0 / 20</span>
+        <button id="themeToggle" type="button">Koyu Tema</button>
+        <button id="resetBtn" class="btn-primary" type="button">Sıfırla</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <details class="glossary-box">
+      <summary>
+        <span>Kısaltmalar Sözlüğü (Açmak / kapatmak için tıklayın)</span>
+        <span>▼</span>
+      </summary>
+      <div class="glossary-content">
+        <div class="glossary-item"><strong>BGYS:</strong> Bilgi Güvenliği Yönetim Sistemi</div>
+      </div>
+    </details>
+
+    <div id="examRoot"></div>
+
+    <div class="summary-card" id="summaryCard">
+      <h2>Sınav Değerlendirmesi</h2>
+      <p id="summaryText">Henüz tüm soruları yanıtlamadınız. Her doğru yanıt 5 puandır; yanlış yanıt doğruyu götürmez.</p>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-top:8px;">
+        <strong>Ölçüt:</strong> 80 ve üzeri: hazırsınız · 60–75: yanlış yaptığınız soruların haftasını tekrar edin · 60 altı: haftaların Kavram Kartlarına dönün.
+      </p>
+    </div>
+  </main>
+
+  <script>
+    const passages = [
+      {
+        id: 1,
+        title: "Okuma Parçası 1 – Genel Müdürlük ve üç birim (Soru 1–3)",
+        paragraphs: [
+          "Merkezi Ankara'da, 12 ilde bölge müdürlüğü bulunan bir kamu kurumu (aşağıda \"Genel Müdürlük\") yazışmalarını elektronik belge sisteminde yürütür. Personelin özlük dosyaları da bu sistemde tutulur; dosyalara kimin erişeceğine Personel Dairesi karar verir, sistemi ise Bilgi İşlem Dairesi işletir.",
+          "Genel Müdürlük'te üç ayrı birim bilgi güvenliğiyle ilgilenir: Bilgi İşlem Dairesi sistemleri ve güvenlik önlemlerini işletir; Bilgi Güvenliği Birimi politikayı yazar, risk çalışmasını yürütür ve önlemlerin uygulanıp uygulanmadığını izler; Teftiş Kurulu ise bütün bu yapıyı bağımsız olarak denetler.",
+          "Geçen ay bir bölge müdürlüğünde, içinde personel kimlik bilgileri bulunan basılı bir yazı fotokopi makinesinin üzerinde iki gün boyunca açıkta kalmıştır. Bilgi İşlem Dairesi Başkanı konuyla ilgili olarak şunu söylemiştir: \"Sisteme girilmedi, saldırı yok; bu bir bilgi güvenliği konusu değil.\""
+        ],
+        questions: [
+          {
+            no: 1, week: "Hafta 1",
+            text: "Üç Savunma Hattı modeline göre parçadaki üç birim sırasıyla hangi hatlardadır?",
+            options: {
+              A: "Bilgi İşlem 2. hat · Bilgi Güvenliği Birimi 1. hat · Teftiş Kurulu 3. hat",
+              B: "Bilgi İşlem 3. hat · Bilgi Güvenliği Birimi 2. hat · Teftiş Kurulu 1. hat",
+              C: "Bilgi İşlem 1. hat · Bilgi Güvenliği Birimi 2. hat · Teftiş Kurulu 3. hat",
+              D: "Üçü de 1. hattadır; çünkü üçü de aynı kurumun çalışanlarından oluşur"
+            },
+            answer: "C",
+            rationale: "1. hat kontrolü işletir (Bilgi İşlem, iş birimleri); 2. hat çerçeve koyar ve gözetir (Bilgi Güvenliği Birimi); 3. hat bağımsız güvence verir (iç denetim / teftiş).",
+            trap: "A ve B: İşleten ile gözetenin ya da denetleyenin karıştırılması. D: Hatları ayıran kurum değil, görevdir."
+          },
+          {
+            no: 2, week: "Hafta 1",
+            text: "Bilgi İşlem Dairesi Başkanı'nın fotokopi makinesindeki yazıyla ilgili sözü için hangisi doğrudur?",
+            options: {
+              A: "Doğrudur; bilgi güvenliği yalnızca bilgisayar sistemlerindeki bilgilerle ilgilenir.",
+              B: "Doğrudur; basılı evrakla ilgili konular bilgi güvenliğinin değil, yalnızca idari işler biriminin sorumluluğundadır.",
+              C: "Yanlıştır; çünkü fotokopi makineleri ağa bağlıdır ve bu olay bir siber saldırı sayılır.",
+              D: "Yanlıştır; bilgi güvenliği kâğıt dahil her biçimdeki bilgiyi kapsar. Bu bir bilgi güvenliği olayıdır."
+            },
+            answer: "D",
+            rationale: "Bilgi güvenliği her biçimdeki bilgiyi kapsar: kâğıt, konuşma, dijital. Açıkta unutulan belge siber olay değildir; ama bilgi güvenliği olayıdır.",
+            trap: "A ve B: Bilgi güvenliğini bilgi işlem güvenliğine indirgemek. C: Olayı yanlış nedenle doğru sınıfa sokmak."
+          },
+          {
+            no: 3, week: "Hafta 1",
+            text: "Özlük dosyaları için varlık envanterine en doğru nasıl kayıt düşülür?",
+            options: {
+              A: "Sahibi: Personel Dairesi - Koruyucu: Bilgi İşlem Dairesi",
+              B: "Sahibi: Bilgi İşlem Dairesi - Koruyucu: Personel Dairesi",
+              C: "Sahibi: Bilgi Güvenliği Birimi - Koruyucu: Teftiş Kurulu",
+              D: "Sahibi: Teftiş Kurulu - Koruyucu: Bilgi Güvenliği Birimi"
+            },
+            answer: "A",
+            rationale: "Bilginin değerine ve erişimine karar veren birim sahiptir (Personel Dairesi); sistemi işleten birim koruyucudur (Bilgi İşlem).",
+            trap: "B: Klasik \"sahibi Bilgi İşlem\" hatası. C ve D: Gözeten ve denetleyen birimler varlığın sahibi olmaz."
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "Okuma Parçası 2 – Kapsam, bütçe ve bir kabul kararı (Soru 4–7)",
+        paragraphs: [
+          "Genel Müdürlük bir Bilgi Güvenliği Yönetim Sistemi (BGYS) kurmaktadır. İlk aşamada yalnızca Ankara'daki merkez kapsama alınacak; bölge müdürlükleri kapsam dışında kalacaktır. Bölge müdürlükleri, merkezdeki elektronik belge sistemine uzaktan bağlanarak çalışmaktadır.",
+          "Risk yöntemi şöyledir: skor = olasılık × etki (her biri 1-5); kabul eşiği 8 ve altıdır. Değerlendirmede altı risk eşiğin üzerinde çıkmış; bu yılın ödeneği ancak dördünü işlemeye yetmektedir.",
+          "İşlenen risklerden biri, uzaktan bağlantı hesaplarının ele geçirilmesidir. Önlemlerden sonra beklenen skor 2 × 4 = 8'dir. Kayıtta bu risk için \"Önlemler tamamlandı; risk kapatılmıştır\" yazmakta, kalan riski kimin kabul ettiği belirtilmemektedir. Uzaktan bağlantıyla yürütülen iş, Yazı İşleri Dairesi'nin sürecidir.",
+          "Belgelendirme denetçisi, üst yönetimin bu sisteme sahip çıktığının kanıtını görmek isteyecektir."
+        ],
+        questions: [
+          {
+            no: 4, week: "Hafta 2",
+            text: "Bölge müdürlüklerinin kapsam dışında bırakılması için kapsam beyanında ne bulunmalıdır?",
+            options: {
+              A: "Hiçbir şey; kapsam dışında bırakılan birimlerin kapsam beyanında anılması gerekmez.",
+              B: "Dışarıda bırakmanın gerekçesi ve bölge müdürlüklerinin merkezdeki sisteme bağlantısının arayüz olarak nasıl yönetileceği.",
+              C: "Bölge müdürlüklerindeki bütün bilgisayarların marka, model ve seri numaralarını gösteren ayrıntılı bir liste.",
+              D: "Bölge müdürlüklerinin merkezdeki sisteme erişiminin, kapsam dışında kaldıkları sürece tümüyle kesileceğine dair bir yönetim kararı."
+            },
+            answer: "B",
+            rationale: "Kapsam daraltılabilir; gerekçesi yazılır ve sınırı kesen arayüz (uzaktan bağlantı) kapsam içinde yönetilir.",
+            trap: "A: Arayüzü yok saymak. C: Kapsam beyanı zimmet listesi değildir. D: Arayüz yasaklanmaz, yönetilir."
+          },
+          {
+            no: 5, week: "Hafta 2",
+            text: "Aşağıdakilerden hangisi üst yönetimin sisteme sahip çıktığını en iyi gösterir?",
+            options: {
+              A: "Genel Müdür'ün risk işleme planını onaylayıp ödenek ayırdığını ve ilerlemeyi izlediğini gösteren karar kayıtları.",
+              B: "Genel Müdür'ün makam odasının duvarında çerçeve içinde asılı duran bilgi güvenliği politikası.",
+              C: "Genel Müdür'ün bütün personele gönderdiği \"bilgi güvenliği hepimizin görevidir\" başlıklı genelge.",
+              D: "Bilgi İşlem Dairesi'nin bu yıl satın aldığı güvenlik ürünlerine ait fatura ve teslim tutanakları."
+            },
+            answer: "A",
+            rationale: "Liderlik, imza atmak değil sahiplenmektir: kaynak ayırmak, karar vermek, ilerlemeyi izlemek.",
+            trap: "B ve C: Beyan ve slogan. D: Satın alma, yönetimin sistemi yönettiğini göstermez."
+          },
+          {
+            no: 6, week: "Hafta 2",
+            text: "Ödenek dışında kalan ve eşiğin üzerinde olan iki risk için en doğru yaklaşım hangisidir?",
+            options: {
+              A: "Risk kaydından çıkarılırlar; işlenemeyecek risklerin kayıtta görünmesi denetimde sorun yaratır.",
+              B: "Ödenek gerektirmeyen önlemler aranır; kalan riski kimin, hangi gerekçeyle, ne zamana kadar kabul ettiği yazılır.",
+              C: "Olasılık puanları düşürülerek yeniden puanlanırlar; böylece skorları eşiğin altına iner.",
+              D: "Hiçbir işlem yapılmaz; gelecek yılın ödeneği çıkana kadar bu riskler için karar alınmaz."
+            },
+            answer: "B",
+            rationale: "\"Hiçbir şey yapmamak\" bir strateji değildir; kayıtlı kabul bir stratejidir. Bütçe dışı kalan riskte sessiz kalınmaz.",
+            trap: "A ve C: Riski gizlemek ya da puanı eğmek. D: Kararsız ve kayıtsız bekleme."
+          },
+          {
+            no: 7, week: "Hafta 2",
+            text: "Uzaktan bağlantı riskine ilişkin kayıt için hangisi doğrudur?",
+            options: {
+              A: "Uygundur; önlemler tamamlandığına göre risk ortadan kalkmıştır ve kapatılabilir.",
+              B: "Eksiktir; kalan riski Bilgi İşlem Dairesi Başkanı kabul etmelidir, çünkü bütün önlemleri onun birimi uygulamıştır.",
+              C: "Uygundur; skor eşiği aşmadığı için kalan riskin ayrıca kabul edilmesi ve izlenmesi gerekmez.",
+              D: "Eksiktir; kalan risk sürer. Riskin sahibi olan Yazı İşleri Dairesi Başkanı yazılı kabul eder ve risk izlenir."
+            },
+            answer: "D",
+            rationale: "Önlemden sonra geriye kalan artık riski risk sahibi (işin sahibi olan birimin yöneticisi) bilerek ve yazılı kabul eder; risk kayıtta izlenir.",
+            trap: "A: Önlem riski sıfırlamaz. B: Uygulayan birim riskin sahibi değildir. C: Eşik içindeki risk de kayıtlı kararla kabul edilir."
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "Okuma Parçası 3 – Yönetici hesabı, yüklenici ve eski bilgisayarlar (Soru 8–11)",
+        paragraphs: [
+          "Bilgi İşlem Dairesi'ndeki bir sistem yöneticisi, bütün sunucularda tam yetkili olan hesabını gün boyu her iş için kullanmaktadır: e-postasını okur, internette gezinir, ekleri açar.",
+          "Elektronik belge sisteminin bakımını bir yüklenici firma yapmaktadır. Firmanın altı çalışanı sisteme ve içindeki yazışmalara erişebilmektedir. Gizlilikle ilgili tek hüküm, firmayla yapılan sözleşmedeki genel bir maddedir; çalışanlardan ayrıca imza alınmamıştır.",
+          "Bir şef, geçen yıl Personel Dairesi'nden Destek Hizmetleri Dairesi'ne atanmıştır. Yeni görevinde özlük dosyalarıyla bir işi yoktur; ancak bu dosyalara erişim yetkisi hâlâ durmaktadır.",
+          "Genel Müdürlük, kullanım ömrünü dolduran 80 bilgisayarı bir okula hibe edecektir. Bilgi İşlem'in planı: \"Dosyaları sileriz, çöp kutusunu boşaltırız, öyle göndeririz.\""
+        ],
+        questions: [
+          {
+            no: 8, week: "Hafta 3",
+            text: "Sistem yöneticisinin hesap kullanımı için en doğru değerlendirme hangisidir?",
+            options: {
+              A: "Sorun yoktur; sistem yöneticisi olan bir kişinin bütün işlerini tam yetkili hesabıyla yapması olağandır.",
+              B: "Sorun yalnızca internette gezinmesindedir; e-posta için tam yetkili hesabın kullanılmasında bir sakınca bulunmamaktadır.",
+              C: "Tam yetkili hesap günlük işlerde kullanılmamalıdır; yönetim işleri için ayrı ve kayıt altında bir hesap gerekir.",
+              D: "Tam yetki tümüyle kaldırılmalıdır; kurumda hiç kimsenin sunucularda yönetici yetkisi bulunmamalıdır."
+            },
+            answer: "C",
+            rationale: "Ayrıcalıklı hesap (\"ana anahtar\") günlük işlerde (e-posta, internet) kullanılmaz ve kullanımı kayıt altında tutulur.",
+            trap: "A ve B: Zararlı bir ekle tam yetkili hesabın ele geçirilmesi riskini görmemek. D: Yetki gereklidir; sorun kullanım biçimidir."
+          },
+          {
+            no: 9, week: "Hafta 3",
+            text: "Yüklenici firmanın çalışanları için gizlilik konusunda ne yapılmalıdır?",
+            options: {
+              A: "Bir şey yapılması gerekmez; firmalar arasındaki sözleşme bütün çalışanları kendiliğinden ve aynı ölçüde bağlar.",
+              B: "Sisteme erişen her çalışandan kişi bazında imzalı gizlilik taahhüdü alınmalıdır.",
+              C: "Çalışanların sözlü olarak uyarılması ve bunun firma yöneticisince teyit edilmesi yeterlidir.",
+              D: "Taahhüt gereksizdir; bakım personeli yalnızca yazılımla ilgilenir, yazışmaların içeriğini görmez."
+            },
+            answer: "B",
+            rationale: "Gizlilik taahhüdü, kişinin kurum bilgilerini açıklamayacağını yazılı olarak kabul etmesidir. Genel sözleşme maddesi kişiye sorumluluğunu hatırlatmaz.",
+            trap: "A: Firma sözleşmesi kişisel taahhüdün yerini tutmaz. C: Sözlü uyarı kanıt bırakmaz. D: Bakım personeli veriye erişebilmektedir."
+          },
+          {
+            no: 10, week: "Hafta 3",
+            text: "Destek Hizmetleri'ne atanan şefin yetkisi için hangisi doğrudur?",
+            options: {
+              A: "Sorun yoktur; kurumdan ayrılmadığı sürece bir personelin yetkilerinde değişiklik yapılmaz.",
+              B: "Sorun yoktur; eski birimini iyi tanıması ileride danışmanlık yapabilmesi için yararlıdır.",
+              C: "En az yetki ilkesine aykırıdır; görev değişince yeni işin gerektirmediği erişim kaldırılmalıydı.",
+              D: "Görevler ayrılığına aykırıdır; dosyalara her erişimi önceden ikinci bir kişinin onaylaması gerekir."
+            },
+            answer: "C",
+            rationale: "Hesap yaşam döngüsünün \"değiştirme\" adımı: Görevi değişenin eski erişimi kapatılır. En az yetki: işini yapmaya yetecek kadar erişim.",
+            trap: "A: Yalnızca ayrılışı izlemek, görev değişikliklerini kaçırır. D: Yanlış ilke."
+          },
+          {
+            no: 11, week: "Hafta 3",
+            text: "Hibe edilecek bilgisayarlar için Bilgi İşlem'in planı yeterli midir?",
+            options: {
+              A: "Yetersizdir; diskteki bilgi geri getirilemeyecek biçimde silinmeli ya da disk imha edilmeli ve tutanak tutulmalıdır.",
+              B: "Yeterlidir; silinen ve çöp kutusundan da çıkarılan dosyalar bir daha hiçbir yolla geri getirilemez.",
+              C: "Yeterlidir; bilgisayarlar bir okula verileceği için içlerindeki bilgilerin kötüye kullanılması beklenmez.",
+              D: "Yetersizdir; kamu kurumlarının kullanılmış bilgisayarlarını başka kurumlara vermesi hiçbir koşulda uygun bir işlem değildir."
+            },
+            answer: "A",
+            rationale: "Ekipman elden çıkarılmadan önce üzerindeki bilgi geri getirilemeyecek biçimde yok edilir; işlem tutanakla kayda alınır. Dosyayı silmek veriyi diskten kaldırmaz.",
+            trap: "B: \"Sildim, o halde yok\" yanılgısı. C: Alıcının iyi niyeti kontrol değildir. D: Hibe yasak değildir; güvenli yapılmalıdır."
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "Okuma Parçası 4 – Teftişten ve belgelendirme hazırlığından notlar (Soru 12–15)",
+        paragraphs: [
+          "Teftiş Kurulu, bölge müdürlüklerinden birinde yedekleme uygulamasını incelemiştir. Müfettişin tespiti şöyledir: Yedekleme talimatı haftalık yedek alınmasını ve kaydının tutulmasını ister; son 12 haftanın yalnızca 3'üne ait kayıt vardır. Bölge müdürü: \"Yedekleri alıyoruz; yazmayı unutuyoruz.\"",
+          "Merkezde ise belgelendirme hazırlığı sürmektedir. Belgelendirme denetçisi ön görüşmede şunu görmüştür: Genel Müdürlük'te onaylanmış bir bilgi güvenliği politikası yoktur; iki yıldır \"taslak\" olarak beklemektedir.",
+          "Bir iç denetçi adayı, erişim sürecini denetlerken soracağı soruları hazırlamaktadır.",
+          "Satın alma birimi ise bakım yüklenicisinin sunduğu ISO/IEC 27001 belgesini incelemektedir. Belgeyi veren kuruluşun adı daha önce hiç duyulmamıştır."
+        ],
+        questions: [
+          {
+            no: 12, week: "Hafta 4",
+            text: "Müfettişin yedekleme tespiti için en iyi yazılmış bulgu cümlesi hangisidir?",
+            options: {
+              A: "\"Bölge müdürlüğü yedekleme konusunda ihmalkâr davranmış ve görevini gereği gibi yerine getirmemiştir.\"",
+              B: "\"Yedekleme uygulaması genel olarak zayıf görünmektedir; personelin bu konuda eğitilmesi yararlı olacaktır.\"",
+              C: "\"Bölge müdürü yedeklerin alındığını bildirmiştir; bu nedenle uygulama talimata uygun bulunmuştur.\"",
+              D: "\"Talimat haftalık yedek ve kayıt ister; 12 haftanın 3'üne ait kayıt vardır; şart karşılanmamaktadır.\""
+            },
+            answer: "D",
+            rationale: "İyi bulgu cümlesi şart + kanıt + sapma içerir ve kişiyi değil sistemi anlatır. \"Alıyoruz\" beyandır; kayıt kanıttır.",
+            trap: "A: Kişiyi suçlar. B: Şart ve kanıt yoktur. C: Beyanı kanıt saymak."
+          },
+          {
+            no: 13, week: "Hafta 4",
+            text: "Onaylanmış bir bilgi güvenliği politikasının bulunmaması nasıl sınıflandırılır?",
+            options: {
+              A: "Gözlem; taslak hazır olduğuna göre durum yalnızca bir iyileştirme önerisi gerektirir.",
+              B: "Minör; eksik olan yalnızca tek bir belgenin üzerindeki imzadır.",
+              C: "Uygunsuzluk değildir; politika yazmak kurumların isteğine bırakılmıştır.",
+              D: "Majör; standardın bir şartı hiç karşılanmamaktadır."
+            },
+            answer: "D",
+            rationale: "Şartın hiç karşılanmaması majör uygunsuzluktur. Onaylı politika, üst yönetimin yönünü ve taahhüdünü gösteren temel belgedir.",
+            trap: "A: Taslak, onaylı ve yürürlükte bir politika değildir. B: \"Tek belge\" olması minör yapmaz. C: Politika standardın açık şartıdır."
+          },
+          {
+            no: 14, week: "Hafta 4",
+            text: "İç denetçi adayının hazırladığı sorulardan hangisi sürecin gerçekte nasıl işlediğini anlamak için en uygundur?",
+            options: {
+              A: "\"Bir personel başka birime atandığında yetkilerine ne olduğunu anlatır mısınız?\"",
+              B: "\"Yazılı ve onaylı bir erişim yönetimi talimatınız var, değil mi?\"",
+              C: "\"Atanan personelin eski yetkilerini kaldırıyorsunuzdur herhalde?\"",
+              D: "\"Erişim talimatına eksiksiz uyduğunuzu söyleyebilir misiniz?\""
+            },
+            answer: "A",
+            rationale: "Açık uçlu soru \"evet / hayır\" ile yanıtlanamaz; süreci anlattırır. Ardından kayıt istenir.",
+            trap: "B, C ve D: Kapalı ve yönlendirici sorular; yanıtı \"evet\"tir ve hiçbir şey öğretmez."
+          },
+          {
+            no: 15, week: "Hafta 4",
+            text: "Yüklenicinin sunduğu belgeyi veren kuruluş hakkında öncelikle neye bakılmalıdır?",
+            options: {
+              A: "Kuruluşun web sitesinin ve logosunun ne kadar kurumsal göründüğüne.",
+              B: "Kuruluşun akredite olup olmadığına; belge akreditasyon kayıtlarından doğrulanabilir.",
+              C: "Kuruluşun belgelendirme hizmeti için ne kadar ücret aldığına.",
+              D: "Kuruluşun merkezinin yükleniciyle aynı şehirde bulunup bulunmadığına."
+            },
+            answer: "B",
+            rationale: "Belgelendirme kuruluşunun yetkinliğini bir akreditasyon kurumu onaylar. Belgede bakılacaklar: akreditasyon, kapsam, geçerlilik.",
+            trap: "Diğer şıklar güvence ile ilgisizdir."
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: "Okuma Parçası 5 – Üç ayrı gereklilik, bir güvenlik cihazı ve veri merkezi (Soru 16–18)",
+        paragraphs: [
+          "Genel Müdürlük'ten, erişim yetkilerinin düzenli gözden geçirilmesini üç ayrı kaynak istemektedir: ISO/IEC 27001, kişisel verilerle ilgili mevzuat ve bağlı olduğu Bakanlığın genelgesi. Bugüne kadar her biri için ayrı bir birim, ayrı bir zamanda, ayrı bir çalışma yapmıştır.",
+          "Genel Müdürlük bir ağ güvenlik cihazı satın alacaktır. Satıcı, ürünün bağımsız bir laboratuvarca değerlendirildiğini gösteren bir ürün güvenlik sertifikası sunmuştur. Sertifika incelendiğinde ürünün 4.2 sürümünü kapsadığı, teslim edilecek ürünün ise 6.0 sürümü olduğu görülmüştür.",
+          "Genel Müdürlük'ün sunucuları, bir kamu şirketinin veri merkezinde barındırılmakta ve o şirketçe işletilmektedir. Bir daire başkanı şunu söylemektedir: \"Sunucular onlarda; bir veri sızıntısı olursa hesabı da onlar verir.\""
+        ],
+        questions: [
+          {
+            no: 16, week: "Hafta 5",
+            text: "Üç kaynağın istediği yetki gözden geçirmesi için en verimli yaklaşım hangisidir?",
+            options: {
+              A: "Mevcut düzeni sürdürmek; her kaynak için ayrı birimin ayrı çalışma yapması en güvenli yoldur.",
+              B: "Yalnızca en katı görünen kaynağın istediğini yapmak; diğer iki kaynağı dikkate almamak.",
+              C: "Tek bir gözden geçirme yapmak ve kaydı, karşıladığı üç gerekliliği gösteren etiketle saklamak.",
+              D: "Belgelendirmeyi beklemek; belge alındığında diğer iki kaynağın gereklilikleri de karşılanmış sayılır."
+            },
+            answer: "C",
+            rationale: "Ortak kontrol seti: birden çok kaynağın gerekliliğini tek kontrol ve tek kanıtla karşılamak.",
+            trap: "A: Aynı işi üç kez yapmak. D: Belge, mevzuat ve genelge gerekliliklerini kendiliğinden karşılamaz."
+          },
+          {
+            no: 17, week: "Hafta 5",
+            text: "Ağ güvenlik cihazının sertifikası için hangisi doğrudur?",
+            options: {
+              A: "Sertifika teslim edilecek sürümü kapsamıyor; 6.0 sürümü için güvence vermez, ek kanıt istenmelidir.",
+              B: "Sertifika geçerlidir; bir ürünün herhangi bir sürümü için alınan sertifika sonraki bütün sürümleri de kapsar.",
+              C: "Sürüm farkı önemsizdir; yeni sürümler eskilerinden her zaman daha güvenli olduğu için sorun yoktur.",
+              D: "Sertifika geçersizdir; bu nedenle satıcı firma bir daha hiçbir alıma çağrılmamalıdır."
+            },
+            answer: "A",
+            rationale: "Ürün sertifikası belirli bir sürümü ve yapılandırmayı kapsar. Sertifika ancak kapsamı ölçüsünde güvence sağlar.",
+            trap: "B ve C: Sürüm farkını yok saymak. D: Sertifika 4.2 için geçerlidir; sorun kapsamdadır, satıcının dürüstlüğünde olması gerekmez."
+          },
+          {
+            no: 18, week: "Hafta 5",
+            text: "Daire başkanının veri merkeziyle ilgili sözü için hangisi doğrudur?",
+            options: {
+              A: "Doğrudur; bir hizmeti başka bir kuruluşa devreden kurum, o hizmete ilişkin sorumluluğu da devretmiş olur.",
+              B: "Doğrudur; veri merkezini işleten kuruluş bir kamu şirketi olduğu için sorumluluk bütünüyle ona geçer.",
+              C: "Yanlıştır; sorumluluk daire başkanlarında değil, yalnızca Bilgi İşlem Dairesi'ndedir.",
+              D: "Yanlıştır; işletim devredilir, hesap verebilirlik devredilemez. Verinin sorumlusu Genel Müdürlük'tür."
+            },
+            answer: "D",
+            rationale: "Güvenlik görevleri devredilebilir; hesap verebilirlik devredilemez. Hizmeti dışarıya vermek sorumluluğu dışarıya vermez.",
+            trap: "A ve B: Devrin sorumluluğu da taşıdığını sanmak. C: Sorumluluk verinin sahibi olan kurumda ve iş birimlerindedir."
+          }
+        ]
+      },
+      {
+        id: 6,
+        title: "Okuma Parçası 6 – Bir şüphe ve bir plan (Soru 19–20)",
+        paragraphs: [
+          "Bir bölge müdürlüğünde, emekliye ayrılmış bir personelin hesabıyla geçen ay elektronik belge sistemine girildiğinden şüphelenilmektedir. Sistem, giriş kayıtlarını 45 gün saklamakta, sonra kendiliğinden silmektedir. Şüphelenilen girişin üzerinden 40 gün geçmiştir. Bilgi İşlem'den bir uzman: \"İnceleme için gelecek hafta vakit ayırırım.\"",
+          "Genel Müdürlük'ün yazılı bir olay müdahale planı vardır. Plan iki yıl önce hazırlanmış, o günden beri bir dolapta durmaktadır; hiç denenmemiştir. Planda adı geçen sorumlulardan üçü artık kurumda çalışmamaktadır.",
+          "Belgelendirme denetçisi şu soruyu soracaktır: \"Bu plan en son ne zaman test edildi?\""
+        ],
+        questions: [
+          {
+            no: 19, week: "Hafta 6",
+            text: "Giriş kayıtları için hemen ne yapılmalıdır?",
+            options: {
+              A: "Gelecek hafta beklenmelidir; kayıtların saklama süresi önceden belirlenmiştir ve sonradan değiştirilemez.",
+              B: "Kayıtlar kişisel veri içerdiği için silinmeleri öne alınmalı ve bugün silinmelidir.",
+              C: "Otomatik silme durdurulmalı; ilgili kayıtlar özet değeri alınarak ve tutanakla güvenceye alınmalıdır.",
+              D: "Uzman kayıtları kendi bilgisayarına kopyalamalıdır; bunun dışında bir işlem gerekmez."
+            },
+            answer: "C",
+            rationale: "Kaydın ömrü delilin ömrüdür. Bir olay şüphesi doğduğunda ilgili kayıtların imhası durdurulur (yasal saklama); kopya özet değeri (hash) alınarak ve tutanakla çıkarılır.",
+            trap: "A: Gelecek hafta kayıtlar silinmiş olur. B: Delili yok etmek. D: Tutanaksız, özet değersiz kopya delil değerini zayıflatır."
+          },
+          {
+            no: 20, week: "Hafta 6",
+            text: "Denetçinin sorusuna verilebilecek güçlü yanıt hangisidir?",
+            options: {
+              A: "\"Planımız yazılıdır, onaylıdır ve Bilgi İşlem Dairesi'ndeki dolapta saklanmaktadır.\"",
+              B: "Tatbikat kaydı: tarih, senaryo, katılımcılar, alınan kararlar ve sonrasında planda yapılan değişiklikler.",
+              C: "\"Bugüne kadar ciddi bir olay yaşamadığımız için planı denemeye gerek duymadık.\"",
+              D: "\"Bütün personelimiz planı okuduğunu imzasıyla beyan etmiştir.\""
+            },
+            answer: "B",
+            rationale: "Plan, kriz anında ilk işleyen alışkanlık olmalıdır. Denendiğinin kanıtı tatbikat kaydıdır; tatbikat ayrıca eskimiş bilgileri (ayrılan sorumlular) ortaya çıkarır.",
+            trap: "A ve D: Planın varlığını gösterir, denendiğini değil. C: Denenmemiş plan umuttur."
+          }
+        ]
+      }
+    ];
+
+    const state = {
+      answers: {},
+      secondsLeft: 40 * 60,
+      timerId: null
+    };
+
+    const examRoot = document.getElementById("examRoot");
+    const scoreEl = document.getElementById("score");
+    const progressEl = document.getElementById("progress");
+    const timerEl = document.getElementById("timer");
+    const summaryTextEl = document.getElementById("summaryText");
+    const themeToggleBtn = document.getElementById("themeToggle");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function renderExam() {
+      examRoot.innerHTML = "";
+      passages.forEach(p => {
+        const section = document.createElement("section");
+        section.className = "passage-section";
+
+        const pCard = document.createElement("aside");
+        pCard.className = "passage-card";
+        const h2 = document.createElement("h2");
+        h2.textContent = p.title;
+        pCard.appendChild(h2);
+        p.paragraphs.forEach(text => {
+          const para = document.createElement("p");
+          para.textContent = text;
+          pCard.appendChild(para);
+        });
+
+        const qCol = document.createElement("div");
+        qCol.className = "questions-col";
+
+        p.questions.forEach(q => {
+          const qCard = document.createElement("div");
+          qCard.className = "question-card";
+          qCard.id = `q-${q.no}`;
+
+          const qHeader = document.createElement("div");
+          qHeader.className = "question-header";
+          qHeader.innerHTML = `<span class="q-number">Soru ${q.no}</span><span class="q-meta">${q.week}</span>`;
+          qCard.appendChild(qHeader);
+
+          const qText = document.createElement("p");
+          qText.className = "q-text";
+          qText.textContent = q.text;
+          qCard.appendChild(qText);
+
+          const optsDiv = document.createElement("div");
+          optsDiv.className = "options";
+          ["A", "B", "C", "D"].forEach(letter => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn";
+            btn.dataset.qno = q.no;
+            btn.dataset.letter = letter;
+            btn.innerHTML = `<span class="opt-letter">${letter}</span><span>${q.options[letter]}</span>`;
+            btn.addEventListener("click", () => handleAnswer(q, letter));
+            optsDiv.appendChild(btn);
+          });
+          qCard.appendChild(optsDiv);
+
+          const fb = document.createElement("div");
+          fb.className = "feedback";
+          fb.id = `fb-${q.no}`;
+          fb.innerHTML = `
+            <div class="rationale-box" id="rat-${q.no}"></div>
+            <div class="trap-box"><strong>Yanlış şıklardaki tuzak:</strong> ${q.trap}</div>
+          `;
+          qCard.appendChild(fb);
+
+          qCol.appendChild(qCard);
+        });
+
+        section.appendChild(pCard);
+        section.appendChild(qCol);
+        examRoot.appendChild(section);
+      });
+    }
+
+    function handleAnswer(q, chosen) {
+      if (state.answers[q.no]) return;
+      state.answers[q.no] = chosen;
+      const isCorrect = chosen === q.answer;
+
+      const card = document.getElementById(`q-${q.no}`);
+      const buttons = card.querySelectorAll(".option-btn");
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        const l = btn.dataset.letter;
+        if (l === q.answer) btn.classList.add("correct");
+        else if (l === chosen && !isCorrect) btn.classList.add("wrong");
+      });
+
+      const rat = document.getElementById(`rat-${q.no}`);
+      rat.className = "rationale-box" + (isCorrect ? "" : " is-wrong");
+      rat.innerHTML = `<strong>${isCorrect ? "Doğru!" : "Yanlış (Doğru yanıt: " + q.answer + ")."}</strong> ${q.rationale}`;
+      document.getElementById(`fb-${q.no}`).classList.add("show");
+
+      updateStats();
+    }
+
+    function updateStats() {
+      let correct = 0;
+      let answered = 0;
+      passages.forEach(p => {
+        p.questions.forEach(q => {
+          if (state.answers[q.no]) {
+            answered++;
+            if (state.answers[q.no] === q.answer) correct++;
+          }
+        });
+      });
+      const points = correct * 5;
+      scoreEl.textContent = `Puan: ${points} / 100`;
+      progressEl.textContent = `Cevaplanan: ${answered} / 20`;
+
+      if (answered === 20) {
+        let msg = `Sınavı tamamladınız. Toplam puanınız: ${points} / 100 (${correct} doğru, ${20 - correct} yanlış). `;
+        if (points >= 80) msg += "Hazırsınız!";
+        else if (points >= 60) msg += "Yanlış yaptığınız soruların haftasını tekrar edin.";
+        else msg += "Haftaların Kavram Kartlarına dönerek tekrar çalışın.";
+        summaryTextEl.textContent = msg;
+      } else {
+        summaryTextEl.textContent = `Şu ana kadar ${answered} / 20 soru yanıtlandı (${points} puan). Her doğru yanıt 5 puandır; yanlış yanıt doğruyu götürmez.`;
+      }
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `Süre: ${m}:${s}`;
+    }
+
+    function startTimer() {
+      if (state.timerId) clearInterval(state.timerId);
+      timerEl.textContent = formatTime(state.secondsLeft);
+      state.timerId = setInterval(() => {
+        if (state.secondsLeft > 0) {
+          state.secondsLeft--;
+          timerEl.textContent = formatTime(state.secondsLeft);
+        } else {
+          clearInterval(state.timerId);
+          timerEl.textContent = "Süre doldu!";
+        }
+      }, 1000);
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeToggleBtn.textContent = document.body.classList.contains("dark") ? "Açık Tema" : "Koyu Tema";
+    });
+
+    resetBtn.addEventListener("click", () => {
+      state.answers = {};
+      state.secondsLeft = 40 * 60;
+      renderExam();
+      updateStats();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    renderExam();
+    updateStats();
+    startTimer();
+  </script>
+</body>
+</html>

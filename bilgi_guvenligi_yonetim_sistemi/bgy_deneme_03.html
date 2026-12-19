@@ -1,0 +1,28 @@
+                        answers[q.no] = btn.getAttribute('data-key');
+                        render();
+                    });
+                });
+            }
+
+            document.getElementById('prev-btn').addEventListener('click', () => {
+                if (currentIndex > 0) { currentIndex--; render(); }
+            });
+            document.getElementById('next-btn').addEventListener('click', () => {
+                if (currentIndex < EXAM.questions.length - 1) { currentIndex++; render(); }
+            });
+        }
+
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            answers = {};
+            currentIndex = 0;
+            secondsLeft = EXAM.duration_min * 60;
+            document.getElementById('timer').textContent = '⏱ 40:00';
+            startTimer();
+            render();
+        });
+
+        startTimer();
+        render();
+    </script>
+</body>
+</html>

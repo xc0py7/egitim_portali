@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deneme Sınavı 06 – MSÜ Alparslan Savunma Bilimleri ve Millî Güvenlik Enstitüsü</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f0f3f7;
+      --text: #1a202c;
+      --text-muted: #4a5568;
+      --border: #d5dce6;
+      --primary: #1e3a5f;
+      --primary-hover: #152b47;
+      --accent: #2b6cb0;
+      --success-bg: #e6f4ea;
+      --success-border: #2e7d32;
+      --success-text: #1b5e20;
+      --error-bg: #fce8e6;
+      --error-border: #c62828;
+      --error-text: #8e1c1c;
+      --trap-bg: #fff8e1;
+      --trap-border: #f59e0b;
+      --trap-text: #78350f;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273549;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --accent: #60a5fa;
+      --success-bg: #064e3b;
+      --success-border: #10b981;
+      --success-text: #d1fae5;
+      --error-bg: #7f1d1d;
+      --error-border: #ef4444;
+      --error-text: #fee2e2;
+      --trap-bg: #451a03;
+      --trap-border: #f59e0b;
+      --trap-text: #fef3c7;
+      --shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      color: var(--primary);
+    }
+    body.dark .title-group h1 { color: var(--accent); }
+    .title-group p {
+      margin: 2px 0 0;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    button:hover { border-color: var(--accent); }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .container {
+      max-width: 1400px;
+      margin: 20px auto;
+      padding: 0 20px 60px;
+    }
+
+    .glossary-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .glossary-box summary {
+      padding: 12px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      background: var(--surface-alt);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .glossary-box summary::-webkit-details-marker { display: none; }
+    .glossary-content {
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+    .glossary-item {
+      background: var(--surface-alt);
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .passage-section {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 20px;
+      margin-bottom: 32px;
+      align-items: start;
+    }
+
+    @media (max-width: 960px) {
+      .passage-section {
+        grid-template-columns: 1fr;
+      }
+      .passage-card {
+        position: static !important;
+      }
+    }
+
+    .passage-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 10px;
+      padding: 18px 20px;
+      position: sticky;
+      top: 86px;
+      box-shadow: var(--shadow);
+    }
+    body.dark .passage-card { border-left-color: var(--accent); }
+    .passage-card h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: var(--primary);
+    }
+    body.dark .passage-card h2 { color: var(--accent); }
+    .passage-card p {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      text-align: justify;
+    }
+    .passage-card p:last-child { margin-bottom: 0; }
+
+    .questions-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .question-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+    .q-number {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+    body.dark .q-number { color: var(--accent); }
+    .q-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: var(--surface-alt);
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .q-text {
+      margin: 0 0 12px;
+      font-weight: 600;
+      font-size: 0.97rem;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .option-btn {
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 500;
+      font-size: 0.93rem;
+      line-height: 1.45;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: var(--accent);
+    }
+    .option-btn:disabled { cursor: default; }
+
+    .opt-letter {
+      font-weight: 700;
+      min-width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+    .option-btn.correct .opt-letter {
+      background: var(--success-border);
+      color: #fff;
+      border-color: var(--success-border);
+    }
+
+    .option-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+    .option-btn.wrong .opt-letter {
+      background: var(--error-border);
+      color: #fff;
+      border-color: var(--error-border);
+    }
+
+    .feedback {
+      margin-top: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .feedback.show { display: flex; }
+
+    .rationale-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      border-left: 4px solid var(--success-border);
+      background: var(--success-bg);
+      color: var(--success-text);
+    }
+    .rationale-box.is-wrong {
+      border-left-color: var(--error-border);
+      background: var(--error-bg);
+      color: var(--error-text);
+    }
+
+    .trap-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      border-left: 4px solid var(--trap-border);
+      background: var(--trap-bg);
+      color: var(--trap-text);
+    }
+
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-top: 24px;
+      text-align: center;
+    }
+    .summary-card h2 {
+      margin: 0 0 8px;
+      color: var(--primary);
+    }
+    body.dark .summary-card h2 { color: var(--accent); }
+    .summary-card p { margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="title-group">
+        <h1>Deneme Sınavı 06 – Üniversite Hastanesi</h1>
+        <p>MSÜ Alparslan Savunma Bilimleri ve Millî Güvenlik Enstitüsü · Bilgi Güvenliği Yönetimi (Hafta 1–6)</p>
+      </div>
+      <div class="controls">
+        <span class="stat-pill" id="timer">Süre: 40:00</span>
+        <span class="stat-pill" id="score">Puan: 0 / 100</span>
+        <span class="stat-pill" id="progress">Cevaplanan: 0 / 20</span>
+        <button id="themeToggle" type="button">Koyu Tema</button>
+        <button id="resetBtn" class="btn-primary" type="button">Sıfırla</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <details class="glossary-box">
+      <summary>
+        <span>Kısaltmalar Sözlüğü (Açmak / kapatmak için tıklayın)</span>
+        <span>▼</span>
+      </summary>
+      <div class="glossary-content">
+        <div class="glossary-item"><strong>BGYS:</strong> Bilgi Güvenliği Yönetim Sistemi</div>
+        <div class="glossary-item"><strong>DÖF:</strong> Düzeltici ve önleyici faaliyet</div>
+        <div class="glossary-item"><strong>Kurul:</strong> Kişisel Verileri Koruma Kurulu</div>
+      </div>
+    </details>
+
+    <div id="examRoot"></div>
+
+    <div class="summary-card" id="summaryCard">
+      <h2>Sınav Değerlendirmesi</h2>
+      <p id="summaryText">Henüz tüm soruları yanıtlamadınız. Her doğru yanıt 5 puandır; yanlış yanıt doğruyu götürmez.</p>
+      <p style="font-size:0.88rem; color:var(--text-muted); margin-top:8px;">
+        <strong>Ölçüt:</strong> 80 ve üzeri: hazırsınız · 60–75: yanlış yaptığınız soruların haftasını tekrar edin · 60 altı: haftaların Kavram Kartlarına dönün.
+      </p>
+    </div>
+  </main>
+
+  <script>
+    const passages = [
+      {
+        id: 1,
+        title: "Okuma Parçası 1 – Hastanenin ilk varlık envanteri (Soru 1–3)",
+        paragraphs: [
+          "Bir üniversite hastanesi (aşağıda \"Hastane\") bilgi güvenliği çalışmalarına yeni başlamıştır. Hasta kayıtları, Hastane'nin hasta kayıt sisteminde tutulur. Bu sistemi Bilgi İşlem Müdürlüğü işletir; kayıtlara hangi hekimin ve hangi birimin erişeceğine ise Başhekimlik karar verir.",
+          "Bilgi İşlem'in hazırladığı ilk varlık envanterinde şu satır yer almaktadır: \"Hasta kayıtları - Varlık sahibi: Bilgi İşlem Müdürlüğü.\" Envanterde, tahlil sonuçlarını üreten laboratuvar cihazlarına bağlı bilgisayarlar ile randevular için kullanılan bulut tabanlı çağrı merkezi hizmeti yer almamaktadır. Bilgi İşlem'in gerekçesi şudur: \"Cihaz bilgisayarlarını üretici firma kurdu; çağrı merkezi de bizim sunucumuzda çalışmıyor.\"",
+          "Geçen ay bir hastanın tahlil sonucu sistemde yanlış hastanın dosyasına işlenmiş, hekim de bu sonuca bakarak ilaç yazmıştır. Kayıt kurum dışına çıkmamış, sistemde bir kesinti de yaşanmamıştır."
+        ],
+        questions: [
+          {
+            no: 1, week: "Hafta 1",
+            text: "Envanterdeki \"hasta kayıtları\" satırı için en doğru düzeltme hangisidir?",
+            options: {
+              A: "Düzeltme gerekmez; sistemi işleten birim, sistemde tutulan kayıtların da doğal sahibidir.",
+              B: "Sahibi bilgi güvenliği sorumlusu olmalıdır; bütün bilgilerin korunması onun görevidir.",
+              C: "Sahibi hasta kayıt sisteminin üreticisi olmalıdır; yazılımın lisansı ona aittir.",
+              D: "Sahibi Başhekimlik olmalıdır; Bilgi İşlem bu varlığın koruyucusudur."
+            },
+            answer: "D",
+            rationale: "Sahip, bilginin değerine ve kimin erişeceğine karar veren iş birimidir (burada Başhekimlik). Sistemi işleten birim koruyucudur.",
+            trap: "A: Klasik \"sahibi Bilgi İşlem\" hatası. B: Bilgi güvenliği sorumlusu gözetir; sahip değildir. C: Yazılım lisansı ile bilginin sahipliği ayrı şeylerdir."
+          },
+          {
+            no: 2, week: "Hafta 1",
+            text: "Bilgi İşlem'in, cihaz bilgisayarlarını ve çağrı merkezi hizmetini envanter dışında bırakma gerekçesi için hangisi doğrudur?",
+            options: {
+              A: "Yanlıştır; ikisi de Hastane'nin bilgisini işler. Envantere girmeli ve sahipleri atanmalıdır.",
+              B: "Doğrudur; envantere yalnızca Bilgi İşlem'in kendi kurduğu ve kendi sunucularında çalıştırdığı sistemler yazılır.",
+              C: "Kısmen doğrudur; cihaz bilgisayarları yazılmalı, bulut hizmeti ise sağlayıcının sorumluluğunda olduğu için yazılmamalıdır.",
+              D: "Kısmen doğrudur; bulut hizmeti yazılmalı, cihaz bilgisayarları ise üreticiye ait sayıldığı için yazılmamalıdır."
+            },
+            answer: "A",
+            rationale: "Envanterde yer almayan varlık yönetilmeyen bir risktir. Hizmet ya da kurulum dışarıdan olsa da veri ve sorumluluk kurumda kalır.",
+            trap: "B, C ve D: \"Bizim kurmadığımız, bizim değildir\" yanılgısı; sahibi bilinmeyen varlık sahipsiz bir risktir."
+          },
+          {
+            no: 3, week: "Hafta 1",
+            text: "Tahlil sonucunun yanlış hastanın dosyasına işlenmesi olayında öncelikle hangi güvenlik özelliği bozulmuştur?",
+            options: {
+              A: "Gizlilik; çünkü hasta bilgileri her durumda gizli tutulması gereken bilgilerdir.",
+              B: "Erişilebilirlik; çünkü hekim doğru sonuca zamanında ulaşamamıştır.",
+              C: "Bütünlük; çünkü kayıt doğru ve güvenilir olma niteliğini yitirmiştir.",
+              D: "Hiçbiri; kayıt dışarı çıkmadığı ve kesinti olmadığı için güvenlik etkilenmemiştir."
+            },
+            answer: "C",
+            rationale: "Bütünlük, bilginin doğru, eksiksiz ve yetkisiz ya da hatalı biçimde değiştirilmemiş olmasıdır. Yanlış bilgiyle karar verilmiştir.",
+            trap: "A: Bilgi yetkisiz kişilerce görülmemiştir. B: Sistem çalışmaktadır. D: Güvenlik yalnızca sızıntı ve kesinti demek değildir."
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "Okuma Parçası 2 – Kapsam kararı ve bir risk satırı (Soru 4–7)",
+        paragraphs: [
+          "Hastane yönetimi bir Bilgi Güvenliği Yönetim Sistemi (BGYS) kurmaya karar vermiştir. İlk aşamada kapsam ana bina ile sınırlı tutulacak; şehrin diğer ucundaki semt polikliniği kapsam dışında kalacaktır. Poliklinikteki hekimler hasta kayıtlarına, ana binadaki hasta kayıt sistemine bağlanarak erişmektedir.",
+          "Risk kaydındaki satırlardan biri şöyledir: \"Fidye yazılımı nedeniyle, yedekler aynı ağda tutulduğu için, hasta kayıtları kilitlenebilir ve acil servis günlerce kâğıtla çalışmak zorunda kalır.\" Bu risk için olasılık 3, etki 5 olarak puanlanmıştır. Hastane'nin yöntemine göre skor = olasılık × etki (her biri 1-5) ve yönetimin kabul eşiği 8 ve altıdır. Satırın sonunda \"Risk sahibi: Bilgi İşlem Müdürü\" yazmaktadır. Acil servis ve diğer hasta hizmetleri Başhekimliğe bağlıdır."
+        ],
+        questions: [
+          {
+            no: 4, week: "Hafta 2",
+            text: "Semt polikliniğinin kapsam dışında bırakılması için hangisi doğrudur?",
+            options: {
+              A: "Bırakılamaz; standart, kurumun bütün yerleşkelerinin ilk günden kapsama alınmasını zorunlu tutar.",
+              B: "Bırakılabilir; gerekçesi yazılır ve polikliniğin hasta kayıt sistemine bağlantısı arayüz olarak yönetilir.",
+              C: "Bırakılabilir; kapsam dışı kaldığı için polikliniğin hasta kayıt sistemine bağlantısı da kapsam beyanında anılmaz.",
+              D: "Bırakılabilir; ancak bunun için polikliniğin hasta kayıt sistemine erişimi tümüyle kesilmelidir."
+            },
+            answer: "B",
+            rationale: "Kapsam daraltılabilir; gerekçesi yazılır ve sınırı kesen arayüz (polikliniğin kapsam içindeki sisteme erişimi) kapsam içinde yönetilir.",
+            trap: "A: Standart tüm yerleşkeleri zorunlu kılmaz. C: Arayüzü yok saymak. D: Arayüz yasaklanmaz, yönetilir."
+          },
+          {
+            no: 5, week: "Hafta 2",
+            text: "Risk cümlesindeki \"yedekler aynı ağda tutulduğu için\" ifadesi riskin hangi öğesidir?",
+            options: {
+              A: "Tehdit",
+              B: "Zafiyet",
+              C: "Varlık",
+              D: "Etki (sonuç)"
+            },
+            answer: "B",
+            rationale: "Risk cümlesi kalıbı: [tehdit] nedeniyle, [zafiyet] olduğu için, [varlık] etkilenir ve [sonuç]. Yedeklerin aynı ağda durması tehdidin işine yarayan zayıflıktır: zafiyet.",
+            trap: "A: Tehdit fidye yazılımıdır. C: Varlık hasta kayıtlarıdır. D: Sonuç, acil servisin kâğıtla çalışmasıdır."
+          },
+          {
+            no: 6, week: "Hafta 2",
+            text: "Bu riskin skoru ve skorun anlamı nedir?",
+            options: {
+              A: "8'dir; kabul eşiğinin içinde kaldığı için herhangi bir önlem alınması gerekmez.",
+              B: "15'tir; ancak 25'in altında kaldığı için kabul edilebilir bir risk sayılır.",
+              C: "8'dir; kabul eşiğinin üzerinde sayılır ve hasta kayıt sistemi kapatılmalıdır.",
+              D: "15'tir; kabul eşiğinin üzerindedir ve riskin işlenmesi gerekir."
+            },
+            answer: "D",
+            rationale: "3 × 5 = 15; kabul eşiği 8 olduğuna göre risk olduğu gibi taşınamaz, işlenmelidir.",
+            trap: "A ve C: Puanlar toplanmış (3 + 5). B: Eşik 25 değil 8'dir."
+          },
+          {
+            no: 7, week: "Hafta 2",
+            text: "\"Risk sahibi: Bilgi İşlem Müdürü\" satırı için hangisi doğrudur?",
+            options: {
+              A: "Yanlıştır; risk, hasta hizmetlerinden sorumlu olan Başhekimliğe aittir. Bilgi İşlem önlemi uygular.",
+              B: "Doğrudur; yedekleri alan ve sunucuları işleten birim olarak riskin doğal sahibi Bilgi İşlem Müdürü'dür.",
+              C: "Yanlıştır; riskin sahibi bilgi güvenliği sorumlusudur, çünkü risk değerlendirmesini o yürütmektedir.",
+              D: "Yanlıştır; riskin sahibi yedekleme yazılımının üreticisidir, çünkü zafiyet onun ürünüyle ilgilidir."
+            },
+            answer: "A",
+            rationale: "Risk sahibi, riskin etkilediği iş sürecinin yöneticisidir; hesap verir ve kaynak ayırabilir. Bilgi İşlem önlemi uygular; bilgi güvenliği sorumlusu süreci yürütür.",
+            trap: "B: Koruyucu risk sahibi değildir. C: \"Bilgi güvenliği sorumlusu risk sahibidir\" yanılgısı. D: Risk dışarıya bırakılamaz."
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "Okuma Parçası 3 – Bakım firması, acil servis ve bir telefon (Soru 8–11)",
+        paragraphs: [
+          "Laboratuvar cihazlarının bakımını yapan firma, cihaz bilgisayarlarına uzaktan bağlanmaktadır. Firmanın bütün teknisyenleri bu iş için \"bakım\" adlı tek bir hesabı ve aynı parolayı kullanır; hesap yalnızca parolayla çalışır ve bir bitiş tarihi yoktur. Firmayla yapılan sözleşmede güvenlikle ilgili tek cümle şudur: \"Bir güvenlik sorunu yaşanırsa en kısa zamanda bilgi verilir.\"",
+          "Acil serviste, vardiya değişimlerinde zaman kazanmak için bilgisayarlarda oturumlar açık bırakılmakta; bazı çalışanlar parolasını ekranın kenarına yapıştırmaktadır.",
+          "Geçen hafta kendisini \"Bilgi İşlem'den\" diye tanıtan biri bir sekreteri arayıp \"Sisteminiz güncelleniyor, parolanızı söyleyin\" demiştir. Sekreter parolasını vermiş, yarım saat sonra şüphelenip durumu amirine anlatmıştır. Amirinin yanıtı: \"Kimseye söyleme; duyulursa başın yanar.\""
+        ],
+        questions: [
+          {
+            no: 8, week: "Hafta 3",
+            text: "\"Bakım\" hesabı için en uygun önlem paketi hangisidir?",
+            options: {
+              A: "Parolanın daha uzun bir parolayla değiştirilmesi ve yeni parolanın yalnızca firmanın yöneticisine bildirilmesi.",
+              B: "Firmadan \"hesabı özenle kullanıyoruz\" yazılı bir beyan alınması ve bu beyanın her yıl yenilenmesi.",
+              C: "Kişiye özgü hesaplar, çok faktörlü kimlik doğrulama ve sözleşmeye bağlı bitiş tarihi.",
+              D: "Uzaktan bakımın tümüyle yasaklanması ve firmayla sözleşmenin hemen sona erdirilmesi."
+            },
+            answer: "C",
+            rationale: "Ortak hesapta kimin ne yaptığı belirlenemez; yalnızca parolayla çalışan, süresiz uzaktan erişim en zayıf kapıdır. Çözüm: kişiye özgü hesap + çok faktörlü doğrulama + bitiş tarihi.",
+            trap: "A: Uzun parola ortak kullanımı ve tek faktörü değiştirmez. B: Beyan kanıt değildir. D: İş ihtiyacını yok sayan ölçüsüz çözüm."
+          },
+          {
+            no: 9, week: "Hafta 3",
+            text: "Sözleşmedeki \"en kısa zamanda bilgi verilir\" ifadesi nasıl değiştirilmelidir?",
+            options: {
+              A: "Bildirim süresi saat olarak (ör. 24 saat) ve bildirimin yapılacağı irtibat noktasıyla birlikte yazılmalıdır.",
+              B: "Değiştirilmemelidir; iş ilişkisi iyi niyete dayanır ve süre yazmak firmaya güvenilmediğini gösterir.",
+              C: "\"En kısa zamanda\" yerine \"derhal\" yazılmalıdır; bu sözcük firmayı yeterince bağlar ve ölçülebilirdir.",
+              D: "Cümle sözleşmeden çıkarılmalıdır; firmada yaşanan sorunlar firmanın kendi iç meselesidir."
+            },
+            answer: "A",
+            rationale: "\"En kısa zamanda\", \"derhal\", \"makul süre\" ölçülemez. Olay bildirim süresi sözleşmeye saat olarak yazılır.",
+            trap: "C: \"Derhal\" de ölçülemez. D: Tedarikçinin zayıf noktası kurumun da zayıf noktasıdır."
+          },
+          {
+            no: 10, week: "Hafta 3",
+            text: "Acil servisteki uygulama için en doğru yaklaşım hangisidir?",
+            options: {
+              A: "Uygulama sürdürülmelidir; acil serviste hız her şeyden önemlidir ve güvenlik kuralları burada uygulanamaz.",
+              B: "Ekranlara parola yapıştıran çalışanlar tespit edilmeli ve örnek olması için görevden uzaklaştırılmalıdır.",
+              C: "Oturumlar kilitlenmeli, parola açıkta bırakılmamalı; hız ihtiyacı hızlı ve kişiye özel oturum açmayla karşılanmalıdır.",
+              D: "Acil servisteki bilgisayarlar kaldırılmalı ve bütün kayıtlar yeniden kâğıt üzerinde tutulmalıdır."
+            },
+            answer: "C",
+            rationale: "Ekranda açık oturum ve görünür parola, temiz ekran kuralına ve kimlik doğrulama bilgisinin korunmasına aykırıdır. Kontrol, işin ihtiyacını (hız) karşılayacak biçimde tasarlanır.",
+            trap: "A: İş ihtiyacı kontrolü kaldırmaz, biçimini belirler. B: Kişiyi cezalandırmak alışkanlığın nedenini gidermez. D: Ölçüsüz çözüm."
+          },
+          {
+            no: 11, week: "Hafta 3",
+            text: "Amirin sekretere verdiği yanıt için hangisi doğrudur?",
+            options: {
+              A: "Doğrudur; parola yarım saat önce verildiğine göre yapılacak bir şey kalmamıştır ve duyulması yalnızca zarar verir.",
+              B: "Doğrudur; ancak amir, sekretere bir daha parolasını kimseye vermemesini yazılı olarak da bildirmelidir.",
+              C: "Yanlıştır; sekreter hakkında hemen disiplin işlemi başlatılmalı, sonuç bütün birimlere duyurulmalıdır.",
+              D: "Yanlıştır; parola hemen değiştirilmeli, olay bildirilip kayda alınmalı; bildiren çalışan cezalandırılmamalıdır."
+            },
+            answer: "D",
+            rationale: "Telefonla oltalama otorite ve aciliyet duygusunu kullanır. Hatasını bildiren çalışan olayın küçük kalmasını sağlar; ceza korkusu olayların saklanmasına yol açar.",
+            trap: "A ve B: Olayı gizlemek; ele geçirilmiş parola hâlâ geçerlidir. C: Dürüst hatayı cezalandırmak, bir sonraki bildirimi engeller."
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "Okuma Parçası 4 – Bir iç denetim bulgusu (Soru 12–15)",
+        paragraphs: [
+          "Hastane'nin iç denetçisi (Kalite Birimi'nden) erişim sürecini denetlemiştir. İlgili prosedür şöyledir: \"Hastaneden ayrılan ya da birimi değişen personelin hasta kayıt sistemindeki yetkileri 24 saat içinde kaldırılır.\"",
+          "Denetçi 30 hesaplık bir örneklem almış; bunların 9'unun aylar önce Hastane'den ayrılmış asistan hekimlere ait olduğunu ve hâlâ aktif kaldığını görmüştür. Personel Birimi ayrılışları Bilgi İşlem'e telefonla haber vermektedir; aramaların kaydı tutulmamakta, kimin haber vereceği de hiçbir yerde yazmamaktadır.",
+          "Bilgi İşlem'in önerdiği düzeltici ve önleyici faaliyet (DÖF) şudur: \"9 hesap kapatılmıştır. Personel Birimi daha dikkatli olması için uyarılmıştır.\" Bilgi İşlem Müdürü ayrıca şunu önermiştir: \"Gelecek yıl bu süreci biz kendimiz denetleyelim; sistemi en iyi biz biliriz.\""
+        ],
+        questions: [
+          {
+            no: 12, week: "Hafta 4",
+            text: "Bu bulgu nasıl sınıflandırılmalıdır?",
+            options: {
+              A: "Gözlem; yazılı bir prosedür bulunduğu için durum henüz bir uygunsuzluk sayılmaz.",
+              B: "Majör; örneklemdeki oran, sürecin sistematik olarak işlemediğini gösterir.",
+              C: "Minör; binlerce hesap içinde yalnızca 9 hesapta sorun bulunmuştur.",
+              D: "Bulgu değildir; hesapları kapatmak günlük bir iştir ve denetimin konusu olamaz."
+            },
+            answer: "B",
+            rationale: "30 hesapta 9 açık hesap ve tanımsız bildirim adımı: tekil bir unutma değil, sistematik bir aksama → majör.",
+            trap: "C: 9 hesap yalnızca örneklemde bulunmuştur; benzer oran bütün hesaplarda beklenir. A: Yazılı prosedürün uygulanmaması uygunsuzluktur."
+          },
+          {
+            no: 13, week: "Hafta 4",
+            text: "Önerilen DÖF neden yetersizdir?",
+            options: {
+              A: "Yetersiz değildir; hesaplar kapatıldığına ve ilgili birim uyarıldığına göre sorun çözülmüştür.",
+              B: "Uyarının sözlü yapılmış olması yetersizdir; aynı uyarı yazıyla tekrarlanırsa DÖF kapatılabilir.",
+              C: "Hesapları kapatmak yalnızca düzeltmedir; kök neden (bildirim adımının sahibi ve kaydı yok) giderilmemiştir.",
+              D: "Hesapların kapatılması yanlıştır; hesaplar kapatılmak yerine sistemden kalıcı olarak silinmeliydi."
+            },
+            answer: "C",
+            rationale: "Düzeltme sonucu giderir (9 hesabı kapatmak); düzeltici faaliyet nedeni giderir (ayrılış bildiriminin sahibini, biçimini ve kaydını tanımlamak). \"Uyarıldı\" süreci değiştirmez.",
+            trap: "A ve B: \"Uyarı\" ve \"eğitim\" en zayıf DÖF kalıplarıdır. D: Silmek, hesaba bağlı izleri de yok eder."
+          },
+          {
+            no: 14, week: "Hafta 4",
+            text: "Yeni düzeltici faaliyetin işe yaradığı en uygun hangi yolla doğrulanır?",
+            options: {
+              A: "Bilgi İşlem Müdürü'nün \"artık hiçbir ayrılmış personelin hesabı açık kalmıyor\" şeklindeki yazısıyla.",
+              B: "Birkaç ay sonra, ayrılış listesi ile hesap kayıtlarının yeni bir örneklemde karşılaştırılmasıyla.",
+              C: "Personel Birimi çalışanlarının katıldığı bilgilendirme toplantısının imzalı katılım listesiyle.",
+              D: "Prosedürün yeni bir tarih ve revizyon numarasıyla yeniden yayımlanmış olmasıyla."
+            },
+            answer: "B",
+            rationale: "Etkinlik doğrulaması, faaliyetin işe yaradığının sonradan ölçülerek gösterilmesidir; faaliyeti yapandan başka biri yapar.",
+            trap: "A, C ve D: Beyan, katılım listesi ve revizyon numarası etkinliği kanıtlamaz."
+          },
+          {
+            no: 15, week: "Hafta 4",
+            text: "Bilgi İşlem Müdürü'nün denetimle ilgili önerisi için hangisi doğrudur?",
+            options: {
+              A: "Uygun değildir; kişi ve birim kendi işlettiği süreci denetleyemez. Denetçi süreçten bağımsız olmalıdır.",
+              B: "Uygundur; bir süreci en iyi, o süreci her gün işleten birim denetler ve bulduğu eksikleri de en hızlı yine o giderir.",
+              C: "Uygundur; iç denetimi kimin yapacağı konusunda standartta herhangi bir koşul bulunmamaktadır.",
+              D: "Uygun değildir; iç denetimi kurum çalışanları yapamaz, yalnızca belgelendirme kuruluşu yapabilir."
+            },
+            answer: "A",
+            rationale: "İç denetçi tarafsız ve objektif olmalıdır: Kimse kendi işini denetlemez. Teknik bilgi gerekiyorsa bağımsız denetçiye uzman desteği verilir.",
+            trap: "B: Yetkinliği bağımsızlığın önüne koymak. C: Standart tarafsızlığı açıkça ister. D: İç denetim kurumun kendi denetimidir."
+          }
+        ]
+      },
+      {
+        id: 5,
+        title: "Okuma Parçası 5 – Bulut hizmeti, kesinti hedefleri ve bir test raporu (Soru 16–18)",
+        paragraphs: [
+          "Hastane, randevu hatırlatma mesajları için bir bulut hizmeti kullanmaktadır. Hizmet sağlayıcı; hastaların ad, telefon ve randevu bilgilerini Hastane'nin belirlediği amaçla ve Hastane adına işlemektedir.",
+          "Yönetim toplantısında iki konu görüşülmüştür. Birincisi: Acil servis sorumlu hekimi, \"Hasta kayıt sistemi en fazla 2 saat kapalı kalabilir; bir kesintide en fazla son 15 dakikanın kaydını kaybetmeyi göze alırız\" demektedir. Bilgi İşlem ise sistemin yedeğini gecede bir kez almaktadır.",
+          "İkincisi: Hastane'nin geçen yıl bir firmaya yaptırdığı \"sızma testi\"nin raporu, otomatik bir aracın ürettiği 530 satırlık bir listeden oluşmaktadır. Raporda testi kimin yaptığı ve hangi yöntemin izlendiği yazmamaktadır; açıkların gerçekten kullanılıp kullanılamadığı denenmemiştir."
+        ],
+        questions: [
+          {
+            no: 16, week: "Hafta 5",
+            text: "Randevu hatırlatma hizmetinde tarafların rolleri için hangisi doğrudur?",
+            options: {
+              A: "Veriler sağlayıcının sisteminde durduğu için veri sorumlusu sağlayıcıdır; Hastane'nin sorumluluğu kalmamıştır.",
+              B: "Her iki taraf da veri işleyendir; veri sorumlusu, bilgileri işlenen hastaların kendileridir.",
+              C: "Roller önemli değildir; bulut hizmetlerinde işlenen bilgiler kişisel veri mevzuatının dışında kalır.",
+              D: "Hastane veri sorumlusu, sağlayıcı veri işleyendir; Hastane'nin sorumluluğu sürer."
+            },
+            answer: "D",
+            rationale: "Verinin neden ve nasıl işleneceğine karar veren veri sorumlusudur; onun adına işleyen veri işleyendir. Veri sorumlusu, veri işleyenle birlikte sorumludur.",
+            trap: "A: Verinin nerede durduğu rolü belirlemez. C: Buluttaki kişisel veri de mevzuat kapsamındadır."
+          },
+          {
+            no: 17, week: "Hafta 5",
+            text: "Acil servis sorumlu hekiminin verdiği iki değer ve gecelik yedek birlikte değerlendirildiğinde hangisi doğrudur?",
+            options: {
+              A: "2 saat kurtarma noktası hedefi, 15 dakika kurtarma süresi hedefidir; gecelik alınan yedek bu iki hedefi de karşılar.",
+              B: "2 saat kurtarma süresi hedefi, 15 dakika kurtarma noktası hedefidir; gecelik yedek ikincisini karşılamaz.",
+              C: "İki değer de kurtarma süresi hedefidir; yedeğin ne sıklıkla alındığıyla bir ilgileri yoktur.",
+              D: "Bu değerleri hekim belirleyemez; hedefleri yedekleme altyapısına bakarak Bilgi İşlem belirler."
+            },
+            answer: "B",
+            rationale: "Kurtarma süresi hedefi (RTO): sistem en geç ne zaman çalışır olmalı (2 saat). Kurtarma noktası hedefi (RPO): en fazla ne kadar veri kaybı göze alınır (15 dakika). Gecelik yedek, bir güne yakın veri kaybı anlamına gelebilir.",
+            trap: "A: Kavramlar ters eşleştirilmiştir. D: Hedefi iş birimi belirler; Bilgi İşlem çözümü ve maliyetini önerir."
+          },
+          {
+            no: 18, week: "Hafta 5",
+            text: "\"Sızma testi\" raporu için en doğru değerlendirme hangisidir?",
+            options: {
+              A: "Kapsamlı bir sızma testidir; 530 bulgu, hiçbir açığın gözden kaçmadığını gösterir.",
+              B: "Sızma testidir; raporun kapağında bu ad yazdığı için denetimde bu şekilde kabul edilir.",
+              C: "Değersizdir; otomatik araçların ürettiği bulgular hiçbir koşulda dikkate alınmaz.",
+              D: "Gerçekte bir zafiyet taramasıdır; saldırganın nereye kadar gidebileceğini göstermez."
+            },
+            answer: "D",
+            rationale: "Tarama bilinen açıkları listeler; sızma testi bir uzmanın açıkları kullanarak nereye kadar gidebildiğini kanıtlar. Yöntemi ve ekibi belli olmayan araç çıktısı sızma testi değildir.",
+            trap: "A: Bulgu sayısı kalite ölçüsü değildir. B: Kapak adı içeriği değiştirmez. C: Tarama yararlıdır; yalnızca sızma testi değildir."
+          }
+        ]
+      },
+      {
+        id: 6,
+        title: "Okuma Parçası 6 – Bir hafta sonu olayı (Soru 19–20)",
+        paragraphs: [
+          "Cumartesi 23:10'da radyoloji birimindeki bir bilgisayarda dosyaların açılmadığı ve ekranda bir fidye notu bulunduğu görülür. Nöbetçi teknisyenin önerisi şudur: \"Bilgisayarı kapatıp sıfırdan kuralım; sabaha kadar biter, kimse de fark etmez.\"",
+          "Pazar 09:00'da Bilgi İşlem, aynı bilgisayardan yaklaşık 4.000 hastaya ait görüntü raporlarının kurum dışındaki bir adrese gönderildiğini tespit eder ve durumu Başhekim'e bildirir.",
+          "Pazartesi günü Hastane'nin avukatı şunu söyler: \"Kişisel Verileri Koruma Kurulu'na bildirim için önce saldırganın kim olduğunu ve etkilenen hastaların tam listesini kesinleştirelim. 72 saatlik süre ondan sonra başlar.\""
+        ],
+        questions: [
+          {
+            no: 19, week: "Hafta 6",
+            text: "Nöbetçi teknisyenin önerisi için en doğru değerlendirme hangisidir?",
+            options: {
+              A: "Doğrudur; bilgisayar yeniden kurulduğunda zararlı yazılım da silinir ve olay büyümeden kapanmış olur.",
+              B: "Doğrudur; ancak yeniden kurmadan önce dosyaların bir kopyası teknisyenin kendi taşınabilir belleğine alınmalıdır.",
+              C: "Yanlıştır; bilgisayar kapatılmadan ağdan ayrılmalı, durum bildirilmeli; kopyası alınmadan yeniden kurulmamalıdır.",
+              D: "Yanlıştır; bilgisayara hiç dokunulmamalı, ağa bağlı bırakılarak pazartesi sabahı beklenmelidir."
+            },
+            answer: "C",
+            rationale: "Doğru sıra: sınırla (ağdan ayır) → bildir → delili koru (birebir kopya, özet değer) → temiz ortama kur. Kapatmak bellekteki izi, yeniden kurmak diskteki delili yok eder.",
+            trap: "A: \"Temizlemeden önce koru\" kuralının tersi; üstelik olayı gizler. B: Kişisel belleğe kopya hem delili bozar hem zararlıyı taşıyabilir. D: Ağda bırakmak yayılıma izin verir."
+          },
+          {
+            no: 20, week: "Hafta 6",
+            text: "Avukatın görüşü için hangisi doğrudur?",
+            options: {
+              A: "Yanlıştır; süre ihlalin öğrenildiği anda (Pazar 09:00) başlamıştır. Bilinenlerle bildirilir, eksikler sonra tamamlanır.",
+              B: "Doğrudur; kesinleşmemiş bilgiyle yapılan bildirim Kurul'u yanıltacağı için süre inceleme bitince başlar.",
+              C: "Yanlıştır; süre fidye notunun görüldüğü Cumartesi 23:10'da başlamış ve hafta sonu nedeniyle durmuştur.",
+              D: "Doğrudur; ancak incelemenin en geç bir ay içinde tamamlanması ve ardından bildirim yapılması gerekir."
+            },
+            answer: "A",
+            rationale: "72 saat, veri sorumlusunun ihlali öğrendiği andan başlar; \"kesinleştiği\" andan değil. Bilgiler aşamalı verilebilir. Burada kişisel verinin dışarı çıktığı Pazar 09:00'da öğrenilmiştir.",
+            trap: "B ve D: \"Kesinleşince bildiririz\" bir plan değil, gecikmenin gerekçesidir. C: Hafta sonu süreyi durdurmaz."
+          }
+        ]
+      }
+    ];
+
+    const state = {
+      answers: {},
+      secondsLeft: 40 * 60,
+      timerId: null
+    };
+
+    const examRoot = document.getElementById("examRoot");
+    const scoreEl = document.getElementById("score");
+    const progressEl = document.getElementById("progress");
+    const timerEl = document.getElementById("timer");
+    const summaryTextEl = document.getElementById("summaryText");
+    const themeToggleBtn = document.getElementById("themeToggle");
+    const resetBtn = document.getElementById("resetBtn");
+
+    function renderExam() {
+      examRoot.innerHTML = "";
+      passages.forEach(p => {
+        const section = document.createElement("section");
+        section.className = "passage-section";
+
+        const pCard = document.createElement("aside");
+        pCard.className = "passage-card";
+        const h2 = document.createElement("h2");
+        h2.textContent = p.title;
+        pCard.appendChild(h2);
+        p.paragraphs.forEach(text => {
+          const para = document.createElement("p");
+          para.textContent = text;
+          pCard.appendChild(para);
+        });
+
+        const qCol = document.createElement("div");
+        qCol.className = "questions-col";
+
+        p.questions.forEach(q => {
+          const qCard = document.createElement("div");
+          qCard.className = "question-card";
+          qCard.id = `q-${q.no}`;
+
+          const qHeader = document.createElement("div");
+          qHeader.className = "question-header";
+          qHeader.innerHTML = `<span class="q-number">Soru ${q.no}</span><span class="q-meta">${q.week}</span>`;
+          qCard.appendChild(qHeader);
+
+          const qText = document.createElement("p");
+          qText.className = "q-text";
+          qText.textContent = q.text;
+          qCard.appendChild(qText);
+
+          const optsDiv = document.createElement("div");
+          optsDiv.className = "options";
+          ["A", "B", "C", "D"].forEach(letter => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "option-btn";
+            btn.dataset.qno = q.no;
+            btn.dataset.letter = letter;
+            btn.innerHTML = `<span class="opt-letter">${letter}</span><span>${q.options[letter]}</span>`;
+            btn.addEventListener("click", () => handleAnswer(q, letter));
+            optsDiv.appendChild(btn);
+          });
+          qCard.appendChild(optsDiv);
+
+          const fb = document.createElement("div");
+          fb.className = "feedback";
+          fb.id = `fb-${q.no}`;
+          fb.innerHTML = `
+            <div class="rationale-box" id="rat-${q.no}"></div>
+            <div class="trap-box"><strong>Yanlış şıklardaki tuzak:</strong> ${q.trap}</div>
+          `;
+          qCard.appendChild(fb);
+
+          qCol.appendChild(qCard);
+        });
+
+        section.appendChild(pCard);
+        section.appendChild(qCol);
+        examRoot.appendChild(section);
+      });
+    }
+
+    function handleAnswer(q, chosen) {
+      if (state.answers[q.no]) return;
+      state.answers[q.no] = chosen;
+      const isCorrect = chosen === q.answer;
+
+      const card = document.getElementById(`q-${q.no}`);
+      const buttons = card.querySelectorAll(".option-btn");
+      buttons.forEach(btn => {
+        btn.disabled = true;
+        const l = btn.dataset.letter;
+        if (l === q.answer) btn.classList.add("correct");
+        else if (l === chosen && !isCorrect) btn.classList.add("wrong");
+      });
+
+      const rat = document.getElementById(`rat-${q.no}`);
+      rat.className = "rationale-box" + (isCorrect ? "" : " is-wrong");
+      rat.innerHTML = `<strong>${isCorrect ? "Doğru!" : "Yanlış (Doğru yanıt: " + q.answer + ")."}</strong> ${q.rationale}`;
+      document.getElementById(`fb-${q.no}`).classList.add("show");
+
+      updateStats();
+    }
+
+    function updateStats() {
+      let correct = 0;
+      let answered = 0;
+      passages.forEach(p => {
+        p.questions.forEach(q => {
+          if (state.answers[q.no]) {
+            answered++;
+            if (state.answers[q.no] === q.answer) correct++;
+          }
+        });
+      });
+      const points = correct * 5;
+      scoreEl.textContent = `Puan: ${points} / 100`;
+      progressEl.textContent = `Cevaplanan: ${answered} / 20`;
+
+      if (answered === 20) {
+        let msg = `Sınavı tamamladınız. Toplam puanınız: ${points} / 100 (${correct} doğru, ${20 - correct} yanlış). `;
+        if (points >= 80) msg += "Hazırsınız!";
+        else if (points >= 60) msg += "Yanlış yaptığınız soruların haftasını tekrar edin.";
+        else msg += "Haftaların Kavram Kartlarına dönerek tekrar çalışın.";
+        summaryTextEl.textContent = msg;
+      } else {
+        summaryTextEl.textContent = `Şu ana kadar ${answered} / 20 soru yanıtlandı (${points} puan). Her doğru yanıt 5 puandır; yanlış yanıt doğruyu götürmez.`;
+      }
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `Süre: ${m}:${s}`;
+    }
+
+    function startTimer() {
+      if (state.timerId) clearInterval(state.timerId);
+      timerEl.textContent = formatTime(state.secondsLeft);
+      state.timerId = setInterval(() => {
+        if (state.secondsLeft > 0) {
+          state.secondsLeft--;
+          timerEl.textContent = formatTime(state.secondsLeft);
+        } else {
+          clearInterval(state.timerId);
+          timerEl.textContent = "Süre doldu!";
+        }
+      }, 1000);
+    }
+
+    themeToggleBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      themeToggleBtn.textContent = document.body.classList.contains("dark") ? "Açık Tema" : "Koyu Tema";
+    });
+
+    resetBtn.addEventListener("click", () => {
+      state.answers = {};
+      state.secondsLeft = 40 * 60;
+      renderExam();
+      updateStats();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    renderExam();
+    updateStats();
+    startTimer();
+  </script>
+</body>
+</html>

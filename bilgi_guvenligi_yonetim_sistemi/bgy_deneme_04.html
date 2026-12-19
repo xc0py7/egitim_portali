@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deneme Sınavı 04 — MSÜ BGYS Sertifika Programı</title>
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --surface-alt: #f1f5f9;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --border: #cbd5e1;
+            --primary: #1e40af;
+            --primary-hover: #1d4ed8;
+            --primary-light: #eff6ff;
+            --success: #15803d;
+            --success-bg: #dcfce7;
+            --success-border: #86efac;
+            --danger: #b91c1c;
+            --danger-bg: #fee2e2;
+            --danger-border: #fca5a5;
+            --warning: #b45309;
+            --warning-bg: #fef3c7;
+            --warning-border: #fcd34d;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        [data-theme="dark"] {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-alt: #0f172a;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --primary: #60a5fa;
+            --primary-hover: #93c5fd;
+            --primary-light: #1e3a8a33;
+            --success: #4ade80;
+            --success-bg: #14532d66;
+            --success-border: #166534;
+            --danger: #f87171;
+            --danger-bg: #7f1d1d66;
+            --danger-border: #991b1b;
+            --warning: #fbbf24;
+            --warning-bg: #78350f66;
+            --warning-border: #92400e;
+            --shadow: 0 1px 3px rgba(0,0,0,0.3);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 20px;
+            box-shadow: var(--shadow);
+        }
+        .header-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .brand h1 { font-size: 1.15rem; font-weight: 700; color: var(--primary); }
+        .brand p { font-size: 0.8rem; color: var(--text-muted); }
+        .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .badge {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+        }
+        button {
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        button:hover { border-color: var(--primary); color: var(--primary); }
+        button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+        button.primary:hover { opacity: 0.9; color: #fff; }
+        .container { max-width: 1100px; margin: 20px auto; padding: 0 16px; }
+        .glossary-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow);
+        }
+        .glossary-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 8px 16px;
+            margin-top: 12px;
+            font-size: 0.85rem;
+        }
+        .glossary-grid.hidden { display: none; }
+        .nav-dots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 18px;
+            background: var(--surface);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+        .dot {
+            width: 34px;
+            height: 34px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--surface-alt);
+            color: var(--text);
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+        }
+        .dot.active { border: 2px solid var(--primary); color: var(--primary); }
+        .dot.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+        .dot.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+        .layout.has-passage {
+            grid-template-columns: 1fr 1.15fr;
+        }
+        @media (max-width: 860px) {
+            .layout.has-passage { grid-template-columns: 1fr; }
+        }
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+        .passage-card {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            position: sticky;
+            top: 84px;
+            align-self: start;
+        }
+        .passage-card h3 { font-size: 0.95rem; color: var(--primary); margin-bottom: 10px; }
+        .passage-card p, .passage-card ul, .passage-card ol { font-size: 0.9rem; margin-bottom: 10px; }
+        .passage-card ul, .passage-card ol { padding-left: 20px; }
+        .passage-card table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.82rem; background: var(--surface); }
+        .passage-card th, .passage-card td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
+        .passage-card th { background: var(--surface-alt); }
+        .q-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .q-tag {
+            background: var(--surface-alt);
+            border: 1px solid var(--border);
+            padding: 2px 10px;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+        .q-text { font-size: 1.05rem; font-weight: 600; margin-bottom: 16px; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .opt-btn {
+            text-align: left;
+            padding: 12px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            font-weight: 400;
+            font-size: 0.95rem;
+            line-height: 1.45;
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+        }
+        .opt-btn .opt-key { font-weight: 700; min-width: 22px; color: var(--primary); }
+        .opt-btn.selected-correct { background: var(--success-bg); border-color: var(--success); color: var(--text); }
+        .opt-btn.selected-wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--text); }
+        .opt-btn.reveal-correct { background: var(--success-bg); border-color: var(--success); color: var(--text); }
+        .opt-btn:disabled { cursor: default; opacity: 1; }
+        .feedback {
+            margin-top: 16px;
+            padding: 14px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            border: 1px solid var(--border);
+        }
+        .feedback.correct { background: var(--success-bg); border-color: var(--success-border); }
+        .feedback.wrong { background: var(--danger-bg); border-color: var(--danger-border); }
+        .feedback .fb-title { font-weight: 700; margin-bottom: 6px; }
+        .trap-box {
+            margin-top: 10px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            background: var(--warning-bg);
+            border: 1px solid var(--warning-border);
+            font-size: 0.86rem;
+        }
+        .nav-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 18px;
+            gap: 10px;
+        }
+        .summary-card {
+            margin-top: 20px;
+            text-align: center;
+        }
+        .summary-score { font-size: 2rem; font-weight: 800; color: var(--primary); margin: 8px 0; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <h1>Deneme Sınavı 04</h1>
+                <p>Bilgi Güvenliği Yönetimi Sertifika Programı — Çoktan Seçmeli</p>
+            </div>
+            <div class="controls">
+                <span class="badge" id="timer">⏱ 40:00</span>
+                <span class="badge" id="score-badge">Puan: 0 / 100</span>
+                <button id="theme-toggle" title="Tema Değiştir">🌙 Koyu Tema</button>
+                <button id="reset-btn">↺ Sıfırla</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="glossary-box">
+            <div class="glossary-header" id="glossary-toggle">
+                <span>📖 Kısaltmalar Sözlüğü</span>
+                <span id="glossary-arrow">▼ Göster</span>
+            </div>
+            <div class="glossary-grid hidden" id="glossary-content"></div>
+        </div>
+
+        <div class="nav-dots" id="nav-dots"></div>
+
+        <div class="layout" id="main-layout">
+            <div class="card passage-card hidden" id="passage-panel"></div>
+            <div class="card" id="question-panel"></div>
+        </div>
+
+        <div class="card summary-card hidden" id="summary-panel"></div>
+    </div>
+
+    <script>
+        const EXAM = {"title": "Deneme Sınavı 04", "subtitle": "Bilgi Güvenliği Yönetimi Sertifika Programı — Çoktan Seçmeli", "duration_min": 40, "abbreviations": {"BT": "Bilgi Teknolojileri", "İK": "İnsan Kaynakları", "Ar-Ge": "Araştırma-Geliştirme", "CISO": "Bilgi Güvenliği Yöneticisi", "BGYS": "Bilgi Güvenliği Yönetim Sistemi", "DÖF": "Düzeltici ve Önleyici Faaliyet", "PLM": "Ürün Yaşam Döngüsü Yönetimi Sistemi", "VPN": "Uzaktan Erişim (Sanal Özel Ağ)"}, "passages": {"1": {"title": "Okuma Parçası 1 — Bir duyuru ve BT'nin yanıtı (Soru 5–7)", "html": "\n            <p><strong>Siber Güvenlik Başkanlığı duyurusu (özet):</strong> \"Uzaktan erişim için yaygın kullanılan bir VPN cihazının yazılımında ciddi bir güvenlik açığı bulunmuştur. Açığın kötüye kullanıldığına ilişkin işaretler gözlenmektedir. Üretici, yamayı üç hafta sonra yayımlayacağını açıklamıştır.\"</p>\n            <p><strong>BT Müdürlüğü'nün iç yazısı:</strong> \"Bu cihazı biz de kullanıyoruz; bazı alt yükleniciler de bu VPN üzerinden kaynak kod deposuna bağlanıyor. Ancak biz bu tür saldırganların hedefi değiliz. Yama çıkınca uygularız; o zamana kadar yapılacak bir şey yok. Duyuruyu dosyaya kaldırdık.\"</p>\n            "}, "2": {"title": "Okuma Parçası 2 — Bir DÖF formundan alıntı (Soru 13–14)", "html": "\n            <p><strong>DÖF Formu (özet)</strong></p>\n            <ul>\n                <li><strong>Bulgu:</strong> Ar-Ge katında, gün sonunda masalarda teknik çizim çıktılarının açıkta bırakıldığı üç ayrı gözlem turunda görülmüştür.</li>\n                <li><strong>Kök neden:</strong> \"Mühendis Mehmet Bey dikkatsizdir; çıktılarını toplamayı unutmaktadır.\"</li>\n                <li><strong>Faaliyet:</strong> \"Mehmet Bey uyarılmıştır.\"</li>\n                <li><strong>Etkinlik doğrulaması:</strong> \"Faaliyeti yürüten Ar-Ge kat sorumlusu: 'Sorun giderilmiştir.' (imza)\"</li>\n            </ul>\n            "}, "3": {"title": "Okuma Parçası 3 — Sızma testi teklifi üzerine yazışma (Soru 16–17)", "html": "\n            <p><strong>Test firmasının teklif yazısından:</strong> \"Testi daha gerçekçi kılmak için bordro hizmetini aldığınız Bordrom'un sistemlerini de deneyelim. Onlara haber vermeye gerek yok.\"</p>\n            <p><strong>BT Müdürü'nün yanıtı:</strong> \"Uygundur. Yazılı bir izin belgesiyle uğraşmayalım; ben telefonda onay verdim, yeter. Kuralları da test sırasında konuşuruz.\"</p>\n            "}, "4": {"title": "Okuma Parçası 4 — Kriz günlüğünden üç satır (Soru 19–20)", "html": "\n            <ul>\n                <li><strong>T+06 saat</strong> — Saldırgan, Demirkale'ye ait olduğunu öne sürdüğü bir teknik çizimin ekran görüntüsünü sosyal medyada yayımlar. Çizimin gerçek olup olmadığı incelenmektedir.</li>\n                <li><strong>T+07 saat</strong> — Bir gazeteci Kurumsal İletişim'i arar: \"Savunma projelerinize ait veriler sızdırıldı mı?\"</li>\n                <li><strong>T+07 saat</strong> — BT'den not: \"VPN kayıtları 90 gün sonra otomatik siliniyor. Saldırının başladığını düşündüğümüz güne ait kayıtların silinmesine 12 gün kaldı.\"</li>\n            </ul>\n            "}}, "questions": [{"no": 1, "passage": null, "week": "Hafta 1: Roller ve varlık yönetimi", "text": "Envanter taslağında yalnızca sunucular, bilgisayarlar ve yazılımlar listelenmiştir. DKŞ-40'ın kripto modülünü ayrıntısıyla bilen yalnızca iki kıdemli mühendis vardır; ikisi de ayrılırsa ürün geliştirme durur. Bu durum envantere nasıl yansıtılmalıdır?", "options": {"A": "Yansıtılmaz; varlık envanteri yalnızca donanım ve yazılımları içeren teknik bir listedir.", "B": "Yansıtılmaz; çalışanlarla ilgili konular yalnızca İK'nın kayıtlarında tutulur.", "C": "Bu mühendislerin dizüstü bilgisayarları \"çok yüksek\" olarak işaretlenir; bu yeterlidir.", "D": "Kilit personel \"insan\" türünde varlık olarak yazılır; sahibi ve kritikliği belirlenir."}, "answer": "D", "reason": "Bilgi varlığı, kurum için değeri olan her şeydir: bilgi, yazılım, donanım, hizmet, insan, tesis, itibar. Kilit bilgiye sahip uzmanlar da varlıktır.", "trap": "A: Envanteri \"BT donanım ve yazılım listesi\"ne indirgemek. C: Kritik olan cihaz değil, kişinin bilgisidir."}, {"no": 2, "passage": null, "week": "Hafta 1: Roller ve varlık yönetimi", "text": "Demirkale'nin sınıflandırma prosedürü dört seviye tanımlamaktadır. Ancak Ar-Ge'den alınan 20 çizimlik örneklemde hiçbir çizimin üzerinde sınıfını gösteren bir işaret yoktur. Eksik olan nedir?", "options": {"A": "Sınıflandırma; kurumda seviyeler hiç tanımlanmamıştır.", "B": "Etiketleme; sınıf belgenin üzerinde görünür değildir.", "C": "Yedekleme; çizimlerin ikinci bir kopyası alınmamıştır.", "D": "Görevler ayrılığı; çizimi hazırlayan ile onaylayan aynıdır."}, "answer": "B", "reason": "Sınıflandırma seviye vermektir; etiketleme bu sınıfın belge, dosya ve ortam üzerinde görünür olmasıdır. Etiket yoksa kimse belgenin nasıl korunacağını bilemez.", "trap": "A: Seviyeler tanımlıdır; eksik olan uygulamadır. C ve D: Durumla ilgisiz kontroller."}, {"no": 3, "passage": null, "week": "Hafta 1: Roller ve varlık yönetimi", "text": "Ar-Ge katındaki ortak yazıcıda, DKT-300'e ait bir teknik çizim çıktısı iki gün boyunca sahipsiz kalmıştır. BT Müdürü: \"Sistemlere girilmedi, bir saldırı da yok; bu bizim konumuz değil.\" Hangisi doğrudur?", "options": {"A": "Haklıdır; bilgi güvenliği yalnızca dijital ortamdaki bilgilerle ve bilgisayar sistemleriyle ilgilenir.", "B": "Haklıdır; kâğıt belgeler yalnızca Güvenlik Müdürlüğü'nün konusudur ve BGYS'nin kapsamına girmez.", "C": "Haksızdır; siber bir olay olmasa da bilgi güvenliği olayıdır. Bilgi güvenliği kâğıt dahil her biçimdeki bilgiyi kapsar.", "D": "Haksızdır; çünkü yazıcılar ağa bağlı cihazlardır ve yazıcıda yaşanan her aksaklık bir siber saldırı sayılır."}, "answer": "C", "reason": "Bilgi güvenliği her biçimdeki bilgiyi kapsar: kâğıt, konuşma, insan hafızası, dijital. Masada ya da yazıcıda unutulan çıktı siber olay değildir; ama bilgi güvenliği olayıdır.", "trap": "A ve B: Bilgi güvenliğini BT güvenliğine indirgemek. D: Olayı yanlış nedenle doğru sınıfa sokmak."}, {"no": 4, "passage": null, "week": "Hafta 2: BGYS kurulumu ve risk yönetimi", "text": "Kurumsal sosyal medya hesabının ele geçirilip Demirkale adına sahte paylaşım yapılması riski değerlendirilmektedir. Bu riskin sahibi kim olmalıdır?", "options": {"A": "Kurumsal İletişim yöneticisi", "B": "BT Müdürü", "C": "CISO", "D": "Sosyal medya platformunu işleten şirket"}, "answer": "A", "reason": "Risk sahibi, riskin etkilediği iş sürecinin yöneticisidir: sosyal medya hesabı için Kurumsal İletişim.", "trap": "B ve C: BT uygular, CISO süreci yürütür ve önerir; ikisi de riskin sahibi değildir. D: Risk dışarıya bırakılamaz."}, {"no": 5, "passage": "1", "week": "Hafta 2: BGYS kurulumu ve risk yönetimi", "text": "Bu duyuru BGYS içinde nasıl ele alınmalıdır?", "options": {"A": "Dosyaya kaldırılması yeterlidir; duyurular yalnızca bilgi amaçlıdır ve bir karar gerektirmez.", "B": "Risk değerlendirmesine girdi olur: kimin değerlendirdiği ve hangi kararın alındığı kayda geçer.", "C": "Yalnızca BT bilgi edinir; konu teknik olduğu için CISO'nun ve iş birimlerinin haberdar olması gerekmez.", "D": "Dikkate alınması gerekmez; Başkanlık duyuruları yalnızca kamu kurumlarını ilgilendirir."}, "answer": "B", "reason": "Tehdit istihbaratı: duyuruyu almak yetmez; kuruma ne anlama geldiği değerlendirilir ve sonuç risk kaydına işlenir.", "trap": "A: \"Duyuruyu gördük\" kanıt değildir; değerlendirildiğinin kaydı kanıttır. D: Tehdit bilgisi, kimi bağladığından bağımsız olarak riskin girdisidir."}, {"no": 6, "passage": "1", "week": "Hafta 2: BGYS kurulumu ve risk yönetimi", "text": "BT'nin \"biz bu tür saldırganların hedefi değiliz\" gerekçesi için hangisi doğrudur?", "options": {"A": "Doğrudur; savunma sanayii şirketleri saldırganların ilgisini nadiren çeker.", "B": "Doğrudur; açık kullanılsa bile etkilenen yalnızca VPN cihazı olur, başka bir varlık etkilenmez.", "C": "Yanılgıdır; asıl soru, kullandığımız teknolojinin ve bağlantıların bizi hangi saldırıların yoluna koyduğudur.", "D": "Yanılgıdır; çünkü her kurum, aldığı önlemlerden bağımsız olarak her gün mutlaka ele geçirilmektedir."}, "answer": "C", "reason": "NotPetya'nın dersi: Saldırının hedefi olmayan şirketler de durdu (kolateral hasar). Soru \"bize saldırırlar mı?\" değil, \"hangi saldırıların yolundayız?\" sorusudur.", "trap": "B: VPN, kaynak kod deposuna ve iç ağa açılan kapıdır. D: Abartılı genelleme; risk yönetimi kadercilik değildir."}, {"no": 7, "passage": "1", "week": "Hafta 2: BGYS kurulumu ve risk yönetimi", "text": "Yama çıkana kadar geçecek üç hafta için en doğru karar hangisidir?", "options": {"A": "Geçici önlemler alınır (ör. alt yüklenici erişimini kısıtlamak); kalan riski risk sahibi süreli ve yazılı kabul eder.", "B": "Hiçbir şey yapılmaz; üç hafta kısa bir süredir ve yama gelmeden alınacak her önlem boşa harcanmış emektir.", "C": "VPN cihazı derhal sökülür ve uzaktan çalışma, yama çıktıktan sonra da geçerli olmak üzere kalıcı olarak yasaklanır.", "D": "Risk üreticiye aittir; açık üreticinin yazılımında olduğu için Demirkale'nin kendi risk kaydına yazılmasına gerek yoktur."}, "answer": "A", "reason": "Azaltma yalnızca yama değildir: geçici önlemler (erişimi kısıtlamak, izlemeyi artırmak, MFA) alınır; kalan risk, sahibince süreli ve kayıtlı kabul edilir.", "trap": "B: \"Hiçbir şey yapmamak\" strateji değildir. C: Ölçüsüz tepki. D: Üreticinin açığı, Demirkale'nin riskidir."}, {"no": 8, "passage": null, "week": "Hafta 3: Ek A: insan, tedarikçi, fiziksel, erişim", "text": "Bir BT sistem uzmanı, PLM'de kendisi için erişim talebi oluşturmuş, talebi yine kendisi onaylamış ve yetkiyi kendisi tanımlamıştır. Hangi ilke çiğnenmiştir?", "options": {"A": "Temiz masa ve temiz ekran", "B": "Güvenli imha", "C": "Varlıkların iadesi", "D": "Görevler ayrılığı"}, "answer": "D", "reason": "Erişim hakkının talep edilmesi, onaylanması ve uygulanması ayrılması gereken görevlerdir. Ayrıca erişime BT değil, varlık sahibi karar verir.", "trap": "Diğer şıklar durumla ilgisiz kontrollerdir."}, {"no": 9, "passage": null, "week": "Hafta 3: Ek A: insan, tedarikçi, fiziksel, erişim", "text": "PLM'deki tasarım klasörlerine kimlerin erişmeye devam etmesi gerektiğini düzenli aralıklarla gözden geçirip onaylamak kimin işidir?", "options": {"A": "BT Müdürlüğü'nün; hesapları açan ve kapatan birim olduğu için karar da ona aittir.", "B": "İK Direktörlüğü'nün; çalışanların görev tanımlarını en iyi bilen birim odur.", "C": "Varlık sahibi olan Ar-Ge Direktörlüğü'nün; BT listeyi hazırlar ve kararı uygular.", "D": "Her kullanıcının kendisinin; kişi kendi yetkisine ihtiyaç duyup duymadığını bildirir."}, "answer": "C", "reason": "\"Bu kişiler hâlâ erişmeli mi?\" sorusunu varlık sahibi yanıtlar. Kapıyı BT kilitler; kimin girmesi gerektiğine varlık sahibi karar verir.", "trap": "A: Koruyucu karar vermez, uygular. D: Kişinin kendi yetkisini onaylaması görevler ayrılığına da aykırıdır."}, {"no": 10, "passage": null, "week": "Hafta 3: Ek A: insan, tedarikçi, fiziksel, erişim", "text": "Bir mühendis, bir teknik çizimi yanlış e-posta adresine gönderdiğini beş dakika sonra fark edip hemen bildirmiştir. Kurumun bu bildirime yaklaşımı ne olmalıdır?", "options": {"A": "Mühendis, diğer çalışanlara örnek olması için hemen cezalandırılmalıdır.", "B": "Bildirim kayda alınmamalıdır; küçük hatalar için kayıt tutmak gereksizdir.", "C": "Mühendisin kurum dışına e-posta gönderme yetkisi bir daha verilmemek üzere kalıcı olarak kaldırılmalıdır.", "D": "Bildirim için teşekkür edilir ve olay incelenir; disiplin süreci dürüst hata için değildir."}, "answer": "D", "reason": "Hatasını hemen bildiren çalışan olayın küçük kalmasını sağlar. Ceza korkusu varsa çalışan saklar ve olay büyür. Disiplin süreci kasıt ve ağır ihmal içindir.", "trap": "A ve C: Bildirimi cezalandırmak, bir sonraki bildirimi engeller. B: Her olay raporlanır ve kayda geçer."}, {"no": 11, "passage": null, "week": "Hafta 3: Ek A: insan, tedarikçi, fiziksel, erişim", "text": "Kalkan Tesis Hizmetleri, Polatlı sahasının gece temizliğini Demirkale'ye haber vermeden başka bir küçük firmaya devretmiştir. Bu firmanın personeli sahaya Kalkan'a verilmiş kartlarla girmektedir. En doğru değerlendirme hangisidir?", "options": {"A": "Sorun yoktur; Demirkale'nin sözleşmesi Kalkan iledir ve Kalkan'ın kiminle çalıştığı kendi iç işidir.", "B": "Bu firma \"4. taraf\"tır; devir Demirkale'nin önceden onayına bağlanmalı, yükümlülükler ona da aktarılmalıdır.", "C": "Sorun yoktur; temizlik hizmeti bilgiye erişim içermediği için bilgi güvenliği yönetiminin konusu olarak görülmez.", "D": "Sorun yalnızca kartlardadır; yeni firmanın personeline de ayrı kart basılırsa başka bir önlem gerekmez."}, "answer": "B", "reason": "Tedarikçinin tedarikçisi \"4. taraf\"tır. Sözleşmede yazmayan yükümlülük zincirin bir sonraki halkasına geçmez: önceden onay ve aynı yükümlülükler.", "trap": "A: Hizmeti dışarıya vermek sorumluluğu dışarıya vermez. C: Fiziksel erişim, bilgiye erişimin kapısıdır. D: Kart, kimin çalıştığını bilme sorununu çözmez."}, {"no": 12, "passage": null, "week": "Hafta 4: Denetim ve belgelendirme", "text": "Denetçi, olay bildirim prosedürünün yürürlükte olduğunu ve uygulandığını görmüştür; kayıtlar tamdır. Ancak dış irtibat listesinin güncel tutulmasının tek bir kişinin takibine bağlı olduğunu, bunun ileride aksamaya yol açabileceğini not etmiştir. Bu not nasıl sınıflandırılır?", "options": {"A": "Gözlem - bir şart ihlal edilmemiştir; ileriye dönük bir risk ve iyileştirme fırsatı vardır.", "B": "Minör - tekil bir sapma vardır; prosedürün bir maddesi fiilen uygulanmamaktadır.", "C": "Majör - olay bildirimi kritik bir süreç olduğu için bu süreçteki her not kendiliğinden majör sayılır.", "D": "Sınıflandırılamaz - denetçiler yalnızca uygunsuzluk yazabilir, başka bir not düşemez."}, "answer": "A", "reason": "Şart karşılanıyor; henüz bir sapma yok. İleride sorun doğurabilecek durum gözlemdir (\"lastikler yakında değişmeli\").", "trap": "B ve C: Ortada karşılanmayan bir şart yoktur. Sınıfı sürecin önemi değil, sapmanın niteliği belirler."}, {"no": 13, "passage": "2", "week": "Hafta 4: Denetim ve belgelendirme", "text": "Formdaki \"kök neden\" satırı için hangisi doğrudur?", "options": {"A": "Yetersizdir; kişiye işaret eden kök neden dibe inmemiştir. Çıktıların nereye kilitleneceği ve gün sonu kontrolü sorulmalıdır.", "B": "Yeterlidir; sorunun kimden kaynaklandığı açıkça yazılmıştır ve bu kişi uyarılarak sorun çözülmüştür.", "C": "Yetersizdir; satıra Mehmet Bey'in yöneticisinin ve birlikte çalıştığı diğer mühendislerin adları da eklenmelidir.", "D": "Yeterlidir; 5 Neden analizinde \"neden?\" sorusuna verilen ilk yanıt her zaman kök neden olarak kabul edilir."}, "answer": "A", "reason": "Kök neden bir kişiye işaret ediyorsa (\"Mehmet unuttu\") henüz dibe inilmemiştir. Kök neden süreçtedir: kilitli dolap var mı, gün sonu kontrolü tanımlı mı, kuralın sahibi kim?", "trap": "B ve C: Kişiyi suçlamak. D: 5 Neden, tam da ilk yanıtta durmamak için sorulur."}, {"no": 14, "passage": "2", "week": "Hafta 4: Denetim ve belgelendirme", "text": "Formdaki \"etkinlik doğrulaması\" satırı için hangisi doğrudur?", "options": {"A": "Yeterlidir; faaliyeti yürüten kişi, sorunun giderilip giderilmediğini en iyi bilecek olan kişidir.", "B": "Yeterlidir; imzalı bir ifade bulunduğu için denetimde kanıt olarak kabul edilir.", "C": "Yetersizdir; doğrulamayı başka biri, bir süre sonra yeni gözlem turlarıyla ölçerek yapmalıdır.", "D": "Yetersizdir; etkinlik doğrulamasını yalnızca belgelendirme kuruluşunun denetçisi yapabilir."}, "answer": "C", "reason": "Etkinlik doğrulaması faaliyetin işe yaradığının sonradan ölçülerek gösterilmesidir; faaliyeti yapandan başka biri yapar.", "trap": "A ve B: Beyan ve imza etkinliği kanıtlamaz. D: Doğrulama kurumun kendi işidir (ör. Kalite Müdürlüğü)."}, {"no": 15, "passage": null, "week": "Hafta 4: Denetim ve belgelendirme", "text": "Demirkale bir müşteri denetiminden bulgusuz çıkmıştır. Genel Müdür: \"Denetimden geçtik; demek ki güvendeyiz. Bu yıl bu konuda başka bir şey yapmamıza gerek yok.\" En doğru yanıt hangisidir?", "options": {"A": "Doğrudur; bulgusuz bir denetim, kurumun bütün sistemlerinin güvenli olduğunu kanıtlar.", "B": "Doğrudur; bulgusuz denetim sonucu bir yıl boyunca geçerli bir güvenlik güvencesi sayılır.", "C": "Yanlıştır; denetimler güvenilir değildir ve sonuçları yönetim kararlarında dikkate alınmamalıdır.", "D": "Yanlıştır; denetim belirli bir tarihteki, örnekleme dayalı bir tespittir. Sistemin her gün işlediğini iç izleme gösterir."}, "answer": "D", "reason": "Heartland'in dersi: Denetimden geçmek güvenli olmak değildir. Denetim belirli bir andaki örneklemdir; BGYS ise her gün işlemesi gereken bir sistemdir.", "trap": "A ve B: \"Denetimden geçtik, güvendeyiz\" yanlış rahatlığı. C: Denetim değerlidir; yalnızca neyi ölçtüğü doğru okunmalıdır."}, {"no": 16, "passage": "3", "week": "Hafta 5: Mevzuat, süreklilik ve güvence", "text": "Bordrom'un sistemlerinin de denenmesi önerisi için hangisi doğrudur?", "options": {"A": "Uygundur; o sistemlerde işlenen veriler Demirkale'ye ait olduğuna göre Demirkale dilediği testi yaptırabilir.", "B": "Uygun değildir; tedarikçinin sistemi izinsiz test edilemez. Bu güvence sözleşmeyle (bağımsız test raporu, denetim hakkı) istenir.", "C": "Uygundur; tedarikçiye önceden haber verilmezse test çok daha gerçekçi olur ve gerçek durumu gösterir.", "D": "Uygun değildir; çünkü bulut üzerinde çalışan hizmetlerin güvenlik testine tabi tutulması teknik açıdan hiçbir biçimde mümkün değildir."}, "answer": "B", "reason": "Kurum kendi sistemlerini doğrudan test ettirir; tedarikçinin sistemlerini test edemez, sözleşmeyle hak kazanır (yıllık bağımsız test, özet rapor, denetim hakkı). İzinsiz test yetkisiz erişim sayılabilir.", "trap": "A: Verinin sahibi olmak, başkasının sistemine girme yetkisi vermez. C: Gerçekçilik yetkinin yerini tutmaz."}, {"no": 17, "passage": "3", "week": "Hafta 5: Mevzuat, süreklilik ve güvence", "text": "BT Müdürü'nün yanıtı için hangisi doğrudur?", "options": {"A": "Yeterlidir; telefonda verilen sözlü onay, yazılı bir belgeyle aynı değeri taşır.", "B": "Yeterlidir; kurallar önceden yazılırsa test gerçekçiliğini yitirir.", "C": "Yetersizdir; test, yetkili kişinin imzaladığı yetki mektubu ve önceden yazılmış angajman kurallarıyla yapılır.", "D": "Yetersizdir; onayı Demirkale değil, test firmasının kendi genel müdürü vermelidir."}, "answer": "C", "reason": "İyi bir testin ayaklarından biri yetkidir: kim izin verdi, kurallar ne? Yetki mektubu ve angajman kuralları test başlamadan yazılır.", "trap": "A ve B: Sözlü onay ve kuralsız test, hem kurumu hem test ekibini korumasız bırakır."}, {"no": 18, "passage": null, "week": "Hafta 5: Mevzuat, süreklilik ve güvence", "text": "Demirkale bir güvenlik ürünü seçecektir. Bir yönetici: \"Bu ürün yerli; ayrıca sertifika ya da test raporu sormamıza gerek yok.\" Hangisi doğrudur?", "options": {"A": "Doğrudur; bir ürünün yerli olması, güvenli olduğunun tek başına yeterli kanıtıdır.", "B": "Yanlıştır; yerli ürün tedarik riskini azaltır ama güvenliği kanıtlamaz. Bağımsız değerlendirme yine sorulur.", "C": "Doğrudur; yerli üretilen ürünlerde güvenlik açığı çıkmadığı için ek belge istenmez.", "D": "Yanlıştır; yerli ürünler güvenlik açısından zayıf olduğu için hiçbir koşulda tercih edilmemelidir."}, "answer": "B", "reason": "Menşe tek başına güvence değildir: Yerli ürün de bağımsız değerlendirme, sürüm ve yapılandırma kontrolü ister. Zincir: iddia → kanıt → bağımsız doğrulama.", "trap": "A ve C: Menşei kanıt sanmak. D: Tersine bir önyargı; yerli ürün önceliği tedarik riskini azaltır."}, {"no": 19, "passage": "4", "week": "Hafta 6: Olay müdahalesi, hukuk ve delil", "text": "Gazeteciye verilecek en doğru yanıt hangisidir?", "options": {"A": "Yetkili tek sözcü onaylı metinle olayı doğrular; veri etkisinin incelendiğini ve sonraki bilgilendirmenin zamanını söyler.", "B": "\"Kurumumuzdan hiçbir veri sızmamıştır\" denir; inceleme bitmeden sızıntıyı kabul etmek kurumun itibarını zedeler.", "C": "\"Yorum yapmıyoruz\" denip görüşme sonlandırılır; yapılacak her açıklama sonradan kurumun aleyhine kullanılabilir.", "D": "Gazeteci, olayın teknik ayrıntılarını en iyi bilen BT Müdürü'ne bağlanır; ayrıntılı bir anlatım söylentileri en hızlı biçimde bitirir."}, "answer": "A", "reason": "Tek ağızdan iletişim ve bilinen / bilinmeyen ayrımı: doğrulanmış olgu, yapılanlar, henüz bilinmeyenler ve bir sonraki bilgilendirmenin zamanı.", "trap": "B: Bilinmeyeni kesin dille reddetmek sonradan çelişki doğurur. C: Boşluğu söylenti doldurur. D: Teknik ayrıntı saldırgana bilgi verir; sözcü tektir."}, {"no": 20, "passage": "4", "week": "Hafta 6: Olay müdahalesi, hukuk ve delil", "text": "BT'nin notu üzerine ne yapılmalıdır?", "options": {"A": "Hiçbir şey; saklama süreleri önceden belirlenmiştir ve bir olay nedeniyle değiştirilemez.", "B": "Kayıtların silinmesi öne alınmalıdır; kişisel veri içerdikleri için erken silinmeleri çok daha güvenlidir.", "C": "Bir BT uzmanı kayıtları kendi bilgisayarına kopyalamalıdır; başka bir işlem gerekmez.", "D": "Otomatik silme durdurulmalı (yasal saklama); kayıtlar özet değeriyle ve tutanakla güvenceye alınmalıdır."}, "answer": "D", "reason": "Logun ömrü delilin ömrüdür. Olay açılınca ilgili kayıtların imhası durdurulur (yasal saklama); kopya özet değeri alınarak ve tutanakla çıkarılır.", "trap": "A: Olay, saklama kararını yeniden vermeyi gerektirir. B: Delili yok etmek. C: Tutanaksız, özet değersiz kopya delil değerini zayıflatır."}]};
+        let currentIndex = 0;
+        let answers = {};
+        let secondsLeft = EXAM.duration_min * 60;
+        let timerInterval = null;
+
+        const themeToggle = document.getElementById('theme-toggle');
+        themeToggle.addEventListener('click', () => {
+            const html = document.documentElement;
+            const isDark = html.getAttribute('data-theme') === 'dark';
+            html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+            themeToggle.textContent = isDark ? '🌙 Koyu Tema' : '☀️ Açık Tema';
+        });
+
+        const glossaryContent = document.getElementById('glossary-content');
+        Object.entries(EXAM.abbreviations).forEach(([k, v]) => {
+            const div = document.createElement('div');
+            div.innerHTML = `<strong>${k}:</strong> ${v}`;
+            glossaryContent.appendChild(div);
+        });
+        document.getElementById('glossary-toggle').addEventListener('click', () => {
+            const hidden = glossaryContent.classList.toggle('hidden');
+            document.getElementById('glossary-arrow').textContent = hidden ? '▼ Göster' : '▲ Gizle';
+        });
+
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (secondsLeft > 0) {
+                    secondsLeft--;
+                    const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+                    const s = String(secondsLeft % 60).padStart(2, '0');
+                    document.getElementById('timer').textContent = `⏱ ${m}:${s}`;
+                } else {
+                    clearInterval(timerInterval);
+                    document.getElementById('timer').textContent = '⏱ Süre Doldu';
+                }
+            }, 1000);
+        }
+
+        function getScore() {
+            let correct = 0;
+            EXAM.questions.forEach(q => {
+                if (answers[q.no] === q.answer) correct++;
+            });
+            return { correct, points: correct * 5, answered: Object.keys(answers).length };
+        }
+
+        function renderDots() {
+            const dotsEl = document.getElementById('nav-dots');
+            dotsEl.innerHTML = '';
+            EXAM.questions.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'dot';
+                if (idx === currentIndex) btn.classList.add('active');
+                if (answers[q.no]) {
+                    btn.classList.add(answers[q.no] === q.answer ? 'correct' : 'wrong');
+                }
+                btn.textContent = q.no;
+                btn.addEventListener('click', () => {
+                    currentIndex = idx;
+                    render();
+                });
+                dotsEl.appendChild(btn);
+            });
+        }
+
+        function renderSummary() {
+            const { correct, points, answered } = getScore();
+            document.getElementById('score-badge').textContent = `Puan: ${points} / 100`;
+            const summary = document.getElementById('summary-panel');
+            if (answered === EXAM.questions.length) {
+                summary.classList.remove('hidden');
+                let msg = '';
+                if (points >= 80) msg = '80 ve üzeri: Sınav için hazırsınız.';
+                else if (points >= 60) msg = '60–75 arası: Yanlış yaptığınız soruların haftasını tekrar edin.';
+                else msg = '60’ın altı: Haftaların Kavram Kartlarına dönün.';
+                summary.innerHTML = `
+                    <h2>Sınav Tamamlandı</h2>
+                    <div class="summary-score">${points} / 100</div>
+                    <p>${correct} doğru, ${EXAM.questions.length - correct} yanlış — ${msg}</p>
+                `;
+            } else {
+                summary.classList.add('hidden');
+            }
+        }
+
+        function render() {
+            renderDots();
+            renderSummary();
+            const q = EXAM.questions[currentIndex];
+            const layout = document.getElementById('main-layout');
+            const passagePanel = document.getElementById('passage-panel');
+
+            if (q.passage && EXAM.passages[q.passage]) {
+                const p = EXAM.passages[q.passage];
+                passagePanel.innerHTML = `<h3>${p.title}</h3>${p.html}`;
+                passagePanel.classList.remove('hidden');
+                layout.classList.add('has-passage');
+            } else {
+                passagePanel.classList.add('hidden');
+                layout.classList.remove('has-passage');
+            }
+
+            const selected = answers[q.no];
+            const qPanel = document.getElementById('question-panel');
+            let optsHtml = '';
+            Object.entries(q.options).forEach(([key, val]) => {
+                let cls = 'opt-btn';
+                if (selected) {
+                    if (key === selected && key === q.answer) cls += ' selected-correct';
+                    else if (key === selected && key !== q.answer) cls += ' selected-wrong';
+                    else if (key === q.answer) cls += ' reveal-correct';
+                }
+                optsHtml += `<button class="${cls}" data-key="${key}" ${selected ? 'disabled' : ''}>
+                    <span class="opt-key">${key})</span>
+                    <span>${val}</span>
+                </button>`;
+            });
+
+            let fbHtml = '';
+            if (selected) {
+                const isCorrect = selected === q.answer;
+                fbHtml = `
+                    <div class="feedback ${isCorrect ? 'correct' : 'wrong'}">
+                        <div class="fb-title">${isCorrect ? '✅ Doğru Yanıt!' : `❌ Yanlış. Doğru yanıt: ${q.answer}`}</div>
+                        <div><strong>Gerekçe:</strong> ${q.reason}</div>
+                        <div class="trap-box"><strong>⚠️ Yanlış Şıklardaki Tuzak:</strong> ${q.trap}</div>
+                    </div>
+                `;
+            }
+
+            qPanel.innerHTML = `
+                <div class="q-meta">
+                    <span class="q-tag">Soru ${q.no} / ${EXAM.questions.length}</span>
+                    <span>${q.week}</span>
+                </div>
+                <div class="q-text">${q.text}</div>
+                <div class="options">${optsHtml}</div>
+                ${fbHtml}
+                <div class="nav-actions">
+                    <button id="prev-btn" ${currentIndex === 0 ? 'disabled' : ''}>← Önceki</button>
+                    <button id="next-btn" class="primary" ${currentIndex === EXAM.questions.length - 1 ? 'disabled' : ''}>Sonraki →</button>
+                </div>
+            `;
+
+            if (!selected) {
+                qPanel.querySelectorAll('.opt-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        answers[q.no] = btn.getAttribute('data-key');
+                        render();
+                    });
+                });
+            }
+
+            document.getElementById('prev-btn').addEventListener('click', () => {
+                if (currentIndex > 0) { currentIndex--; render(); }
+            });
+            document.getElementById('next-btn').addEventListener('click', () => {
+                if (currentIndex < EXAM.questions.length - 1) { currentIndex++; render(); }
+            });
+        }
+
+        document.getElementById('reset-btn').addEventListener('click', () => {
+            answers = {};
+            currentIndex = 0;
+            secondsLeft = EXAM.duration_min * 60;
+            document.getElementById('timer').textContent = '⏱ 40:00';
+            startTimer();
+            render();
+        });
+
+        startTimer();
+        render();
+    </script>
+</body>
+</html>
