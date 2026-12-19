@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bilgi Güvenliği Yönetim Sistemi – Siber Güvenlik Sınav Merkezi</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+    }
+    body.dark {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: #172554;
+      --ok-bg: #052e16;
+      --ok-text: #bbf7d0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px;
+    }
+    .topbar-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+    .brand h1 { margin: 0; font-size: 1.2rem; font-weight: 700; }
+    .brand p { margin: 2px 0 0; font-size: 0.84rem; color: var(--muted); }
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .back-link, button.theme-btn {
+      font-family: inherit;
+      text-decoration: none;
+      cursor: pointer;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .back-link:hover, button.theme-btn:hover { border-color: var(--primary); }
+    main {
+      max-width: 1040px;
+      width: 100%;
+      margin: 28px auto 48px;
+      padding: 0 20px;
+      flex: 1;
+    }
+    .intro { margin-bottom: 22px; }
+    .intro h2 { margin: 0 0 6px; font-size: 1.35rem; }
+    .intro p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: var(--ok-bg);
+      color: var(--ok-text);
+    }
+    .q-count {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .card h3 { margin: 8px 0 6px; font-size: 1.08rem; }
+    .card p { margin: 0; font-size: 0.88rem; color: var(--muted); }
+    .btn-go {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 14px;
+      border-radius: 9px;
+      transition: background 0.15s ease;
+    }
+    .btn-go:hover { background: var(--primary-hover); }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 14px 20px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">BG</div>
+        <div>
+          <h1>Bilgi Güvenliği Yönetim Sistemi</h1>
+          <p>ISO/IEC 27001:2023 • BGY Deneme Sınavları Dizini</p>
+        </div>
+      </div>
+      <div class="actions">
+        <a class="back-link" href="../index.html">← Ana Sayfa</a>
+        <button class="theme-btn" id="themeBtn" title="Tema Değiştir">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="intro">
+      <h2>BGY Deneme Sınavları (01 – 11)</h2>
+      <p>Çalışmak istediğin deneme sınavını seç. Her deneme kendi içinde bağımsız değerlendirilir.</p>
+    </div>
+
+    <div class="grid" id="examGrid"></div>
+  </main>
+
+  <footer>
+    Siber Güvenlik Sınav Merkezi • GitHub Pages ile barındırılmaktadır
+  </footer>
+
+  <script>
+    const examGrid = document.getElementById("examGrid");
+
+    for (let i = 1; i <= 11; i++) {
+      const code = String(i).padStart(2, "0");
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <div>
+          <div class="card-top">
+            <span class="badge">Hazır</span>
+            <span class="q-count">BGY ${code}</span>
+          </div>
+          <h3>BGY Deneme ${code}</h3>
+          <p>Bilgi Güvenliği Yönetim Sistemi deneme sınavı.</p>
+        </div>
+        <a class="btn-go" href="bgy_deneme_${code}.html">Sınava Gir →</a>
+      `;
+      examGrid.appendChild(card);
+    }
+
+    const themeBtn = document.getElementById("themeBtn");
+    if (localStorage.getItem("sg_theme") === "dark") {
+      document.body.classList.add("dark");
+      themeBtn.textContent = "☀️";
+    }
+    themeBtn.addEventListener("click", () => {
+      document.body.classList.toggle("dark");
+      const isDark = document.body.classList.contains("dark");
+      themeBtn.textContent = isDark ? "☀️" : "🌙";
+      localStorage.setItem("sg_theme", isDark ? "dark" : "light");
+    });
+  </script>
+</body>
+</html>
