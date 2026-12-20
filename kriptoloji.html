@@ -58,12 +58,7 @@
       --shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
@@ -72,603 +67,120 @@
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-    }
-
+    button { font-family: inherit; cursor: pointer; }
     .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 30;
+      background: var(--surface); border-bottom: 1px solid var(--border);
       box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
     }
-
-    .header-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 12px 16px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
+    .header-inner { max-width: 960px; margin: 0 auto; padding: 12px 16px 10px; display: flex; flex-direction: column; gap: 10px; }
+    .header-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--accent-soft); color: var(--accent);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-sub {
-      font-size: 12px;
-      color: var(--text-soft);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
+    .brand-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 12px; color: var(--text-soft); }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 13px;
-      font-size: 13px;
-      font-weight: 600;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 13px; font-size: 13px; font-weight: 600; border-radius: 10px;
+      border: 1px solid var(--border-strong); background: var(--surface); color: var(--text);
       transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
     }
-
-    .btn:hover:not(:disabled) {
-      background: var(--surface-alt);
-      border-color: var(--text-soft);
+    .btn:hover:not(:disabled) { background: var(--surface-alt); border-color: var(--text-soft); }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-icon { padding: 8px; width: 34px; height: 34px; }
+    .filter-switch, .mode-switch {
+      display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 10px; padding: 2px; flex-wrap: wrap;
     }
-
-    .btn:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-
-    .btn:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-
-    .btn-icon {
-      padding: 8px;
-      width: 34px;
-      height: 34px;
-    }
-
-    .mode-switch {
-      display: inline-flex;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 2px;
-    }
-
-    .mode-btn {
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      border: none;
-      background: transparent;
-      color: var(--text-soft);
-      border-radius: 8px;
+    .filter-btn, .mode-btn {
+      padding: 6px 12px; font-size: 12.5px; font-weight: 600; border: none;
+      background: transparent; color: var(--text-soft); border-radius: 8px;
       transition: background 0.15s ease, color 0.15s ease;
     }
-
-    .mode-btn.active {
-      background: var(--surface);
-      color: var(--text);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    .filter-btn.active, .mode-btn.active {
+      background: var(--surface); color: var(--text); box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
     }
-
-    .stats-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 12.5px;
-      font-weight: 600;
-    }
-
+    .stats-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 12.5px; font-weight: 600; }
     .stat-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px;
+      border-radius: 999px; background: var(--surface-alt); border: 1px solid var(--border); color: var(--text-muted);
     }
-
-    .stat-pill.correct {
-      background: var(--green-bg);
-      border-color: transparent;
-      color: var(--green-text);
-    }
-
-    .stat-pill.wrong {
-      background: var(--red-bg);
-      border-color: transparent;
-      color: var(--red-text);
-    }
-
-    .progress-wrap {
-      flex: 1;
-      min-width: 120px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .progress-track {
-      flex: 1;
-      height: 8px;
-      background: var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--accent);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
-
-    .progress-text {
-      font-size: 12px;
-      color: var(--text-soft);
-      white-space: nowrap;
-      min-width: 58px;
-      text-align: right;
-    }
-
-    .container {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 20px 16px 60px;
-    }
-
-    .palette-toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .hint-text {
-      font-size: 12px;
-      color: var(--text-soft);
-    }
-
-    .palette-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .palette-panel.hidden {
-      display: none;
-    }
-
-    .palette-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
-      gap: 6px;
-    }
-
-    .p-dot {
-      height: 34px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 600;
-      transition: transform 0.08s ease, border-color 0.15s ease;
-    }
-
-    .p-dot:hover {
-      border-color: var(--accent);
-    }
-
-    .p-dot.current {
-      outline: 2px solid var(--accent);
-      outline-offset: 1px;
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    .p-dot.correct {
-      background: var(--green-bg);
-      border-color: var(--green-border);
-      color: var(--green-text);
-    }
-
-    .p-dot.wrong {
-      background: var(--red-bg);
-      border-color: var(--red-border);
-      color: var(--red-text);
-    }
-
-    .question-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .q-meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .q-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .q-orig {
-      font-size: 11.5px;
-      color: var(--text-soft);
-    }
-
-    .q-text {
-      font-size: 16.5px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 18px;
-      line-height: 1.58;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .options-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
+    .stat-pill.correct { background: var(--green-bg); border-color: transparent; color: var(--green-text); }
+    .stat-pill.wrong { background: var(--red-bg); border-color: transparent; color: var(--red-text); }
+    .progress-wrap { flex: 1; min-width: 120px; display: flex; align-items: center; gap: 8px; }
+    .progress-track { flex: 1; height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
+    .progress-text { font-size: 12px; color: var(--text-soft); white-space: nowrap; min-width: 58px; text-align: right; }
+    .container { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
+    .palette-toggle-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+    .hint-text { font-size: 12px; color: var(--text-soft); }
+    .palette-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 16px; box-shadow: var(--shadow); }
+    .palette-panel.hidden { display: none; }
+    .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; }
+    .p-dot { height: 34px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-alt); color: var(--text-muted); font-size: 12px; font-weight: 600; }
+    .p-dot:hover { border-color: var(--accent); }
+    .p-dot.current { outline: 2px solid var(--accent); outline-offset: 1px; color: var(--accent); font-weight: 700; }
+    .p-dot.correct { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
+    .p-dot.wrong { background: var(--red-bg); border-color: var(--red-border); color: var(--red-text); }
+    .question-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; box-shadow: var(--shadow); margin-bottom: 18px; }
+    .q-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .q-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--accent); background: var(--accent-soft); padding: 4px 10px; border-radius: 999px; }
+    .q-orig { font-size: 11.5px; color: var(--text-soft); }
+    .q-text { font-size: 16.5px; font-weight: 600; color: var(--text); margin-bottom: 18px; line-height: 1.58; white-space: pre-wrap; word-break: break-word; }
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
     .option-btn {
-      width: 100%;
-      text-align: left;
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 13px 15px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      font-size: 14.5px;
-      line-height: 1.48;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
+      width: 100%; text-align: left; display: flex; align-items: flex-start; gap: 12px;
+      padding: 13px 15px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: var(--surface-alt); color: var(--text); font-size: 14.5px; line-height: 1.48;
     }
-
-    .option-btn:hover:not(:disabled) {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .option-btn:active:not(:disabled) {
-      transform: scale(0.995);
-    }
-
-    .option-btn:disabled {
-      cursor: default;
-    }
-
+    .option-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
+    .option-btn:disabled { cursor: default; }
     .opt-letter {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border-strong);
+      background: var(--surface); color: var(--text-muted); font-size: 13px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
     }
-
-    .opt-label {
-      flex: 1;
-      padding-top: 3px;
-    }
-
-    .opt-tag {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-      align-self: center;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .option-btn.is-correct {
-      background: var(--green-bg);
-      border-color: var(--green-border);
-      color: var(--green-text);
-      font-weight: 600;
-    }
-
-    .option-btn.is-correct .opt-letter {
-      background: var(--green);
-      border-color: var(--green);
-      color: #ffffff;
-    }
-
-    .option-btn.is-correct .opt-tag {
-      background: var(--green);
-      color: #ffffff;
-    }
-
-    .option-btn.is-wrong {
-      background: var(--red-bg);
-      border-color: var(--red-border);
-      color: var(--red-text);
-      font-weight: 600;
-    }
-
-    .option-btn.is-wrong .opt-letter {
-      background: var(--red);
-      border-color: var(--red);
-      color: #ffffff;
-    }
-
-    .option-btn.is-wrong .opt-tag {
-      background: var(--red);
-      color: #ffffff;
-    }
-
-    .option-btn.is-dimmed {
-      opacity: 0.62;
-    }
-
-    .feedback-box {
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      border-left: 4px solid var(--green);
-      background: var(--surface-alt);
-      font-size: 14px;
-      line-height: 1.55;
-      color: var(--text-muted);
-      animation: fadeIn 0.2s ease;
-    }
-
-    .feedback-box.wrong {
-      border-left-color: var(--red);
-    }
-
-    .feedback-head {
-      font-weight: 700;
-      margin-bottom: 5px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .feedback-box.correct .feedback-head {
-      color: var(--green);
-    }
-
-    .feedback-box.wrong .feedback-head {
-      color: var(--red);
-    }
-
-    .feedback-correct-answer {
-      margin-bottom: 6px;
-      color: var(--text);
-      font-weight: 600;
-      font-size: 13.5px;
-    }
-
-    .nav-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    .nav-row .btn {
-      padding: 10px 18px;
-      font-size: 14px;
-    }
-
-    .summary-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px 22px;
-      text-align: center;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .summary-score {
-      font-size: 46px;
-      font-weight: 800;
-      color: var(--accent);
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      margin: 6px 0;
-    }
-
-    .summary-title {
-      font-size: 20px;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .summary-sub {
-      color: var(--text-soft);
-      font-size: 14px;
-      margin-bottom: 18px;
-    }
-
-    .summary-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      max-width: 440px;
-      margin: 0 auto 22px;
-    }
-
-    .summary-box {
-      padding: 12px 8px;
-      border-radius: 12px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-    }
-
-    .summary-box .num {
-      font-size: 22px;
-      font-weight: 800;
-    }
-
-    .summary-box .lbl {
-      font-size: 12px;
-      color: var(--text-soft);
-      font-weight: 600;
-    }
-
+    .opt-label { flex: 1; padding-top: 3px; }
+    .opt-tag { font-size: 11.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; white-space: nowrap; align-self: center; }
+    .option-btn.is-correct { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); font-weight: 600; }
+    .option-btn.is-correct .opt-letter, .option-btn.is-correct .opt-tag { background: var(--green); border-color: var(--green); color: #ffffff; }
+    .option-btn.is-wrong { background: var(--red-bg); border-color: var(--red-border); color: var(--red-text); font-weight: 600; }
+    .option-btn.is-wrong .opt-letter, .option-btn.is-wrong .opt-tag { background: var(--red); border-color: var(--red); color: #ffffff; }
+    .option-btn.is-dimmed { opacity: 0.62; }
+    .feedback-box { margin-top: 16px; padding: 14px 16px; border-radius: 12px; border-left: 4px solid var(--green); background: var(--surface-alt); font-size: 14px; line-height: 1.55; color: var(--text-muted); }
+    .feedback-box.wrong { border-left-color: var(--red); }
+    .feedback-head { font-weight: 700; margin-bottom: 5px; }
+    .feedback-box.correct .feedback-head { color: var(--green); }
+    .feedback-box.wrong .feedback-head { color: var(--red); }
+    .feedback-correct-answer { margin-bottom: 6px; color: var(--text); font-weight: 600; font-size: 13.5px; }
+    .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
+    .nav-row .btn { padding: 10px 18px; font-size: 14px; }
+    .summary-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 22px; text-align: center; box-shadow: var(--shadow); margin-bottom: 18px; }
+    .summary-score { font-size: 46px; font-weight: 800; color: var(--accent); line-height: 1.1; margin: 6px 0; }
+    .summary-title { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
+    .summary-sub { color: var(--text-soft); font-size: 14px; margin-bottom: 18px; }
+    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 440px; margin: 0 auto 22px; }
+    .summary-box { padding: 12px 8px; border-radius: 12px; background: var(--surface-alt); border: 1px solid var(--border); }
+    .summary-box .num { font-size: 22px; font-weight: 800; }
+    .summary-box .lbl { font-size: 12px; color: var(--text-soft); font-weight: 600; }
     .summary-box.c .num { color: var(--green); }
     .summary-box.w .num { color: var(--red); }
-
-    .summary-actions {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--text);
-      color: var(--surface);
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 60;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
+    .summary-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(20px); background: var(--text); color: var(--surface); padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity 0.2s ease, transform 0.2s ease; z-index: 60; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     @media (max-width: 600px) {
-      .question-card {
-        padding: 16px;
-      }
-      .q-text {
-        font-size: 15.5px;
-      }
-      .option-btn {
-        padding: 11px 12px;
-        font-size: 14px;
-      }
-      .brand-title {
-        font-size: 15px;
-      }
-      .opt-tag {
-        display: none;
-      }
+      .question-card { padding: 16px; }
+      .q-text { font-size: 15.5px; }
+      .option-btn { padding: 11px 12px; font-size: 14px; }
+      .opt-tag { display: none; }
     }
   </style>
 </head>
@@ -685,7 +197,7 @@
           </div>
           <div>
             <div class="brand-title">Kriptoloji Testi (Hafta 1–8)</div>
-            <div class="brand-sub" id="modeSubtitle">80 soru • Her yeniden çözümde sorular ve çoktan seçmeli şıklar karışır</div>
+            <div class="brand-sub" id="modeSubtitle">80 soru • Çoktan seçmeli şıklar karışır, D/Y sırası sabit kalır</div>
           </div>
         </div>
         <div class="header-actions">
@@ -693,21 +205,10 @@
             <button type="button" class="mode-btn active" id="btnModeSingle">Tek Tek</button>
             <button type="button" class="mode-btn" id="btnModeList">Tümü</button>
           </div>
-          <button type="button" class="btn btn-primary" id="btnRestart" title="Soruların ve şıkların yerini karıştırarak baştan başla">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
-              <path d="M21 3v5h-5"/>
-            </svg>
-            Yeniden Çöz
-          </button>
-          <button type="button" class="btn btn-icon" id="btnTheme" title="Koyu / Açık tema" aria-label="Tema değiştir">
-            <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
-              <circle cx="12" cy="12" r="4"/>
-              <path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-14.07 7.07 1.41-1.41M17.66 6.34l1.41-1.41"/>
-            </svg>
-            <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-            </svg>
+          <button type="button" class="btn btn-primary" id="btnRestart">Yeniden Çöz</button>
+          <button type="button" class="btn btn-icon" id="btnTheme" aria-label="Tema değiştir">
+            <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-14.07 7.07 1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
         </div>
       </div>
@@ -716,25 +217,26 @@
         <span class="stat-pill correct" id="statCorrect">Doğru: 0</span>
         <span class="stat-pill wrong" id="statWrong">Yanlış: 0</span>
         <span class="stat-pill" id="statLeft">Kalan: 80</span>
-        <button type="button" class="btn" id="btnRetryWrong" style="display:none; padding: 3px 10px; font-size: 12px; border-radius: 999px;">
-          Yanlışları Çöz
-        </button>
+        <button type="button" class="btn" id="btnRetryWrong" style="display:none; padding: 3px 10px; font-size: 12px; border-radius: 999px;">Yanlışları Çöz</button>
         <div class="progress-wrap">
-          <div class="progress-track">
-            <div class="progress-fill" id="progressFill"></div>
-          </div>
+          <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
           <div class="progress-text" id="progressText">0 / 80</div>
         </div>
+      </div>
+
+      <div class="filter-switch" role="group" aria-label="Soru tipi filtresi">
+        <button type="button" class="filter-btn active" data-filter="all" id="btnFilterAll">Tümü (80)</button>
+        <button type="button" class="filter-btn" data-filter="mcq" id="btnFilterMcq">Çoktan Seçmeli (48)</button>
+        <button type="button" class="filter-btn" data-filter="tf" id="btnFilterTf">Doğru / Yanlış (32)</button>
       </div>
     </div>
   </header>
 
   <main class="container" id="mainContainer"></main>
-
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
-    const RAW_QUESTIONS = [
+const RAW_QUESTIONS = [
       {
         "id": 1,
         "question": "Gizlenmiş bilginin, anahtarı bilinmeden açığa çıkarılmasını inceleyen alt dal hangisidir?",
@@ -1219,7 +721,7 @@
       },
       {
         "id": 49,
-        "question": "[Doğru / Yanlış] Bir iletiyi şifrelemek, o iletinin yolda değiştirilmediğini de garanti eder.",
+        "question": "Bir iletiyi şifrelemek, o iletinin yolda değiştirilmediğini de garanti eder.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 1,
         "isTF": true,
@@ -1227,7 +729,7 @@
       },
       {
         "id": 50,
-        "question": "[Doğru / Yanlış] Kerckhoffs ilkesine göre bir şifreleme sisteminde gizli kalması gereken tek şey anahtardır.",
+        "question": "Kerckhoffs ilkesine göre bir şifreleme sisteminde gizli kalması gereken tek şey anahtardır.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 0,
         "isTF": true,
@@ -1235,7 +737,7 @@
       },
       {
         "id": 51,
-        "question": "[Doğru / Yanlış] Sezar şifresi, afin şifrenin a = 1 alınmış özel hâlidir.",
+        "question": "Sezar şifresi, afin şifrenin a = 1 alınmış özel hâlidir.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 0,
         "isTF": true,
@@ -1243,7 +745,7 @@
       },
       {
         "id": 52,
-        "question": "[Doğru / Yanlış] Tek alfabeli yerine koyma şifresinin anahtar uzayı 29! kadar büyüktür; bu yüzden şifre frekans analizine de dayanıklıdır.",
+        "question": "Tek alfabeli yerine koyma şifresinin anahtar uzayı 29! kadar büyüktür; bu yüzden şifre frekans analizine de dayanıklıdır.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 1,
         "isTF": true,
@@ -1251,7 +753,7 @@
       },
       {
         "id": 53,
-        "question": "[Doğru / Yanlış] Tek kullanımlık şeritte aynı anahtar iki ayrı iletide kullanılırsa güvenlik bozulur.",
+        "question": "Tek kullanımlık şeritte aynı anahtar iki ayrı iletide kullanılırsa güvenlik bozulur.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 0,
         "isTF": true,
@@ -1259,7 +761,7 @@
       },
       {
         "id": 54,
-        "question": "[Doğru / Yanlış] Ders kitabı RSA'sı (textbook RSA), yani c = mᵉ mod n biçiminde dolgu kullanmadan yapılan şifreleme, anahtar yeterince uzun seçildiğinde seçilmiş düz metin saldırılarına karşı güvenlidir.",
+        "question": "Ders kitabı RSA'sı (textbook RSA), yani c = mᵉ mod n biçiminde dolgu kullanmadan yapılan şifreleme, anahtar yeterince uzun seçildiğinde seçilmiş düz metin saldırılarına karşı güvenlidir.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 1,
         "isTF": true,
@@ -1267,7 +769,7 @@
       },
       {
         "id": 55,
-        "question": "[Doğru / Yanlış] Mükemmel gizlilik, şifreli metni görmenin düz metin hakkındaki bilgiyi hiç artırmaması demektir.",
+        "question": "Mükemmel gizlilik, şifreli metni görmenin düz metin hakkındaki bilgiyi hiç artırmaması demektir.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 0,
         "isTF": true,
@@ -1275,7 +777,7 @@
       },
       {
         "id": 56,
-        "question": "[Doğru / Yanlış] Tek kullanımlık şerit mükemmel gizli olduğundan, iletinin yolda değiştirilmediğini de garanti eder.",
+        "question": "Tek kullanımlık şerit mükemmel gizli olduğundan, iletinin yolda değiştirilmediğini de garanti eder.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 1,
         "isTF": true,
@@ -1283,7 +785,7 @@
       },
       {
         "id": 57,
-        "question": "[Doğru / Yanlış] Akış şifresinde şifreleme ve çözme işlemleri aynıdır.",
+        "question": "Akış şifresinde şifreleme ve çözme işlemleri aynıdır.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 0,
         "isTF": true,
@@ -1291,7 +793,7 @@
       },
       {
         "id": 58,
-        "question": "[Doğru / Yanlış] Aynı anahtar ve aynı nonce ile iki farklı ileti şifrelenebilir; güvenlik bundan etkilenmez.",
+        "question": "Aynı anahtar ve aynı nonce ile iki farklı ileti şifrelenebilir; güvenlik bundan etkilenmez.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 1,
         "isTF": true,
@@ -1299,7 +801,7 @@
       },
       {
         "id": 59,
-        "question": "[Doğru / Yanlış] Bir sunucu, istekleri t = SHA-256(k ‖ m) etiketiyle doğruluyorsa (k gizli anahtar, m istek gövdesi), saldırgan k'yı bilmediği için geçerli hiçbir yeni etiket üretemez.",
+        "question": "Bir sunucu, istekleri t = SHA-256(k ‖ m) etiketiyle doğruluyorsa (k gizli anahtar, m istek gövdesi), saldırgan k'yı bilmediği için geçerli hiçbir yeni etiket üretemez.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 1,
         "isTF": true,
@@ -1307,7 +809,7 @@
       },
       {
         "id": 60,
-        "question": "[Doğru / Yanlış] ChaCha20 bugün TLS 1.3'te kullanılan akış şifrelerinden biridir.",
+        "question": "ChaCha20 bugün TLS 1.3'te kullanılan akış şifrelerinden biridir.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 0,
         "isTF": true,
@@ -1315,7 +817,7 @@
       },
       {
         "id": 61,
-        "question": "[Doğru / Yanlış] Feistel yapısında tur fonksiyonunun tersinir olması zorunludur.",
+        "question": "Feistel yapısında tur fonksiyonunun tersinir olması zorunludur.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 1,
         "isTF": true,
@@ -1323,7 +825,7 @@
       },
       {
         "id": 62,
-        "question": "[Doğru / Yanlış] Advanced Encryption Standard (AES) bir Feistel şifresidir.",
+        "question": "Advanced Encryption Standard (AES) bir Feistel şifresidir.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 1,
         "isTF": true,
@@ -1331,7 +833,7 @@
       },
       {
         "id": 63,
-        "question": "[Doğru / Yanlış] DES'in anahtarı 64 bit olarak saklanır, ancak etkin anahtar uzunluğu 56 bittir.",
+        "question": "DES'in anahtarı 64 bit olarak saklanır, ancak etkin anahtar uzunluğu 56 bittir.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 0,
         "isTF": true,
@@ -1339,7 +841,7 @@
       },
       {
         "id": 64,
-        "question": "[Doğru / Yanlış] Çifte şifreleme (2DES), anahtar uzunluğunu iki katına çıkardığı için güvenliği de iki katına çıkarır.",
+        "question": "Çifte şifreleme (2DES), anahtar uzunluğunu iki katına çıkardığı için güvenliği de iki katına çıkarır.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 1,
         "isTF": true,
@@ -1347,7 +849,7 @@
       },
       {
         "id": 65,
-        "question": "[Doğru / Yanlış] AES'in doğrusal olmayan tek adımı SubBytes'tır.",
+        "question": "AES'in doğrusal olmayan tek adımı SubBytes'tır.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 0,
         "isTF": true,
@@ -1355,7 +857,7 @@
       },
       {
         "id": 66,
-        "question": "[Doğru / Yanlış] Advanced Encryption Standard (AES) bugün pratikte kırılmış sayılmaktadır.",
+        "question": "Advanced Encryption Standard (AES) bugün pratikte kırılmış sayılmaktadır.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 1,
         "isTF": true,
@@ -1363,7 +865,7 @@
       },
       {
         "id": 67,
-        "question": "[Doğru / Yanlış] Electronic Codebook (ECB) kipinde aynı düz metin bloğu her zaman aynı şifreli bloğa gider.",
+        "question": "Electronic Codebook (ECB) kipinde aynı düz metin bloğu her zaman aynı şifreli bloğa gider.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 0,
         "isTF": true,
@@ -1371,7 +873,7 @@
       },
       {
         "id": 68,
-        "question": "[Doğru / Yanlış] Cipher Block Chaining (CBC) kipinde Initialization Vector (IV) gizli tutulmalıdır.",
+        "question": "Cipher Block Chaining (CBC) kipinde Initialization Vector (IV) gizli tutulmalıdır.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 1,
         "isTF": true,
@@ -1379,7 +881,7 @@
       },
       {
         "id": 69,
-        "question": "[Doğru / Yanlış] Counter (CTR) kipinde dolgu (padding) gerekmez.",
+        "question": "Counter (CTR) kipinde dolgu (padding) gerekmez.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 0,
         "isTF": true,
@@ -1387,7 +889,7 @@
       },
       {
         "id": 70,
-        "question": "[Doğru / Yanlış] PKCS#7 dolgusunda, uzunluğu tam blok katı olan iletiye dolgu eklenmez.",
+        "question": "PKCS#7 dolgusunda, uzunluğu tam blok katı olan iletiye dolgu eklenmez.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 1,
         "isTF": true,
@@ -1395,7 +897,7 @@
       },
       {
         "id": 71,
-        "question": "[Doğru / Yanlış] Encrypt-then-MAC sırasında alıcı, şifreli metni çözmeden önce doğrulama yapabilir.",
+        "question": "Encrypt-then-MAC sırasında alıcı, şifreli metni çözmeden önce doğrulama yapabilir.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 0,
         "isTF": true,
@@ -1403,7 +905,7 @@
       },
       {
         "id": 72,
-        "question": "[Doğru / Yanlış] Doğrulama etiketlerinin karşılaştırılması sıradan bir eşitlik karşılaştırmasıyla yapılabilir.",
+        "question": "Doğrulama etiketlerinin karşılaştırılması sıradan bir eşitlik karşılaştırmasıyla yapılabilir.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 1,
         "isTF": true,
@@ -1411,7 +913,7 @@
       },
       {
         "id": 73,
-        "question": "[Doğru / Yanlış] Özet fonksiyonu anahtarsız bir şifreleme biçimidir; özeti bilen biri uygun araçla özgün iletiyi geri çözebilir.",
+        "question": "Özet fonksiyonu anahtarsız bir şifreleme biçimidir; özeti bilen biri uygun araçla özgün iletiyi geri çözebilir.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 1,
         "isTF": true,
@@ -1419,7 +921,7 @@
       },
       {
         "id": 74,
-        "question": "[Doğru / Yanlış] Tuz (salt) gizli tutulmalıdır; veritabanında parola özetinin yanında açıkça saklanması tuzun bütün yararını ortadan kaldırır.",
+        "question": "Tuz (salt) gizli tutulmalıdır; veritabanında parola özetinin yanında açıkça saklanması tuzun bütün yararını ortadan kaldırır.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 1,
         "isTF": true,
@@ -1427,7 +929,7 @@
       },
       {
         "id": 75,
-        "question": "[Doğru / Yanlış] n = p·q değerini çarpanlarına ayırabilen bir saldırgan, açık anahtar (n, e) verildiğinde gizli üs d'yi de hesaplayabilir.",
+        "question": "n = p·q değerini çarpanlarına ayırabilen bir saldırgan, açık anahtar (n, e) verildiğinde gizli üs d'yi de hesaplayabilir.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 0,
         "isTF": true,
@@ -1435,7 +937,7 @@
       },
       {
         "id": 76,
-        "question": "[Doğru / Yanlış] Bir kurum, anahtar üretimini kolaylaştırmak için bütün çalışanlarına aynı n modülünü verip her birine farklı bir (e, d) çifti atayabilir; modül ortak olsa da üsler farklı olduğundan kimse başkasının iletisini çözemez.",
+        "question": "Bir kurum, anahtar üretimini kolaylaştırmak için bütün çalışanlarına aynı n modülünü verip her birine farklı bir (e, d) çifti atayabilir; modül ortak olsa da üsler farklı olduğundan kimse başkasının iletisini çözemez.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 1,
         "isTF": true,
@@ -1443,7 +945,7 @@
       },
       {
         "id": 77,
-        "question": "[Doğru / Yanlış] Açık anahtarlı kriptografi kullanıldığında anahtar dağıtımı sorunu tümüyle ortadan kalkar; artık tarafların önceden hiçbir şey üzerinde anlaşmasına gerek yoktur.",
+        "question": "Açık anahtarlı kriptografi kullanıldığında anahtar dağıtımı sorunu tümüyle ortadan kalkar; artık tarafların önceden hiçbir şey üzerinde anlaşmasına gerek yoktur.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 1,
         "isTF": true,
@@ -1451,7 +953,7 @@
       },
       {
         "id": 78,
-        "question": "[Doğru / Yanlış] 256 bitlik bir özet fonksiyonunda çakışma bulmanın beklenen maliyeti 2¹²⁸ işlemdir.",
+        "question": "256 bitlik bir özet fonksiyonunda çakışma bulmanın beklenen maliyeti 2¹²⁸ işlemdir.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 0,
         "isTF": true,
@@ -1459,7 +961,7 @@
       },
       {
         "id": 79,
-        "question": "[Doğru / Yanlış] Cipher Block Chaining (CBC) kipi, iletinin değiştirilmediğini de garanti eder.",
+        "question": "Cipher Block Chaining (CBC) kipi, iletinin değiştirilmediğini de garanti eder.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 1,
         "isTF": true,
@@ -1467,22 +969,22 @@
       },
       {
         "id": 80,
-        "question": "[Doğru / Yanlış] Advanced Encryption Standard (AES-256) kullanıldığında tur sayısı da artar.",
+        "question": "Advanced Encryption Standard (AES-256) kullanıldığında tur sayısı da artar.",
         "options": ["Doğru", "Yanlış"],
         "correctIndex": 0,
         "isTF": true,
         "explanation": "DOĞRU. AES-128'de 10, AES-192'de 12, AES-256'da 14 tur uygulanır."
       }
     ];
-
     const LETTERS = ['A', 'B', 'C', 'D', 'E'];
-
     const state = {
-      deck: [],
+      allDeck: [],
+      filter: 'all',
       currentIdx: 0,
       viewMode: 'single',
       paletteOpen: false,
       retrySubset: false,
+      wrongIds: null,
       showSummary: false
     };
 
@@ -1490,27 +992,32 @@
       const a = arr.slice();
       for (let i = a.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
-        const tmp = a[i];
-        a[i] = a[j];
-        a[j] = tmp;
+        [a[i], a[j]] = [a[j], a[i]];
       }
       return a;
     }
 
     function buildDeck(sourceQuestions) {
       return shuffle(sourceQuestions).map((q) => {
-        const wrappedOptions = q.options.map((text, idx) => ({
-          text,
-          isCorrect: idx === q.correctIndex
-        }));
+        const isTF = Boolean(q.isTF);
+        const wrappedOptions = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correctIndex }));
         return {
           id: q.id,
+          isTF,
           question: q.question,
-          options: q.isTF ? wrappedOptions : shuffle(wrappedOptions),
+          options: isTF ? wrappedOptions : shuffle(wrappedOptions),
           explanation: q.explanation,
           selectedIdx: null
         };
       });
+    }
+
+    function getActiveDeck() {
+      let base = state.allDeck;
+      if (state.filter === 'mcq') base = base.filter((q) => !q.isTF);
+      else if (state.filter === 'tf') base = base.filter((q) => q.isTF);
+      if (state.retrySubset && state.wrongIds) base = base.filter((q) => state.wrongIds.has(q.id));
+      return base;
     }
 
     function showToast(msg) {
@@ -1522,14 +1029,14 @@
     }
 
     function getCounts() {
-      let correct = 0;
-      let wrong = 0;
-      for (const q of state.deck) {
+      const deck = getActiveDeck();
+      let correct = 0, wrong = 0;
+      for (const q of deck) {
         if (q.selectedIdx === null) continue;
         if (q.options[q.selectedIdx].isCorrect) correct++;
         else wrong++;
       }
-      const total = state.deck.length;
+      const total = deck.length;
       const answered = correct + wrong;
       return { correct, wrong, answered, left: total - answered, total };
     }
@@ -1539,7 +1046,6 @@
       document.getElementById('statCorrect').textContent = `Doğru: ${correct}`;
       document.getElementById('statWrong').textContent = `Yanlış: ${wrong}`;
       document.getElementById('statLeft').textContent = `Kalan: ${left}`;
-
       const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
       document.getElementById('progressFill').style.width = `${pct}%`;
       document.getElementById('progressText').textContent = `${answered} / ${total}`;
@@ -1548,103 +1054,67 @@
       retryBtn.style.display = wrong > 0 ? 'inline-flex' : 'none';
       if (wrong > 0) retryBtn.textContent = `Yanlışları Çöz (${wrong})`;
 
-      const sub = document.getElementById('modeSubtitle');
-      sub.textContent = state.retrySubset
-        ? `Yanlış tekrarı: ${total} soru • Sorular ve çoktan seçmeli şıklar karışık`
-        : `${total} soru • Her yeniden çözümde sorular ve çoktan seçmeli şıklar karışır`;
+      const filterLabel = state.filter === 'mcq' ? 'Çoktan Seçmeli' : state.filter === 'tf' ? 'Doğru / Yanlış' : 'Tümü';
+      document.getElementById('modeSubtitle').textContent = state.retrySubset
+        ? `${filterLabel} — Yanlış tekrarı: ${total} soru`
+        : `${filterLabel}: ${total} soru • Çoktan seçmeli şıklar karışır, D/Y sırası sabit kalır`;
 
+      document.getElementById('btnFilterAll').classList.toggle('active', state.filter === 'all');
+      document.getElementById('btnFilterMcq').classList.toggle('active', state.filter === 'mcq');
+      document.getElementById('btnFilterTf').classList.toggle('active', state.filter === 'tf');
       document.getElementById('btnModeSingle').classList.toggle('active', state.viewMode === 'single');
       document.getElementById('btnModeList').classList.toggle('active', state.viewMode === 'list');
     }
 
     function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
 
     function renderQuestionCard(q, index) {
+      const deck = getActiveDeck();
       const answered = q.selectedIdx !== null;
       const isUserCorrect = answered && q.options[q.selectedIdx].isCorrect;
       const correctIdx = q.options.findIndex((o) => o.isCorrect);
       const correctLetter = LETTERS[correctIdx];
 
       const optionsHtml = q.options.map((opt, optIdx) => {
-        const letter = LETTERS[optIdx];
-        let cls = 'option-btn';
-        let tag = '';
-
+        let cls = 'option-btn', tag = '';
         if (answered) {
-          if (opt.isCorrect) {
-            cls += ' is-correct';
-            tag = `<span class="opt-tag">✓ Doğru Cevap</span>`;
-          } else if (optIdx === q.selectedIdx) {
-            cls += ' is-wrong';
-            tag = `<span class="opt-tag">✕ Seçiminiz</span>`;
-          } else {
-            cls += ' is-dimmed';
-          }
+          if (opt.isCorrect) { cls += ' is-correct'; tag = `<span class="opt-tag">✓ Doğru Cevap</span>`; }
+          else if (optIdx === q.selectedIdx) { cls += ' is-wrong'; tag = `<span class="opt-tag">✕ Seçiminiz</span>`; }
+          else { cls += ' is-dimmed'; }
         }
-
-        return `
-          <button
-            type="button"
-            class="${cls}"
-            data-qidx="${index}"
-            data-oidx="${optIdx}"
-            ${answered ? 'disabled' : ''}
-          >
-            <span class="opt-letter">${letter}</span>
-            <span class="opt-label">${escapeHtml(opt.text)}</span>
-            ${tag}
-          </button>
-        `;
+        return `<button type="button" class="${cls}" data-qidx="${index}" data-oidx="${optIdx}" ${answered ? 'disabled' : ''}>
+          <span class="opt-letter">${LETTERS[optIdx]}</span><span class="opt-label">${escapeHtml(opt.text)}</span>${tag}
+        </button>`;
       }).join('');
 
-      let feedbackHtml = '';
-      if (answered) {
-        feedbackHtml = `
-          <div class="feedback-box ${isUserCorrect ? 'correct' : 'wrong'}">
-            <div class="feedback-head">
-              ${isUserCorrect ? '✓ Tebrikler, doğru cevap!' : '✕ Yanlış cevap.'}
-            </div>
-            ${!isUserCorrect ? `<div class="feedback-correct-answer">Doğru cevap: ${correctLetter}) ${escapeHtml(q.options[correctIdx].text)}</div>` : ''}
-            <div>${escapeHtml(q.explanation)}</div>
-          </div>
-        `;
-      }
+      const feedbackHtml = answered ? `
+        <div class="feedback-box ${isUserCorrect ? 'correct' : 'wrong'}">
+          <div class="feedback-head">${isUserCorrect ? '✓ Tebrikler, doğru cevap!' : '✕ Yanlış cevap.'}</div>
+          ${!isUserCorrect ? `<div class="feedback-correct-answer">Doğru cevap: ${correctLetter}) ${escapeHtml(q.options[correctIdx].text)}</div>` : ''}
+          <div>${escapeHtml(q.explanation)}</div>
+        </div>` : '';
 
       return `
         <article class="question-card" id="card-${index}">
           <div class="q-meta">
-            <span class="q-badge">Soru ${index + 1} / ${state.deck.length}</span>
+            <span class="q-badge">Soru ${index + 1} / ${deck.length} · ${q.isTF ? 'Doğru / Yanlış' : 'Çoktan Seçmeli'}</span>
             <span class="q-orig">Belge no: #${q.id}</span>
           </div>
           <div class="q-text">${escapeHtml(q.question)}</div>
-          <div class="options-list">
-            ${optionsHtml}
-          </div>
+          <div class="options-list">${optionsHtml}</div>
           ${feedbackHtml}
-        </article>
-      `;
+        </article>`;
     }
 
     function renderSummaryCard() {
       const { correct, wrong, total } = getCounts();
       const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
-      const msg =
-        pct >= 90 ? 'Harika sonuç! Konulara çok hâkimsin.' :
-        pct >= 75 ? 'Çok iyi gidiyorsun, birkaç tekrar daha tamamdır.' :
-        pct >= 50 ? 'İyi bir temel var; yanlışları tekrar çözmek hızlı katkı sağlar.' :
-        'Başlangıç için güzel pratik. Yanlışlara odaklanıp tekrar deneyebilirsin.';
-
       return `
         <section class="summary-card">
           <div class="summary-title">Test Tamamlandı</div>
           <div class="summary-score">%${pct}</div>
-          <div class="summary-sub">${msg}</div>
           <div class="summary-grid">
             <div class="summary-box c"><div class="num">${correct}</div><div class="lbl">Doğru</div></div>
             <div class="summary-box w"><div class="num">${wrong}</div><div class="lbl">Yanlış</div></div>
@@ -1655,107 +1125,64 @@
             <button type="button" class="btn ${wrong === 0 ? 'btn-primary' : ''}" id="btnSummaryRestartAll">Tüm Testi Karıştır &amp; Çöz</button>
             <button type="button" class="btn" id="btnSummaryReview">Sorulara Göz At</button>
           </div>
-        </section>
-      `;
+        </section>`;
     }
 
     function renderPalette() {
-      const dots = state.deck.map((q, i) => {
+      const deck = getActiveDeck();
+      const dots = deck.map((q, i) => {
         let cls = 'p-dot';
         if (i === state.currentIdx && state.viewMode === 'single') cls += ' current';
-        if (q.selectedIdx !== null) {
-          cls += q.options[q.selectedIdx].isCorrect ? ' correct' : ' wrong';
-        }
+        if (q.selectedIdx !== null) cls += q.options[q.selectedIdx].isCorrect ? ' correct' : ' wrong';
         return `<button type="button" class="${cls}" data-jump="${i}">${i + 1}</button>`;
       }).join('');
-
       return `
         <div class="palette-toggle-row">
-          <button type="button" class="btn" id="btnTogglePalette">
-            ${state.paletteOpen ? 'Soru Haritasını Gizle' : 'Soru Haritasını Göster'} (${state.deck.length})
-          </button>
+          <button type="button" class="btn" id="btnTogglePalette">${state.paletteOpen ? 'Soru Haritasını Gizle' : 'Soru Haritasını Göster'} (${deck.length})</button>
           <span class="hint-text">Kısayol: A–E veya 1–5 seç • ← → geçiş</span>
         </div>
-        <div class="palette-panel ${state.paletteOpen ? '' : 'hidden'}" id="palettePanel">
-          <div class="palette-grid">${dots}</div>
-        </div>
-      `;
+        <div class="palette-panel ${state.paletteOpen ? '' : 'hidden'}" id="palettePanel"><div class="palette-grid">${dots}</div></div>`;
     }
 
     function render() {
       updateHeader();
       const container = document.getElementById('mainContainer');
-
       if (state.showSummary) {
         container.innerHTML = renderSummaryCard();
         const rw = document.getElementById('btnSummaryRetryWrong');
         if (rw) rw.addEventListener('click', retryWrongQuestions);
         document.getElementById('btnSummaryRestartAll').addEventListener('click', restartAll);
-        document.getElementById('btnSummaryReview').addEventListener('click', () => {
-          state.showSummary = false;
-          state.viewMode = 'list';
-          render();
-        });
+        document.getElementById('btnSummaryReview').addEventListener('click', () => { state.showSummary = false; state.viewMode = 'list'; render(); });
         return;
       }
-
+      const deck = getActiveDeck();
       if (state.viewMode === 'single') {
-        const q = state.deck[state.currentIdx];
+        if (state.currentIdx >= deck.length) state.currentIdx = 0;
+        const q = deck[state.currentIdx];
         const { left } = getCounts();
-        const isFirst = state.currentIdx === 0;
-        const isLast = state.currentIdx === state.deck.length - 1;
-
         container.innerHTML = `
           ${renderPalette()}
           ${renderQuestionCard(q, state.currentIdx)}
           <div class="nav-row">
-            <button type="button" class="btn" id="btnPrev" ${isFirst ? 'disabled' : ''}>← Önceki</button>
+            <button type="button" class="btn" id="btnPrev" ${state.currentIdx === 0 ? 'disabled' : ''}>← Önceki</button>
             ${left === 0
               ? `<button type="button" class="btn btn-primary" id="btnFinish">Sonucu Gör</button>`
-              : `<button type="button" class="btn btn-primary" id="btnNext" ${isLast ? 'disabled' : ''}>Sonraki →</button>`
-            }
-          </div>
-        `;
-
-        document.getElementById('btnTogglePalette').addEventListener('click', () => {
-          state.paletteOpen = !state.paletteOpen;
-          render();
-        });
-
+              : `<button type="button" class="btn btn-primary" id="btnNext" ${state.currentIdx === deck.length - 1 ? 'disabled' : ''}>Sonraki →</button>`}
+          </div>`;
+        document.getElementById('btnTogglePalette').addEventListener('click', () => { state.paletteOpen = !state.paletteOpen; render(); });
         const prev = document.getElementById('btnPrev');
-        if (prev) prev.addEventListener('click', () => {
-          if (state.currentIdx > 0) {
-            state.currentIdx--;
-            render();
-          }
-        });
-
+        if (prev) prev.addEventListener('click', () => { if (state.currentIdx > 0) { state.currentIdx--; render(); } });
         const next = document.getElementById('btnNext');
-        if (next) next.addEventListener('click', () => {
-          if (state.currentIdx < state.deck.length - 1) {
-            state.currentIdx++;
-            render();
-          }
-        });
-
+        if (next) next.addEventListener('click', () => { if (state.currentIdx < deck.length - 1) { state.currentIdx++; render(); } });
         const fin = document.getElementById('btnFinish');
-        if (fin) fin.addEventListener('click', () => {
-          state.showSummary = true;
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          render();
-        });
+        if (fin) fin.addEventListener('click', () => { state.showSummary = true; window.scrollTo({ top: 0, behavior: 'smooth' }); render(); });
       } else {
         const { left } = getCounts();
-        const listHtml = state.deck.map((q, i) => renderQuestionCard(q, i)).join('');
-        container.innerHTML = `
-          ${left === 0 ? renderSummaryCard() : ''}
-          ${listHtml}
-        `;
+        container.innerHTML = `${left === 0 ? renderSummaryCard() : ''}${deck.map((q, i) => renderQuestionCard(q, i)).join('')}`;
         if (left === 0) {
           const rw = document.getElementById('btnSummaryRetryWrong');
           if (rw) rw.addEventListener('click', retryWrongQuestions);
-          const ra = document.getElementById('btnSummaryRestartAll');
-          if (ra) ra.addEventListener('click', restartAll);
+          document.getElementById('btnSummaryRestartAll').addEventListener('click', restartAll);
           const rev = document.getElementById('btnSummaryReview');
           if (rev) rev.style.display = 'none';
         }
@@ -1763,11 +1190,10 @@
     }
 
     function selectOption(qIdx, oIdx) {
-      const q = state.deck[qIdx];
+      const deck = getActiveDeck();
+      const q = deck[qIdx];
       if (!q || q.selectedIdx !== null) return;
-      if (oIdx < 0 || oIdx >= q.options.length) return;
       q.selectedIdx = oIdx;
-
       if (state.viewMode === 'list') {
         const oldCard = document.getElementById(`card-${qIdx}`);
         if (oldCard) {
@@ -1776,9 +1202,7 @@
           oldCard.replaceWith(wrapper.firstElementChild);
         }
         updateHeader();
-        if (getCounts().left === 0) {
-          render();
-        }
+        if (getCounts().left === 0) render();
       } else {
         render();
       }
@@ -1786,8 +1210,9 @@
 
     function restartAll() {
       state.retrySubset = false;
+      state.wrongIds = null;
       state.showSummary = false;
-      state.deck = buildDeck(RAW_QUESTIONS);
+      state.allDeck = buildDeck(RAW_QUESTIONS);
       state.currentIdx = 0;
       window.scrollTo({ top: 0, behavior: 'smooth' });
       render();
@@ -1795,20 +1220,22 @@
     }
 
     function retryWrongQuestions() {
-      const wrongIds = new Set(
-        state.deck
-          .filter((q) => q.selectedIdx !== null && !q.options[q.selectedIdx].isCorrect)
-          .map((q) => q.id)
-      );
+      const deck = getActiveDeck();
+      const wrongIds = new Set(deck.filter((q) => q.selectedIdx !== null && !q.options[q.selectedIdx].isCorrect).map((q) => q.id));
       if (wrongIds.size === 0) return;
-      const subset = RAW_QUESTIONS.filter((q) => wrongIds.has(q.id));
+      for (const item of state.allDeck) {
+        if (wrongIds.has(item.id)) {
+          item.selectedIdx = null;
+          if (!item.isTF) item.options = shuffle(item.options);
+        }
+      }
+      state.wrongIds = wrongIds;
       state.retrySubset = true;
       state.showSummary = false;
-      state.deck = buildDeck(subset);
       state.currentIdx = 0;
       window.scrollTo({ top: 0, behavior: 'smooth' });
       render();
-      showToast(`${subset.length} yanlış soru karıştırıldı.`);
+      showToast(`${wrongIds.size} yanlış soru sıfırlanıp karıştırıldı.`);
     }
 
     function applyTheme(dark) {
@@ -1820,68 +1247,42 @@
 
     document.getElementById('mainContainer').addEventListener('click', (e) => {
       const optBtn = e.target.closest('.option-btn');
-      if (optBtn && !optBtn.disabled) {
-        const qIdx = Number(optBtn.dataset.qidx);
-        const oIdx = Number(optBtn.dataset.oidx);
-        selectOption(qIdx, oIdx);
-        return;
-      }
-
+      if (optBtn && !optBtn.disabled) { selectOption(Number(optBtn.dataset.qidx), Number(optBtn.dataset.oidx)); return; }
       const jumpBtn = e.target.closest('[data-jump]');
-      if (jumpBtn) {
-        state.currentIdx = Number(jumpBtn.dataset.jump);
-        state.viewMode = 'single';
-        render();
-      }
+      if (jumpBtn) { state.currentIdx = Number(jumpBtn.dataset.jump); state.viewMode = 'single'; render(); }
     });
 
     document.getElementById('btnRestart').addEventListener('click', restartAll);
     document.getElementById('btnRetryWrong').addEventListener('click', retryWrongQuestions);
-
-    document.getElementById('btnModeSingle').addEventListener('click', () => {
-      state.showSummary = false;
-      state.viewMode = 'single';
-      render();
-    });
-
-    document.getElementById('btnModeList').addEventListener('click', () => {
-      state.showSummary = false;
-      state.viewMode = 'list';
-      render();
-    });
-
-    document.getElementById('btnTheme').addEventListener('click', () => {
-      applyTheme(!document.body.classList.contains('dark'));
-    });
+    document.getElementById('btnModeSingle').addEventListener('click', () => { state.showSummary = false; state.viewMode = 'single'; render(); });
+    document.getElementById('btnModeList').addEventListener('click', () => { state.showSummary = false; state.viewMode = 'list'; render(); });
+    document.getElementById('btnTheme').addEventListener('click', () => applyTheme(!document.body.classList.contains('dark')));
 
     document.addEventListener('keydown', (e) => {
       if (state.viewMode !== 'single' || state.showSummary) return;
-      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
-
+      if (['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      const deck = getActiveDeck();
       const key = e.key.toLowerCase();
-      if (key === 'arrowright') {
-        if (state.currentIdx < state.deck.length - 1) {
-          state.currentIdx++;
-          render();
-        }
-      } else if (key === 'arrowleft') {
-        if (state.currentIdx > 0) {
-          state.currentIdx--;
-          render();
-        }
-      } else if (['1', '2', '3', '4', '5'].includes(key)) {
-        selectOption(state.currentIdx, Number(key) - 1);
-      } else if (['a', 'b', 'c', 'd', 'e'].includes(key)) {
-        selectOption(state.currentIdx, key.charCodeAt(0) - 97);
-      }
+      if (key === 'arrowright' && state.currentIdx < deck.length - 1) { state.currentIdx++; render(); }
+      else if (key === 'arrowleft' && state.currentIdx > 0) { state.currentIdx--; render(); }
+      else if (['1', '2', '3', '4', '5'].includes(key)) selectOption(state.currentIdx, Number(key) - 1);
+      else if (['a', 'b', 'c', 'd', 'e'].includes(key)) selectOption(state.currentIdx, key.charCodeAt(0) - 97);
     });
 
-    try {
-      const saved = localStorage.getItem('kriptoloji_quiz_theme');
-      if (saved === 'dark') applyTheme(true);
-    } catch (e) {}
+    try { if (localStorage.getItem('kriptoloji_quiz_theme') === 'dark') applyTheme(true); } catch (e) {}
 
-    state.deck = buildDeck(RAW_QUESTIONS);
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.filter = btn.dataset.filter;
+        state.retrySubset = false;
+        state.wrongIds = null;
+        state.showSummary = false;
+        state.currentIdx = 0;
+        render();
+      });
+    });
+
+    state.allDeck = buildDeck(RAW_QUESTIONS);
     render();
   </script>
 </body>
