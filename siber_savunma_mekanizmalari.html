@@ -128,6 +128,63 @@
     }
     button.primary:hover:not(:disabled) { background: var(--primary-hover); }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .opt-btn:disabled { opacity: 1; cursor: default; }
+    .opt-btn:disabled:hover { border-color: var(--border); }
+    .opt-text { flex: 1; }
+    .opt-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      margin-left: 8px;
+    }
+    .opt-pill-wrong {
+      background: #dc2626;
+      color: #ffffff;
+    }
+    .opt-pill-correct {
+      background: #16a34a;
+      color: #ffffff;
+    }
+    .feedback-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-left-width: 4px;
+      font-size: 0.92rem;
+    }
+    .feedback-box.wrong {
+      border-left-color: #dc2626;
+      background: #fef2f2;
+      color: #7f1d1d;
+    }
+    .feedback-box.correct {
+      border-left-color: #16a34a;
+      background: #f0fdf4;
+      color: #14532d;
+    }
+    body.dark .feedback-box.wrong {
+      background: #450a0a;
+      color: #fecaca;
+      border-color: #7f1d1d;
+      border-left-color: #ef4444;
+    }
+    body.dark .feedback-box.correct {
+      background: #052e16;
+      color: #bbf7d0;
+      border-color: #14532d;
+      border-left-color: #22c55e;
+    }
+    .feedback-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .feedback-answer {
+      font-weight: 700;
+    }
     .stats-row {
       display: flex;
       flex-wrap: wrap;
@@ -307,7 +364,7 @@
           <div class="brand-icon">SS</div>
           <div>
             <h1>Siber Savunma Mekanizmaları</h1>
-            <p>25 soru (bölüm başı) • Her yeniden çözümde sorular ve şıklar karışır</p>
+            <p>Bölüm başı 25 soru veya Tüm Sorular (250) • Her yeniden çözümde sorular ve şıklar karışır</p>
           </div>
         </div>
         <div class="top-actions">
@@ -343,6 +400,7 @@
         <button class="tab-btn" data-cat="web_2">Web Güvenliği ve Saldırılar 2</button>
         <button class="tab-btn" data-cat="kimlik_1">Kimlik, Kripto ve Yönetişim 1</button>
         <button class="tab-btn" data-cat="kimlik_2">Kimlik, Kripto ve Yönetişim 2</button>
+        <button class="tab-btn" data-cat="tum_sorular">Tüm Sorular (250)</button>
       </div>
       <div class="shortcut-hint">Kısayol: A–E veya 1–5 seç • ← → geçiş</div>
     </div>
@@ -377,11 +435,18 @@
     }
 
     function initCategory(catKey) {
-      const items = shuffle(QUESTION_BANK[catKey].items).map(item => {
+      const rawItems = catKey === "tum_sorular"
+        ? Object.keys(QUESTION_BANK).flatMap(k =>
+            QUESTION_BANK[k].items.map(item => ({ ...item, _catTitle: QUESTION_BANK[k].title }))
+          )
+        : QUESTION_BANK[catKey].items.map(item => ({ ...item, _catTitle: QUESTION_BANK[catKey].title }));
+
+      const items = shuffle(rawItems).map(item => {
         const indexed = item.o.map((text, idx) => ({ text, isCorrect: idx === item.c }));
         const sh = shuffle(indexed);
         return {
           q: item.q,
+          catTitle: item._catTitle,
           options: sh.map(x => x.text),
           correctIndex: sh.findIndex(x => x.isCorrect)
         };
@@ -394,6 +459,7 @@
     }
 
     Object.keys(QUESTION_BANK).forEach(initCategory);
+    initCategory("tum_sorular");
 
     const mapPanel = document.getElementById("mapPanel");
     const mapGrid = document.getElementById("mapGrid");
@@ -420,17 +486,53 @@
       qObj.options.forEach((optText, optIdx) => {
         const btn = document.createElement("button");
         btn.className = "opt-btn";
-        btn.innerHTML = `<span class="opt-key">${LETTERS[optIdx]}</span><span></span>`;
-        btn.querySelector("span:last-child").textContent = optText;
+        const keySpan = document.createElement("span");
+        keySpan.className = "opt-key";
+        keySpan.textContent = LETTERS[optIdx];
+        const textSpan = document.createElement("span");
+        textSpan.className = "opt-text";
+        textSpan.textContent = optText;
+        btn.appendChild(keySpan);
+        btn.appendChild(textSpan);
+
         if (userAns !== null) {
           btn.disabled = true;
-          if (optIdx === qObj.correctIndex) btn.classList.add("correct");
-          else if (optIdx === userAns) btn.classList.add("wrong");
+          if (optIdx === qObj.correctIndex) {
+            btn.classList.add("correct");
+            const pill = document.createElement("span");
+            pill.className = "opt-pill opt-pill-correct";
+            pill.textContent = "✓ Doğru Cevap";
+            btn.appendChild(pill);
+          } else if (optIdx === userAns) {
+            btn.classList.add("wrong");
+            const pill = document.createElement("span");
+            pill.className = "opt-pill opt-pill-wrong";
+            pill.textContent = "✕ Seçiminiz";
+            btn.appendChild(pill);
+          }
         }
         btn.addEventListener("click", () => onSelect(optIdx));
         optsWrap.appendChild(btn);
       });
       card.appendChild(optsWrap);
+
+      if (userAns !== null) {
+        const isRight = userAns === qObj.correctIndex;
+        const fb = document.createElement("div");
+        fb.className = "feedback-box " + (isRight ? "correct" : "wrong");
+        const title = document.createElement("div");
+        title.className = "feedback-title";
+        title.textContent = isRight ? "✓ Doğru cevap." : "✕ Yanlış cevap.";
+        fb.appendChild(title);
+
+        if (!isRight) {
+          const ansLine = document.createElement("div");
+          ansLine.className = "feedback-answer";
+          ansLine.textContent = `Doğru cevap: ${LETTERS[qObj.correctIndex]}) ${qObj.options[qObj.correctIndex]}`;
+          fb.appendChild(ansLine);
+        }
+        card.appendChild(fb);
+      }
 
       return card;
     }
@@ -438,7 +540,7 @@
     function render() {
       const s = state[activeCat];
       const total = s.questions.length;
-      const catTitle = QUESTION_BANK[activeCat].title;
+      const catTitle = activeCat === "tum_sorular" ? "Tüm Sorular" : QUESTION_BANK[activeCat].title;
 
       let correct = 0, wrong = 0;
       s.answers.forEach((a, i) => {
@@ -462,7 +564,7 @@
       if (viewMode === "single") {
         const cur = s.questions[s.currentIndex];
         qContainer.appendChild(
-          createQuestionCard(cur, s.currentIndex, total, s.answers[s.currentIndex], catTitle, (optIdx) => {
+          createQuestionCard(cur, s.currentIndex, total, s.answers[s.currentIndex], activeCat === "tum_sorular" ? cur.catTitle : catTitle, (optIdx) => {
             s.answers[s.currentIndex] = optIdx;
             render();
           })
@@ -473,7 +575,7 @@
       } else {
         s.questions.forEach((qObj, idx) => {
           qContainer.appendChild(
-            createQuestionCard(qObj, idx, total, s.answers[idx], catTitle, (optIdx) => {
+            createQuestionCard(qObj, idx, total, s.answers[idx], activeCat === "tum_sorular" ? qObj.catTitle : catTitle, (optIdx) => {
               s.answers[idx] = optIdx;
               render();
             })
