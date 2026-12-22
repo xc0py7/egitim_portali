@@ -347,12 +347,65 @@
       border-color: var(--wrong-border);
       color: #fff;
     }
+    .badge-wrong-btn {
+      background: var(--wrong-bg);
+      color: var(--wrong-text);
+      border: 1px solid var(--wrong-border);
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .badge-wrong-btn:hover {
+      filter: brightness(0.96);
+    }
+    .badge-wrong-btn.active {
+      background: #dc2626;
+      color: #fff;
+      border-color: #dc2626;
+    }
+    .review-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .review-banner.open { display: flex; }
+    .finish-card {
+      background: var(--surface);
+      border: 1px solid var(--primary);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-top: 14px;
+      margin-bottom: 16px;
+      display: none;
+    }
+    .finish-card.open { display: block; }
+    .finish-card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .finish-stats { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; font-size: 0.9rem; font-weight: 600; }
+    .finish-actions { display: flex; flex-wrap: wrap; gap: 8px; }
     .bottom-nav {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       gap: 10px;
       margin-top: 12px;
+    }
+    .bottom-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
     }
   </style>
 </head>
@@ -380,6 +433,7 @@
         <span class="badge badge-ok" id="statCorrect">Doğru: 0</span>
         <span class="badge badge-err" id="statWrong">Yanlış: 0</span>
         <span class="badge badge-rem" id="statRem">Kalan: 25</span>
+        <button type="button" class="badge-wrong-btn" id="wrongReviewBtn" style="display:none;">Yanlışları Çöz (0)</button>
         <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
         <span class="progress-text" id="progressText">0 / 25</span>
       </div>
@@ -409,11 +463,30 @@
       <div class="map-grid" id="mapGrid"></div>
     </div>
 
+    <div class="review-banner" id="reviewBanner">
+      <span id="reviewBannerText">Yanlışları Çöz Modu</span>
+      <button type="button" id="exitReviewBtn">Tüm Test Sorularına Dön</button>
+    </div>
+
     <div id="questionsContainer"></div>
+
+    <div class="finish-card" id="finishCard">
+      <h3>Test Tamamlandı</h3>
+      <div class="finish-stats" id="finishStats"></div>
+      <div class="finish-actions">
+        <button type="button" class="primary" id="finishNextTabBtn">Diğer Teste Geç</button>
+        <button type="button" id="finishWrongBtn" style="display:none;">Yanlışları Çöz</button>
+        <button type="button" id="finishResetBtn">Yeniden Çöz</button>
+      </div>
+    </div>
 
     <div class="bottom-nav" id="bottomNav">
       <button id="prevBtn">← Önceki</button>
-      <button id="nextBtn" class="primary">Sonraki →</button>
+      <div class="bottom-right">
+        <button id="nextBtn" class="primary">Sonraki →</button>
+        <button id="finishTestBtn" style="display:none;">Testi Bitir</button>
+        <button id="continueTestBtn" style="display:none;">Teste Devam Et</button>
+      </div>
     </div>
   </main>
 
@@ -454,7 +527,11 @@
       state[catKey] = {
         questions: items,
         answers: new Array(items.length).fill(null),
-        currentIndex: 0
+        currentIndex: 0,
+        finished: false,
+        reviewMode: false,
+        reviewIndices: [],
+        reviewIndex: 0
       };
     }
 
@@ -560,8 +637,62 @@
         ? `Soru Haritasını Gizle (${total})`
         : `Soru Haritasını Göster (${total})`;
 
+      const wrongIndices = [];
+      s.questions.forEach((q, idx) => {
+        if (s.answers[idx] !== null && s.answers[idx] !== q.correctIndex) {
+          wrongIndices.push(idx);
+        }
+      });
+
+      const wrongBtn = document.getElementById("wrongReviewBtn");
+      if (wrongIndices.length > 0) {
+        wrongBtn.style.display = "inline-flex";
+        wrongBtn.textContent = `Yanlışları Çöz (${wrongIndices.length})`;
+        wrongBtn.classList.toggle("active", s.reviewMode);
+      } else {
+        wrongBtn.style.display = "none";
+        s.reviewMode = false;
+      }
+
+      const reviewBanner = document.getElementById("reviewBanner");
+      const finishCard = document.getElementById("finishCard");
+      const finishBtn = document.getElementById("finishTestBtn");
+      const continueBtn = document.getElementById("continueTestBtn");
+      const nextBtn = document.getElementById("nextBtn");
+      const prevBtn = document.getElementById("prevBtn");
+
+      if (s.reviewMode) {
+        if (s.reviewIndices.length === 0) {
+          s.reviewMode = false;
+        } else {
+          s.reviewIndex = Math.min(s.reviewIndex, s.reviewIndices.length - 1);
+        }
+      }
+
+      reviewBanner.classList.toggle("open", s.reviewMode);
+      if (s.reviewMode) {
+        document.getElementById("reviewBannerText").textContent =
+          `Yanlışları Çöz Modu • Soru ${s.reviewIndex + 1} / ${s.reviewIndices.length}`;
+      }
+
       qContainer.innerHTML = "";
-      if (viewMode === "single") {
+      if (s.reviewMode) {
+        const realIdx = s.reviewIndices[s.reviewIndex];
+        const cur = s.questions[realIdx];
+        qContainer.appendChild(
+          createQuestionCard(cur, realIdx, total, s.answers[realIdx], activeCat === "tum_sorular" ? cur.catTitle : catTitle, (optIdx) => {
+            s.answers[realIdx] = optIdx;
+            render();
+          })
+        );
+        finishCard.classList.remove("open");
+        bottomNav.style.display = "flex";
+        prevBtn.disabled = s.reviewIndex === 0;
+        nextBtn.style.display = "inline-flex";
+        nextBtn.disabled = s.reviewIndex === s.reviewIndices.length - 1;
+        finishBtn.style.display = "none";
+        continueBtn.style.display = "none";
+      } else if (viewMode === "single") {
         const cur = s.questions[s.currentIndex];
         qContainer.appendChild(
           createQuestionCard(cur, s.currentIndex, total, s.answers[s.currentIndex], activeCat === "tum_sorular" ? cur.catTitle : catTitle, (optIdx) => {
@@ -569,9 +700,23 @@
             render();
           })
         );
+        const isLast = s.currentIndex === total - 1;
         bottomNav.style.display = "flex";
-        document.getElementById("prevBtn").disabled = s.currentIndex === 0;
-        document.getElementById("nextBtn").disabled = s.currentIndex === total - 1;
+        prevBtn.disabled = s.currentIndex === 0;
+        nextBtn.style.display = isLast ? "none" : "inline-flex";
+        nextBtn.disabled = isLast;
+        finishBtn.style.display = isLast ? "inline-flex" : "none";
+        continueBtn.style.display = isLast ? "inline-flex" : "none";
+
+        finishCard.classList.toggle("open", Boolean(s.finished && isLast));
+        if (s.finished && isLast) {
+          const pct = Math.round((correct / total) * 100);
+          document.getElementById("finishStats").textContent =
+            `Doğru: ${correct} • Yanlış: ${wrong} • Boş: ${rem} • Başarı: %${pct}`;
+          const fWrong = document.getElementById("finishWrongBtn");
+          fWrong.style.display = wrongIndices.length > 0 ? "inline-flex" : "none";
+          fWrong.textContent = `Yanlışları Çöz (${wrongIndices.length})`;
+        }
       } else {
         s.questions.forEach((qObj, idx) => {
           qContainer.appendChild(
@@ -581,6 +726,15 @@
             })
           );
         });
+        finishCard.classList.toggle("open", Boolean(s.finished));
+        if (s.finished) {
+          const pct = Math.round((correct / total) * 100);
+          document.getElementById("finishStats").textContent =
+            `Doğru: ${correct} • Yanlış: ${wrong} • Boş: ${rem} • Başarı: %${pct}`;
+          const fWrong = document.getElementById("finishWrongBtn");
+          fWrong.style.display = wrongIndices.length > 0 ? "inline-flex" : "none";
+          fWrong.textContent = `Yanlışları Çöz (${wrongIndices.length})`;
+        }
         bottomNav.style.display = "none";
       }
 
@@ -589,11 +743,12 @@
         const m = document.createElement("button");
         m.className = "map-item";
         m.textContent = i + 1;
-        if (viewMode === "single" && i === s.currentIndex) m.classList.add("current");
+        if (!s.reviewMode && viewMode === "single" && i === s.currentIndex) m.classList.add("current");
         if (s.answers[i] !== null) {
           m.classList.add(s.answers[i] === q.correctIndex ? "correct" : "wrong");
         }
         m.addEventListener("click", () => {
+          s.reviewMode = false;
           s.currentIndex = i;
           viewMode = "single";
           document.getElementById("modeSingle").classList.add("active");
@@ -631,12 +786,79 @@
       render();
     });
 
+    const TAB_ORDER = [
+      "ag_kesfi_1", "ag_kesfi_2", "sizma_1", "sizma_2",
+      "savunma_1", "savunma_2", "web_1", "web_2",
+      "kimlik_1", "kimlik_2", "tum_sorular"
+    ];
+
+    function startWrongReview() {
+      const s = state[activeCat];
+      const wrongIdx = [];
+      s.questions.forEach((q, idx) => {
+        if (s.answers[idx] !== null && s.answers[idx] !== q.correctIndex) {
+          wrongIdx.push(idx);
+        }
+      });
+      if (wrongIdx.length === 0) return;
+      wrongIdx.forEach(idx => {
+        const q = s.questions[idx];
+        const shuffledOpts = shuffle(q.options.map((text, i) => ({ text, isCorrect: i === q.correctIndex })));
+        q.options = shuffledOpts.map(x => x.text);
+        q.correctIndex = shuffledOpts.findIndex(x => x.isCorrect);
+        s.answers[idx] = null;
+      });
+      s.reviewIndices = wrongIdx;
+      s.reviewIndex = 0;
+      s.reviewMode = true;
+      s.finished = false;
+      viewMode = "single";
+      document.getElementById("modeSingle").classList.add("active");
+      document.getElementById("modeAll").classList.remove("active");
+      render();
+    }
+
+    function goToNextTab() {
+      const idx = TAB_ORDER.indexOf(activeCat);
+      const nextCat = TAB_ORDER[(idx + 1) % TAB_ORDER.length];
+      activeCat = nextCat;
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.cat === nextCat);
+      });
+      render();
+    }
+
+    document.getElementById("wrongReviewBtn").addEventListener("click", startWrongReview);
+    document.getElementById("finishWrongBtn").addEventListener("click", startWrongReview);
+    document.getElementById("exitReviewBtn").addEventListener("click", () => {
+      state[activeCat].reviewMode = false;
+      render();
+    });
+    document.getElementById("finishTestBtn").addEventListener("click", () => {
+      state[activeCat].finished = true;
+      render();
+    });
+    document.getElementById("continueTestBtn").addEventListener("click", goToNextTab);
+    document.getElementById("finishNextTabBtn").addEventListener("click", goToNextTab);
+    document.getElementById("finishResetBtn").addEventListener("click", () => {
+      initCategory(activeCat);
+      render();
+    });
+
     document.getElementById("prevBtn").addEventListener("click", () => {
       const s = state[activeCat];
+      if (s.reviewMode) {
+        if (s.reviewIndex > 0) { s.reviewIndex--; render(); }
+        return;
+      }
       if (s.currentIndex > 0) { s.currentIndex--; render(); }
     });
     document.getElementById("nextBtn").addEventListener("click", () => {
       const s = state[activeCat];
+      if (s.reviewMode) {
+        if (s.reviewIndex < s.reviewIndices.length - 1) { s.reviewIndex++; render(); }
+        return;
+      }
       if (s.currentIndex < s.questions.length - 1) { s.currentIndex++; render(); }
     });
 
