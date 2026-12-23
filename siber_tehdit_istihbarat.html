@@ -1,766 +1,280 @@
-<!DOCTYPE html>
-<html lang="tr">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Siber Tehdit İstihbaratı — 120 Soruluk Etkileşimli Test</title>
-  <style>
-    :root {
-      --bg: #f4f6fa;
-      --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --border: #e2e8f0;
-      --border-strong: #cbd5e1;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --text-soft: #64748b;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --green: #16a34a;
-      --green-bg: #dcfce7;
-      --green-border: #22c55e;
-      --green-text: #14532d;
-      --red: #dc2626;
-      --red-bg: #fee2e2;
-      --red-border: #ef4444;
-      --red-text: #7f1d1d;
-      --amber: #d97706;
-      --amber-bg: #fef3c7;
-      --amber-text: #78350f;
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
-      --radius: 14px;
-    }
+import json, re
 
-    body.dark {
-      --bg: #0b1120;
-      --surface: #131c31;
-      --surface-alt: #18233c;
-      --border: #253352;
-      --border-strong: #33456b;
-      --text: #f1f5f9;
-      --text-muted: #cbd5e1;
-      --text-soft: #94a3b8;
-      --accent: #3b82f6;
-      --accent-hover: #60a5fa;
-      --accent-soft: rgba(59, 130, 246, 0.16);
-      --green: #22c55e;
-      --green-bg: rgba(34, 197, 94, 0.18);
-      --green-border: #22c55e;
-      --green-text: #bbf7d0;
-      --red: #ef4444;
-      --red-bg: rgba(239, 68, 68, 0.18);
-      --red-border: #ef4444;
-      --red-text: #fecaca;
-      --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.16);
-      --amber-text: #fde68a;
-      --shadow: 0 2px 10px rgba(0, 0, 0, 0.32);
-    }
+with open("siber_tehdit_istihbarat.html", "r", encoding="utf-8") as f:
+    src = f.read()
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+# Extract RAW_QUESTIONS JS literal and parse with Node or Python/regex
+m = re.search(r"const RAW_QUESTIONS = (\[.*?\]);", src, re.S)
+assert m, "RAW_QUESTIONS not found"
+raw_js = m.group(1)
 
-    html, body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      min-height: 100vh;
-      -webkit-font-smoothing: antialiased;
-    }
+# Parse JS array using node if available, else convert keys
+import subprocess
+proc = subprocess.run(
+    ["node", "-e", f"const RAW_QUESTIONS = {raw_js}; console.log(JSON.stringify(RAW_QUESTIONS));"],
+    capture_output=True, text=True, check=True
+)
+raw_questions = json.loads(proc.stdout)
+assert len(raw_questions) == 120, f"Expected 120, got {len(raw_questions)}"
 
-    button { font-family: inherit; cursor: pointer; }
+mocks = {
+    "deneme_1": {"title": "Deneme 1", "items": raw_questions[0:30]},
+    "deneme_2": {"title": "Deneme 2", "items": raw_questions[30:60]},
+    "deneme_3": {"title": "Deneme 3", "items": raw_questions[60:90]},
+    "deneme_4": {"title": "Deneme 4", "items": raw_questions[90:120]},
+}
 
-    .app-header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
-    }
+html = src
 
-    .header-inner {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 12px 16px 10px;
+html = html.replace(
+    "<title>Siber Tehdit İstihbaratı — 120 Soruluk Etkileşimli Test</title>",
+    "<title>Siber Tehdit İstihbaratı — 4 Deneme (120 Soru)</title>",
+    1,
+)
+html = html.replace(
+    '<div class="brand-sub" id="modeSubtitle">120 soru • Her yeniden çözümde sorular ve şıklar karışır</div>',
+    '<div class="brand-sub" id="modeSubtitle">Deneme 1 • 30 soru • Her yeniden çözümde sorular ve şıklar karışır</div>',
+    1,
+)
+
+old_stats_css = """    .progress-text { font-size: 12px; color: var(--text-soft); white-space: nowrap; min-width: 68px; text-align: right; }"""
+new_stats_css = """    .progress-text { font-size: 12px; color: var(--text-soft); white-space: nowrap; min-width: 68px; text-align: right; }
+
+    .mock-tabs {
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .header-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
-
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .brand-title {
-      font-size: 16px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .brand-sub { font-size: 12px; color: var(--text-soft); }
-
-    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       gap: 6px;
-      padding: 8px 13px;
-      font-size: 13px;
-      font-weight: 600;
-      border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
-    }
-
-    .btn:hover:not(:disabled) { background: var(--surface-alt); border-color: var(--text-soft); }
-    .btn:active:not(:disabled) { transform: scale(0.98); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .btn-primary { background: var(--accent); border-color: var(--accent); color: #ffffff; }
-    .btn-primary:hover:not(:disabled) { background: var(--accent-hover); border-color: var(--accent-hover); }
-
-    .btn-icon { padding: 8px; width: 34px; height: 34px; }
-
-    .mode-switch {
-      display: inline-flex;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 2px;
-    }
-
-    .mode-btn {
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      border: none;
-      background: transparent;
-      color: var(--text-soft);
-      border-radius: 8px;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .mode-btn.active {
-      background: var(--surface);
-      color: var(--text);
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
-    }
-
-    .stats-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
       flex-wrap: wrap;
+      padding-top: 2px;
+    }
+    .mock-tab {
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
       font-size: 12.5px;
       font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
+    .mock-tab:hover { border-color: var(--accent); color: var(--text); }
+    .mock-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }"""
+assert old_stats_css in html
+html = html.replace(old_stats_css, new_stats_css, 1)
 
-    .stat-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--surface-alt);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-    }
-
-    .stat-pill.correct { background: var(--green-bg); border-color: transparent; color: var(--green-text); }
-    .stat-pill.wrong { background: var(--red-bg); border-color: transparent; color: var(--red-text); }
-
-    .progress-wrap { flex: 1; min-width: 120px; display: flex; align-items: center; gap: 8px; }
-    .progress-track { flex: 1; height: 8px; background: var(--border); border-radius: 999px; overflow: hidden; }
-    .progress-fill { height: 100%; width: 0%; background: var(--accent); border-radius: 999px; transition: width 0.25s ease; }
-    .progress-text { font-size: 12px; color: var(--text-soft); white-space: nowrap; min-width: 68px; text-align: right; }
-
-    .container { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
-
-    .palette-toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .hint-text { font-size: 12px; color: var(--text-soft); }
-
-    .palette-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
-
-    .palette-panel.hidden { display: none; }
-
-    .palette-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 6px; }
-
-    .p-dot {
-      height: 34px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 600;
-      transition: transform 0.08s ease, border-color 0.15s ease;
-    }
-
-    .p-dot:hover { border-color: var(--accent); }
-    .p-dot.current { outline: 2px solid var(--accent); outline-offset: 1px; color: var(--accent); font-weight: 700; }
-    .p-dot.correct { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); }
-    .p-dot.wrong { background: var(--red-bg); border-color: var(--red-border); color: var(--red-text); }
-
-    .question-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 22px;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .q-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
-
-    .q-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .q-orig { font-size: 11.5px; color: var(--text-soft); }
-
-    .q-text {
-      font-size: 16.5px;
-      font-weight: 600;
-      color: var(--text);
-      margin-bottom: 18px;
-      line-height: 1.58;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .options-list { display: flex; flex-direction: column; gap: 10px; }
-
-    .option-btn {
-      width: 100%;
-      text-align: left;
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 13px 15px;
-      border-radius: 12px;
-      border: 1.5px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-      font-size: 14.5px;
-      line-height: 1.48;
-      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
-    }
-
-    .option-btn:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-soft); }
-    .option-btn:active:not(:disabled) { transform: scale(0.995); }
-    .option-btn:disabled { cursor: default; }
-
-    .opt-letter {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text-muted);
-      font-size: 13px;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .opt-label { flex: 1; padding-top: 3px; }
-
-    .opt-tag {
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
-      white-space: nowrap;
-      align-self: center;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      flex-shrink: 0;
-    }
-
-    .option-btn.is-correct { background: var(--green-bg); border-color: var(--green-border); color: var(--green-text); font-weight: 600; }
-    .option-btn.is-correct .opt-letter { background: var(--green); border-color: var(--green); color: #ffffff; }
-    .option-btn.is-correct .opt-tag { background: var(--green); color: #ffffff; }
-
-    .option-btn.is-wrong { background: var(--red-bg); border-color: var(--red-border); color: var(--red-text); font-weight: 600; }
-    .option-btn.is-wrong .opt-letter { background: var(--red); border-color: var(--red); color: #ffffff; }
-    .option-btn.is-wrong .opt-tag { background: var(--red); color: #ffffff; }
-
-    .option-btn.is-dimmed { opacity: 0.62; }
-
-    .feedback-box {
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 12px;
-      border-left: 4px solid var(--green);
-      background: var(--surface-alt);
-      font-size: 14px;
-      line-height: 1.55;
-      color: var(--text-muted);
-      animation: fadeIn 0.2s ease;
-    }
-
-    .feedback-box.wrong { border-left-color: var(--red); }
-    .feedback-head { font-weight: 700; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
-    .feedback-box.correct .feedback-head { color: var(--green); }
-    .feedback-box.wrong .feedback-head { color: var(--red); }
-    .feedback-correct-answer { margin-bottom: 6px; color: var(--text); font-weight: 600; font-size: 13.5px; }
-
-    .nav-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
-    .nav-row .btn { padding: 10px 18px; font-size: 14px; }
-
-    .summary-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px 22px;
-      text-align: center;
-      box-shadow: var(--shadow);
-      margin-bottom: 18px;
-    }
-
-    .summary-score { font-size: 46px; font-weight: 800; color: var(--accent); letter-spacing: -0.02em; line-height: 1.1; margin: 6px 0; }
-    .summary-title { font-size: 20px; font-weight: 700; margin-bottom: 4px; }
-    .summary-sub { color: var(--text-soft); font-size: 14px; margin-bottom: 18px; }
-
-    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; max-width: 440px; margin: 0 auto 22px; }
-    .summary-box { padding: 12px 8px; border-radius: 12px; background: var(--surface-alt); border: 1px solid var(--border); }
-    .summary-box .num { font-size: 22px; font-weight: 800; }
-    .summary-box .lbl { font-size: 12px; color: var(--text-soft); font-weight: 600; }
-    .summary-box.c .num { color: var(--green); }
-    .summary-box.w .num { color: var(--red); }
-
-    .summary-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background: var(--text);
-      color: var(--surface);
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 60;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
-    }
-
-    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @media (max-width: 600px) {
-      .question-card { padding: 16px; }
-      .q-text { font-size: 15.5px; }
-      .option-btn { padding: 11px 12px; font-size: 14px; }
-      .brand-title { font-size: 15px; }
-      .opt-tag { display: none; }
-    }
-  </style>
-</head>
-<body>
-  <header class="app-header">
-    <div class="header-inner">
-      <div class="header-top">
-        <div class="brand">
-          <div class="brand-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-            </svg>
-          </div>
-          <div>
-            <div class="brand-title">Siber Tehdit İstihbaratı Testi</div>
-            <div class="brand-sub" id="modeSubtitle">120 soru • Her yeniden çözümde sorular ve şıklar karışır</div>
-          </div>
-        </div>
-        <div class="header-actions">
-          <div class="mode-switch" role="group" aria-label="Görünüm modu">
-            <button type="button" class="mode-btn active" id="btnModeSingle">Tek Tek</button>
-            <button type="button" class="mode-btn" id="btnModeList">Tümü</button>
-          </div>
-          <button type="button" class="btn btn-primary" id="btnRestart" title="Soruların ve şıkların yerini karıştırarak baştan başla">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
-              <path d="M21 3v5h-5"/>
-            </svg>
-            Yeniden Çöz
-          </button>
-          <button type="button" class="btn btn-icon" id="btnTheme" title="Koyu / Açık tema" aria-label="Tema değiştir">
-            <svg id="iconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
-              <circle cx="12" cy="12" r="4"/>
-              <path d="M12 2v2M12 20v2m-7.07-14.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-14.07 7.07 1.41-1.41M17.66 6.34l1.41-1.41"/>
-            </svg>
-            <svg id="iconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="stats-bar">
-        <span class="stat-pill correct" id="statCorrect">Doğru: 0</span>
-        <span class="stat-pill wrong" id="statWrong">Yanlış: 0</span>
-        <span class="stat-pill" id="statLeft">Kalan: 120</span>
-        <button type="button" class="btn" id="btnRetryWrong" style="display:none; padding: 3px 10px; font-size: 12px; border-radius: 999px;">
-          Yanlışları Çöz
-        </button>
-        <div class="progress-wrap">
-          <div class="progress-track">
-            <div class="progress-fill" id="progressFill"></div>
-          </div>
-          <div class="progress-text" id="progressText">0 / 120</div>
-        </div>
-      </div>
+old_header_end = """      </div>
     </div>
-  </header>
+  </header>"""
+new_header_end = """      </div>
 
-  <main class="container" id="mainContainer"></main>
+      <nav class="mock-tabs" id="mockTabs" aria-label="Denemeler">
+        <button type="button" class="mock-tab active" data-mock="deneme_1">Deneme 1</button>
+        <button type="button" class="mock-tab" data-mock="deneme_2">Deneme 2</button>
+        <button type="button" class="mock-tab" data-mock="deneme_3">Deneme 3</button>
+        <button type="button" class="mock-tab" data-mock="deneme_4">Deneme 4</button>
+      </nav>
+    </div>
+  </header>"""
+assert old_header_end in html
+html = html.replace(old_header_end, new_header_end, 1)
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+old_script_start = """    const RAW_QUESTIONS = ["""
+old_script_end = """    state.deck = buildDeck(RAW_QUESTIONS);
+    render();
+  </script>"""
+s_idx = html.index(old_script_start)
+e_idx = html.index(old_script_end) + len(old_script_end)
 
-  <script>
-    const RAW_QUESTIONS = [
-      { id: 1, question: "CTI (Siber Tehdit İstihbaratı) sürecinin temel adımlarından biri hangisi değildir?", options: ["Güvenlik duvarı kurallarını tek tek yazmak", "Elde edilen istihbaratı kullanmak", "İstihbarat ihtiyacını belirlemek", "Tehditlerle ilgili bilgi toplamak", "Bilgileri analiz ederek raporlamak"], correctIndex: 0, explanation: "Güvenlik duvarı kurallarını tek tek yazmak doğrudan bir güvenlik operasyonu/uygulama işidir; CTI döngüsünün temel adımlarından biri değildir." },
-      { id: 2, question: "Siber istihbarat çalışmasında bilgi toplandıktan sonra ne yapılır?", options: ["Kaynağı doğrulamadan bütün verileri kabul etmek", "Raporları karar süreçlerinden ayrı tutmak", "Toplanan ham bilgileri yorumsuz yayımlamak", "Yalnızca şüpheli IP adreslerini listelemek", "Bilgiler analiz edilerek karar vermeye yardımcı bir sonuca dönüştürülür"], correctIndex: 4, explanation: "Toplanan ham bilgiler analiz edilip bağlama oturtularak karar vermeye yardımcı istihbarata dönüştürülür." },
-      { id: 3, question: "Şüpheli bir IP adresinin herhangi bir yorum eklenmeden listeye yazılması neye örnektir?", options: ["Müdahale kararı", "Operasyonel rapor", "Analiz edilmiş istihbarat", "Ham veri", "Stratejik değerlendirme"], correctIndex: 3, explanation: "Bağlam veya yorum eklenmemiş tekil kayıt ham veridir (data)." },
-      { id: 4, question: "Birden fazla kayıt incelenip \"bu IP sık sık bağlantı kuruyor\" sonucuna ulaşılmıştır. Bu sonuç öncelikle nedir?", options: ["Bilgi", "Ham veri", "Risk azaltma kararı", "Güvenlik politikası", "Olay müdahale işlemi"], correctIndex: 0, explanation: "Ham verilerin incelenip anlamlı bir gözleme/örüntüye dönüştürülmesi bilgi (information) düzeyidir." },
-      { id: 5, question: "Siber tehdit istihbaratının temel amacı hangisidir?", options: ["Yalnızca tarama sonuçlarını listelemek", "Yalnızca ham logları saklamak", "Tehditler hakkında analiz yapıp güvenlik kararlarını desteklemek", "Şüpheli adresleri açıklamasız sıralamak", "Güvenlik olaylarına ilişkin kayıtları yedeklemek"], correctIndex: 2, explanation: "CTI'nin temel amacı tehditleri analiz ederek kurumun güvenlik kararlarını desteklemektir." },
-      { id: 6, question: "İyi hazırlanmış bir tehdit istihbaratı raporunda ne bulunmalıdır?", options: ["Tehdidin ne anlama geldiği ve hangi önlemlerin alınabileceği", "Tehdidin kuruma etkisini hiç değerlendirmemek", "Ham kayıtları doğrudan karar olarak sunmak", "Raporu yalnız IP adresleriyle sınırlandırmak", "Güvenlik önerilerini raporun dışında bırakmak"], correctIndex: 0, explanation: "İyi bir CTI raporu tehdidin kurum için anlamını (bağlam/etki) ve uygulanabilir önlem önerilerini içerir." },
-      { id: 7, question: "Siber uzay kavramı aşağıdakilerden hangisini kapsar?", options: ["Yalnız kablosuz bağlantılar", "Sadece çevrimiçi mesajlaşma uygulamaları", "Yalnızca fiziksel veri merkezleri", "Bilginin işlendiği, saklandığı ve aktarıldığı dijital sistemler ve ağlar", "Sadece internet üzerinden sunulan web sayfaları"], correctIndex: 3, explanation: "Siber uzay; bilginin işlendiği, saklandığı ve aktarıldığı tüm dijital sistemleri ve ağları kapsar." },
-      { id: 8, question: "Sun Tzu'nun \"düşmanını ve kendini bil\" düşüncesi istihbarat açısından ne anlatır?", options: ["Yalnızca saldırganın kullandığı araçları bilmek", "Kendi imkânlarını değerlendirmeden saldırıya odaklanmak", "Karar vermeden önce hem tehdidi hem kendi imkânlarını anlamayı", "Yalnızca geçmiş çatışmaların sonuçlarını incelemek", "Tehdit bilgisi toplamadan savunma kararı vermek"], correctIndex: 2, explanation: "Sağlıklı bir savunma/karar için hem tehdidi hem de kurumun kendi zafiyet ve imkânlarını bilmek gerekir." },
-      { id: 9, question: "Steganografi hangi amaçla kullanılır?", options: ["Mesajın varlığını başka bir dosya veya içerik içine gizlemek", "İletişimi şifreli kanal üzerinden göndermek", "Mesajın içeriğini anahtarla okunamaz hâle getirmek", "Mesajın göndericisini dijital imzayla doğrulamak", "Dosyanın özet değerini hesaplamak"], correctIndex: 0, explanation: "Steganografi mesajın içeriğini değil, bizzat varlığını başka bir medya/dosya içine gizler." },
-      { id: 10, question: "Sezar şifrelemesinde harflere ne yapılır?", options: ["Sözcüklerin ağ trafiğinde şifreli aktarılması", "Alfabede belirli sayıda sıra kaydırılır", "Dosyanın dijital olarak imzalanması", "Harflerin sırası değiştirilmeden gizli bir resme saklanması", "Mesajın özet değerini hesaplanması"], correctIndex: 1, explanation: "Sezar şifrelemesi, alfabedeki her harfi sabit bir sayı kadar kaydıran yer değiştirme (substitution) yöntemidir." },
-      { id: 11, question: "Tannenberg örneği, askerî haberleşme konusunda hangi dersi verir?", options: ["Askerî mesajların yalnız fiziksel belgelerle iletilebildiğini", "Korunmadan gönderilen mesajlar rakip tarafından kullanılabilir", "Sinyal bilgilerinin operasyonları etkilemediğini", "Şifreli iletişimin düşmanı tamamen durdurduğunu", "Haberleşme mesajlarının kendi başına güvenli olduğunu"], correctIndex: 1, explanation: "Tannenberg Savaşı'nda şifresiz gönderilen telsiz mesajlarının düşman tarafından okunması kritik yenilgiye yol açmıştır." },
-      { id: 12, question: "Zimmermann Telgrafı hangi tarihî gelişmeyle ilişkilidir?", options: ["Enigma mesajlarının çözülmesi", "İkinci Dünya Savaşı'nın başlaması", "ABD'nin I. Dünya Savaşı'na katılmasına yönelik kamuoyunun etkilenmesi", "1988 Morris solucanı olayı", "Stuxnet'in ortaya çıkışı"], correctIndex: 2, explanation: "Zimmermann Telgrafı'nın çözülüp yayımlanması, ABD'nin I. Dünya Savaşı'na girme sürecini hızlandırmıştır." },
-      { id: 13, question: "II. Dünya Savaşı'nda Bletchley Park'ta hangi alanda çalışmalar yapılmıştır?", options: ["İlk ticari antivirüs kampanyalarının yürütülmesi", "I. Dünya Savaşı telsizlerinin kurulması", "Erken dönem siber olay müdahale merkezlerinin açılması", "Modern tehdit verisi standartlarının tasarlanması", "Alman Enigma şifreli mesajlarının çözülmesi"], correctIndex: 4, explanation: "Bletchley Park, II. Dünya Savaşı'nda Alman Enigma şifrelerinin çözüldüğü merkezdir." },
-      { id: 14, question: "COMINT ile ELINT arasındaki fark hangisidir?", options: ["COMINT yalnız radarı, ELINT yalnız e-postayı inceler", "COMINT fiziksel keşif, ELINT insan kaynaklı bilgi toplamadır", "COMINT açık kaynakları, ELINT zararlı yazılımı inceler", "COMINT haberleşme sinyalleriyle, ELINT haberleşme dışı elektronik sinyallerle ilgilenir", "COMINT iletişim dışı, ELINT haberleşme sinyallerini inceler"], correctIndex: 3, explanation: "COMINT haberleşme sinyallerini, ELINT ise radar gibi haberleşme dışı elektronik emisyonları inceler." },
-      { id: 15, question: "APT kavramında saldırganın hangi özelliği öne çıkar?", options: ["Sadece herkese açık verileri incelemesi", "Belirli bir hedefe uzun süre ve ısrarla odaklanması", "Hedef seçmeden toplu reklam bağlantıları göndermesi", "Yalnız otomatik güvenlik güncellemeleri hazırlaması", "Tek denemelik ve gelişigüzel saldırılar yapması"], correctIndex: 1, explanation: "APT (Gelişmiş Kalıcı Tehdit), belirli bir hedefe uzun süreli, gizli ve ısrarlı saldırılar yürütmesiyle öne çıkar." },
-      { id: 16, question: "1988 Morris solucanı olayı sonrasında hangi tür güvenlik yapılanması önem kazandı?", options: ["MITRE ATT&CK çerçevesinin yayımlanması", "CVSS puanlamasının ortaya çıkması", "TLP paylaşım etiketlerinin geliştirilmesi", "STIX veri yapısının tanımlanması", "Bilgisayar olaylarına müdahale ve koordinasyon merkezleri (CERT/CC)"], correctIndex: 4, explanation: "1988 Morris solucanı sonrasında CERT/CC gibi olay müdahale ve koordinasyon merkezleri kurulmaya başlandı." },
-      { id: 17, question: "CERT/CC gibi merkezlerin önemli görevlerinden biri hangisidir?", options: ["Güvenlik açıklarını herkesten gizlemek", "Yalnızca güvenlik ürünü satmak", "Güvenlik açıkları hakkında taraflar arasında koordinasyon sağlamak", "Kurumların pazarlama çalışmalarını yönetmek", "Tehditleri doğrulamadan yayımlamak"], correctIndex: 2, explanation: "CERT/CC merkezleri güvenlik açıkları ve siber olaylar konusunda kurumlar/taraflar arası koordinasyonu sağlar." },
-      { id: 18, question: "Mandiant APT1 raporunun tehdit istihbaratına katkısı hangisidir?", options: ["Sadece fiziksel saldırıların izlenmesini ele alması", "Farklı saldırı olaylarının belirli bir tehdit grubuyla ilişkilendirilebileceğini göstermesi", "Teknik göstergelerin analizde kullanılamayacağını savunması", "Her siber saldırının aynı yöntemle yapıldığını göstermesi", "Tehdit gruplarının izlenemeyeceğini göstermesi"], correctIndex: 1, explanation: "Mandiant APT1 raporu, farklı olayların teknik kanıtlarla belirli bir tehdit aktörüne (attribution) bağlanabileceğini göstermiştir." },
-      { id: 19, question: "Bir CTI ekibi rapor hazırlıyor fakat raporlar hiçbir kararda kullanılmıyorsa asıl eksik nedir?", options: ["Çok fazla teknik gösterge toplanması", "Veri kaynaklarının birbirinden farklı olması", "Raporların farklı ekiplerden bilgi içermesi", "İstihbaratın uygulamada kararları desteklememesi", "İstihbaratın daha sık aralıklarla raporlanması gerektiği"], correctIndex: 3, explanation: "İstihbarat karar alıcılar için eyleme dönüştürülebilir olmalı ve uygulamada kararları desteklemelidir." },
-      { id: 20, question: "Tehdit istihbaratı çalışmasına başlarken ilk hangi soru sorulmalıdır?", options: ["İlk etapta hangi veri sağlayıcısının kullanılacağını", "Hangi log toplama aracının kurulacağını", "Raporun hangi dosya biçiminde sunulacağını", "Toplanacak ilk teknik göstergelerin sayısını", "Bu bilgiye kim ihtiyaç duyuyor ve hangi karar için kullanılacak?"], correctIndex: 4, explanation: "Planlama/İhtiyaç belirleme aşamasında ilk olarak hedef kitle ve alınacak kararlar (PIR) belirlenir." },
-      { id: 21, question: "ISO/IEC 7498-2:1989 tehdit sınıflandırmasında aşağıdakilerden hangisi yer almaz?", options: ["Kazara tehdit", "İç kaynaklı ve dış kaynaklı şeklindeki ayrı bir matris ekseni", "Aktif tehdit", "Pasif tehdit", "Kasıtlı tehdit"], correctIndex: 1, explanation: "ISO/IEC 7498-2:1989'da tehditler aktif/pasif ve kazara/kasıtlı olarak ele alınır; ayrı bir iç/dış kaynaklı matris ekseni yer almaz." },
-      { id: 22, question: "Microsoft'un STRIDE modelindeki tehdit kategorilerinden biri hangisi değildir?", options: ["Repudiation (İnkâr)", "Elevation of Privilege (Yetki yükseltme)", "Spoofing (Kimlik sahteciliği)", "Fidye yazılımı kampanyası düzenleme", "Tampering (Veriyi değiştirme)"], correctIndex: 3, explanation: "STRIDE: Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, Elevation of Privilege." },
-      { id: 23, question: "Ders sunumundaki NATO yaklaşımına göre basitleştirilmiş risk ifadesi hangisidir?", options: ["Risk = Yalnız Zafiyet", "Risk = Sadece Koruma Seviyesi", "Risk = Tehdit - Zafiyet", "Risk = Yalnız Tehdit", "Risk = Tehdit + Zafiyet"], correctIndex: 4, explanation: "Sunumdaki basitleştirilmiş ifadeye göre risk, tehdit ve zafiyetin bir araya gelmesiyle (Tehdit + Zafiyet) oluşur." },
-      { id: 24, question: "MITRE ATT&CK taktikleri için aşağıdaki açıklamalardan hangisi yanlıştır?", options: ["Persistence: Sisteme erişimi sürdürmek", "Lateral Movement: Diğer sistemlere geçmek", "Defense Evasion: Tespit edilmekten kaçınmak", "Credential Access: Kimlik bilgilerini ele geçirmek", "Exfiltration (Dışarı sızdırma): Yönetici yetkisi kazanmak"], correctIndex: 4, explanation: "Exfiltration verinin dışarı sızdırılmasıdır; yönetici yetkisi kazanmak Privilege Escalation taktiğidir." },
-      { id: 25, question: "Bir sel felaketinin veri merkezini çalışamaz hâle getirmesi neden güvenlik tehdidi sayılır?", options: ["Çünkü doğal olaylar sadece fiziksel tesisleri etkiler", "Dijital sistemlerin hizmet vermesini engelleyebildiği için", "Çünkü her tehdit mutlaka bir saldırgan tarafından oluşturulur", "Çünkü yalnız bilgi hırsızlığı güvenlik riski doğurur", "Çünkü hizmet kesintileri güvenlikle ilgili değildir"], correctIndex: 1, explanation: "Bilgi güvenliğinin erişilebilirlik (availability) ilkesini bozup dijital sistemlerin hizmet vermesini engellediği için tehdittir." },
-      { id: 26, question: "Pasif tehditler genellikle hangi davranışla ilişkilidir?", options: ["Veriyi değiştirmeden gizlice izleme veya dinleme", "Servisi kullanılamaz hâle getirme", "Mevcut verileri silme", "Dosyayı değiştirme", "Sisteme yetkisiz kod yerleştirme"], correctIndex: 0, explanation: "Pasif tehditler sistemin işleyişini veya veriyi değiştirmeden dinleme/izleme yapar." },
-      { id: 27, question: "Muhasebe çalışanına yöneticiden gelmiş gibi sahte ödeme talimatı gönderilmesi hangi saldırıdır?", options: ["Sistemde yama eksikliği nedeniyle kod çalıştırma", "Web sitesini hizmet dışı bırakma", "Ağ trafiğinde paket kaybı oluşturma", "İş e-postası sahteciliği (BEC)", "Kullanıcıların şifresini teknik yöntemle kırma"], correctIndex: 3, explanation: "Yönetici veya iş ortağı taklidiyle sahte ödeme talimatı gönderilmesi BEC (Business Email Compromise) saldırısıdır." },
-      { id: 28, question: "Sosyal mühendislik saldırıları en çok hangi zayıflıktan yararlanır?", options: ["İnsanların güvenme, korkma veya acele etme eğiliminden", "Yalnız ağ cihazlarının teknik açıklarından", "Sadece işletim sistemi güncelleme hatalarından", "Şifreleme algoritmasının tasarımından", "İnternet yönlendiricisinin yapılandırmasından"], correctIndex: 0, explanation: "Sosyal mühendislik teknik açıklardan ziyade insan psikolojisini (güven, korku, aciliyet) istismar eder." },
-      { id: 29, question: "Bir bulut klasörünün yanlışlıkla herkese açık hâle getirilmesi hangi zafiyettir?", options: ["Sistem kaynağının doğal afetten etkilenmesi", "Güncellenmemiş yazılımdaki kod hatası", "Yanlış güvenlik yapılandırması", "Kullanıcının sahte e-postaya inanması", "Ağa gönderilen trafik saldırısı"], correctIndex: 2, explanation: "Erişim izinlerinin hatalı ayarlanması yanlış güvenlik yapılandırması (misconfiguration) zafiyetidir." },
-      { id: 30, question: "CVE numaraları ne işe yarar?", options: ["Bilinen güvenlik açıklarına ortak ve benzersiz kimlik vermeye", "Açığın riskini tek başına sıfırlamak", "Güvenlik güncellemesini otomatik yüklemek", "Zafiyetin sömürüldüğünü kesin olarak bildirmek", "Zafiyetin kurumda mutlaka bulunduğunu göstermek"], correctIndex: 0, explanation: "CVE (Common Vulnerabilities and Exposures), bilinen güvenlik açıklarına standart ve benzersiz kimlik verir." },
-      { id: 31, question: "CVSS puanı güvenlik ekiplerine hangi konuda yardımcı olur?", options: ["Güvenlik açığının ciddiyetini değerlendirmeye", "Saldırganın gerçek kimliğini kesinleştirmeye", "Tüm sistemlerin güvenli olduğunu kanıtlamaya", "Güvenlik olayının failini atamaya", "Güvenlik açığını otomatik olarak kapatmaya"], correctIndex: 0, explanation: "CVSS, güvenlik açıklarının teknik ciddiyetini/önem derecesini puanlayarak önceliklendirmeye yardımcı olur." },
-      { id: 32, question: "Henüz yaması bulunmayan bir güvenlik açığının saldırıda kullanılması hangi terimle ilişkilidir?", options: ["Düzenli olarak yamalanan eski bir açıklık", "Saldırganın kullanmadığı belgelenmiş bir açıklık", "Güvenlik yaması yayımlanmış sıradan bir sürüm hatası", "Yalnız şifre politikası eksikliği", "Zero-day (sıfırıncı gün)"], correctIndex: 4, explanation: "Üreticinin henüz yama yayımlamadığı güvenlik açıklarının istismarına zero-day saldırısı denir." },
-      { id: 33, question: "Log4j açığı neden ciddi bir güvenlik sorunu oluşturmuştur?", options: ["Kullanıcının sosyal medya hesabının kilitlenmesi", "Kimlik doğrulamada yalnız zayıf parola bulunması", "Uygulamanın verileri otomatik olarak şifrelemesi", "Saldırının yalnız ağ trafiğini yavaşlatması", "Bazı koşullarda uzaktan kötü amaçlı kod çalıştırılabilmesine olanak vermesi"], correctIndex: 4, explanation: "Log4j (Log4Shell), uzaktan kötü amaçlı kod çalıştırmaya (RCE) olanak tanıdığı ve çok yaygın kullanıldığı için kritik olmuştur." },
-      { id: 34, question: "Temel amacı saldırılardan para kazanmak olan grup hangi tehdit aktörü türüdür?", options: ["Olay müdahale ekibi", "Bir kurumun savunma analistleri", "Devlet kurumunun güvenlik test ekibi", "Siber suç grubu", "Güvenlik açığını bildiren araştırmacılar"], correctIndex: 3, explanation: "Finansal/maddi kazanç motivasyonuyla hareket eden gruplar siber suç grubu (cybercriminal) olarak sınıflandırılır." },
-      { id: 35, question: "Anonymous'un Operation Payback eylemleri hangi aktör türüyle ilişkilendirilir?", options: ["Güvenlik yazılımı üreticisi", "Hacktivist (dijital aktivist)", "Kurumsal olay müdahale takımı", "Ağ bakım ve destek ekibi", "Maddi kazanç amaçlı siber suç grubu"], correctIndex: 1, explanation: "Anonymous gibi siyasi/ideolojik mesaj amaçlı eylemler yapan gruplar hacktivisttir." },
-      { id: 36, question: "Stuxnet olayında hangi sistemler özellikle hedef alınmıştır?", options: ["Sadece sosyal medya hesaplarının ele geçirilmesi", "Çok sayıda rastgele spam e-posta gönderilmesi", "Endüstriyel kontrol sistemleri", "Yalnız kişisel dosyaların fidye için kilitlenmesi", "Web sitelerine reklam yerleştirilmesi"], correctIndex: 2, explanation: "Stuxnet, endüstriyel kontrol sistemlerini (ICS/SCADA) hedef alan öncü siber saldırılardandır." },
-      { id: 37, question: "TTP kısaltmasındaki \"Teknik\" neyi anlatır?", options: ["Kurumun güvenlik bütçesini", "Saldırganın genel hedefini", "Saldırganın hedefe ulaşmak için kullandığı yöntemi", "Mağdurun sektörünü", "Saldırının gerçekleştiği tarihi"], correctIndex: 2, explanation: "TTP'de Taktik hedefi (ne/neden), Teknik ise bu hedefe ulaşmak için kullanılan yöntemi (nasıl) anlatır." },
-      { id: 38, question: "MITRE ATT&CK çerçevesi ne için kullanılır?", options: ["Yalnızca ağ adresi tahsis etmek", "Güvenlik yaması yayımlamak", "Kurumların çalışanlarını listelemek", "Saldırganların taktik ve tekniklerini ortak biçimde açıklamak için", "Sunucu donanımlarını sınıflandırmak"], correctIndex: 3, explanation: "MITRE ATT&CK, gerçek dünya gözlemlerine dayanan saldırgan taktik ve tekniklerinin ortak bilgi tabanıdır." },
-      { id: 39, question: "Diamond Model'in temel unsurlarından biri hangisidir?", options: ["Olay raporunun uzunluğu", "Saldırganın kullandığı altyapı (Infrastructure)", "Güvenlik yamasının çıkış tarihi", "Toplam olay müdahale süresi", "Kurumun genel risk puanı"], correctIndex: 1, explanation: "Diamond Model'in 4 temel köşesi: Adversary (Saldırgan), Capability (Kabiliyet), Infrastructure (Altyapı) ve Victim (Kurban)." },
-      { id: 40, question: "Victimology (kurban analizi) neyi araştırır?", options: ["Saldırganın en sık kullandığı teknik hangisidir?", "Saldırıda hangi zararlı yazılım kullanılmıştır?", "Saldırganların kimleri ve neden hedeflediğini", "Şüpheli IP adresleri hangi ülkelerdedir?", "Olayın teknik kayıtları hangi gün oluşmuştur?"], correctIndex: 2, explanation: "Victimology, tehdit aktörlerinin hangi kurum/kişileri ve hangi motivasyonla hedeflediğini inceler." },
-      { id: 41, question: "Tehdit manzarası (Threat Landscape) neyi ifade eder?", options: ["Bir çalışanın tekil e-posta kaydı", "Tehdit aktörleri, açıklar, saldırı yöntemleri ve savunmaların genel durumunu", "Yalnız tek bir zararlı yazılımın dosya adı", "Sadece kurumdaki açık portların listesi", "Sadece bir güvenlik cihazının özelliği"], correctIndex: 1, explanation: "Threat Landscape; mevcut tehdit aktörleri, zafiyetler, saldırı yöntemleri ve savunma eğilimlerinin genel tablosudur." },
-      { id: 42, question: "Tehdit manzarası neden düzenli olarak yeniden değerlendirilir?", options: ["Yeni açıklar ve saldırgan yöntemleri ortaya çıkabildiği için", "Savunma önlemlerinin hiç değişmemesi", "Kurumların risklerinin sabit kalması", "Bütün tehditlerin aynı teknikleri kullanması", "Yeni güvenlik açıklarının ortaya çıkmaması"], correctIndex: 0, explanation: "Siber tehditler dinamiktir; sürekli yeni zafiyetler ve saldırı yöntemleri ortaya çıktığı için düzenli değerlendirme şarttır." },
-      { id: 43, question: "SamSam fidye yazılımı örneğinde öne çıkan yaklaşım hangisidir?", options: ["Yalnız cihazların hızının düşürülmesi", "Sadece tarayıcı reklamlarının gösterilmesi", "Seçilen kurumlara yönelik hedefli saldırılar", "Genel amaçlı web trafiğinin ölçülmesi", "Her kullanıcıya aynı anda rastgele e-posta gönderilmesi"], correctIndex: 2, explanation: "SamSam, rastgele dağıtım yerine özellikle seçilmiş kurumlara yönelik hedefli fidye yazılımı saldırılarıyla bilinir." },
-      { id: 44, question: "\"Zafiyet\" ile \"istismar\" arasındaki farkı hangisi doğru açıklar?", options: ["Zafiyet saldırı raporudur, istismar güncelleme işlemidir", "Zafiyet saldırganın amacı, istismar ağ cihazıdır", "Zafiyet güvenlik önlemi, istismar yedeklemedir", "Zafiyet bir rapor türü, istismar kurumsal stratejidir", "Zafiyet sistemdeki açıklıktır, istismar ise bu açıklıktan yararlanmadır"], correctIndex: 4, explanation: "Zafiyet (vulnerability) sistemdeki zayıflık/açıklıktır; istismar (exploit) ise bu açıklıktan yararlanma eylemi/kodudur." },
-      { id: 45, question: "USB bellekle hedef bilgisayara zararlı dosya ulaştırılması hangi saldırı vektörüne örnektir?", options: ["Tedarikçi güncellemesi üzerinden saldırı", "E-posta bağlantısı üzerinden saldırı", "İnternet sitesinden indirme yoluyla saldırı", "Fiziksel ortam üzerinden saldırı", "Uzak ağ servisi üzerinden saldırı"], correctIndex: 3, explanation: "USB bellek gibi donanımlarla zararlı ulaştırmak fiziksel ortam saldırı vektörüdür." },
-      { id: 46, question: "Kimlik avı (phishing) e-postasında saldırgan genellikle neyi amaçlar?", options: ["Sistemin belirli aralıklarla yeniden başlaması", "Log kayıtlarının arşivlenmesi", "Ağ cihazının otomatik yama kurması", "Alıcıyı kandırarak bağlantıya tıklatmak veya bilgi vermesini sağlamak", "Sunucunun disk alanının dolması"], correctIndex: 3, explanation: "Phishing, alıcıyı aldatarak zararlı bağlantıya tıklatmayı, dosya açtırmayı veya kimlik bilgilerini vermesini amaçlar." },
-      { id: 47, question: "Gerçek alan adına çok benzeyen, küçük yazım farkı bulunan sahte alan adı kullanma tekniği hangisidir?", options: ["Typosquatting", "Trafiği şifreli tünelden geçirmek", "Kurum ağına ayrı VLAN tanımlamak", "Dosyanın dijital imzasını doğrulamak", "Kimlik avı sayfası için normal marka alan adı kullanmak"], correctIndex: 0, explanation: "Typosquatting, gerçek alan adlarına çok benzeyen ve yazım hatası barındıran sahte alan adlarının kaydedilmesidir." },
-      { id: 48, question: "Zararlı reklamlar aracılığıyla kullanıcının kötü amaçlı içeriğe yönlendirilmesine ne denir?", options: ["Sadece güvenlik açığı taraması", "Malvertising (zararlı reklamcılık)", "Alan adı kimlik doğrulaması", "Güvenli reklam engelleme hizmeti", "Güncelleme paketinin doğrulanması"], correctIndex: 1, explanation: "Çevrimiçi reklam ağları üzerinden zararlı kod/yönlendirme dağıtılmasına malvertising denir." },
-      { id: 49, question: "Saldırganın hedef kişilerin sık ziyaret ettiği bir siteyi saldırı için kullanması hangi yöntemdir?", options: ["DNS sunucusuna erişim yetkisi vermek", "Sadece rastgele IP adresleri taramak", "Doğrudan kurumsal VPN parolası denemek", "Yalnız e-posta ekleriyle dağıtım yapmak", "Watering hole (sulama deliği)"], correctIndex: 4, explanation: "Hedef grubun sık ziyaret ettiği meşru bir web sitesinin ele geçirilerek tuzak kurulması watering hole saldırısıdır." },
-      { id: 50, question: "Magecart türü saldırılar özellikle hangi verileri çalmayı hedefler?", options: ["Ağ yönlendiricisinin protokol tablosunu", "Sunucunun yedekleme zamanını", "Sistem yöneticisi oturum günlüklerini", "İşletim sistemi çekirdek sürümünü", "Çevrimiçi alışverişte girilen ödeme kartı bilgilerini"], correctIndex: 4, explanation: "Magecart, e-ticaret sitelerindeki ödeme sayfalarından kredi/ödeme kartı bilgilerini çalar (digital skimming)." },
-      { id: 51, question: "Heartbleed açığı hangi güvenlik sorununa neden olabilir?", options: ["Sunucunun yalnızca görüntü ayarlarının değişmesine", "SSL/TLS sertifika süresinin uzamasına", "Otomatik antivirüs kurulmasına", "Kullanıcı hesaplarının otomatik olarak açılmasına", "Savunmasız sunucunun belleğinden hassas bilgilerin okunmasına"], correctIndex: 4, explanation: "OpenSSL Heartbleed açığı, sunucu belleğinden özel anahtarlar ve parolalar gibi hassas verilerin okunmasına yol açabilir." },
-      { id: 52, question: "NotPetya'nın M.E.Doc yazılımı üzerinden yayılması hangi saldırı türüdür?", options: ["Sosyal mühendislikle telefon araması", "Tedarik zinciri saldırısı", "Sadece doğrudan port taraması", "Yalnız kimlik kartı kopyalama", "Bağımsız bir cihazın fiziksel ele geçirilmesi"], correctIndex: 1, explanation: "Meşru bir üçüncü taraf yazılımın güncelleme mekanizmasının ele geçirilmesi tedarik zinciri (supply chain) saldırısıdır." },
-      { id: 53, question: "Cyber Kill Chain modelinde saldırı içeriğinin hedefe ulaştırıldığı aşama hangisidir?", options: ["Actions on Objectives (Hedefe yönelik eylemler)", "Reconnaissance (Keşif)", "Delivery (Teslimat)", "Installation (Kurulum)", "Command and Control (Komuta ve Kontrol)"], correctIndex: 2, explanation: "Delivery (Teslimat), silahlandırılmış zararlı içeriğin e-posta, web, USB vb. ile hedefe ulaştırıldığı aşamadır." },
-      { id: 54, question: "Cyber Kill Chain'de zararlı yazılımın sisteme yerleştirilmesi hangi aşamadır?", options: ["Weaponization (Silahlandırma)", "Installation (Kurulum)", "Actions on Objectives (Hedefe yönelik eylemler)", "Reconnaissance (Keşif)", "Delivery (Teslimat)"], correctIndex: 1, explanation: "Installation (Kurulum), istismar sonrası zararlı yazılımın sistemde kalıcı hâle getirilmesi aşamasıdır." },
-      { id: 55, question: "Ele geçirilen cihazın saldırgandan komut alması hangi aşamaya örnektir?", options: ["Command and Control (Komuta ve Kontrol)", "Delivery (Teslimat)", "Installation (Kurulum)", "Weaponization (Silahlandırma)", "Reconnaissance (Keşif)"], correctIndex: 0, explanation: "Command and Control (C2), ele geçirilen cihazın saldırganın sunucusuyla iletişim kurup komut aldığı aşamadır." },
-      { id: 56, question: "Cyber Kill Chain modeli savunmacıya hangi konuda yardımcı olur?", options: ["Saldırıyı farklı aşamalarda tespit etme ve durdurma noktalarını görmeye", "Saldırıların yalnızca zararlı dosya adlarını öğrenmeye", "Her olayda aynı aktörü kesin belirlemeye", "Tek aşamada bütün tehditleri otomatik engellemeye", "Kurumların sadece ağ trafiği miktarını ölçmeye"], correctIndex: 0, explanation: "Kill Chain, saldırıyı aşamalara bölerek her adımda hangi tespit ve engelleme kontrolünün uygulanabileceğini gösterir." },
-      { id: 57, question: "Savunmanın tek bir saldırı aşamasına bağlı olması neden risklidir?", options: ["Çünkü güvenlik izlemesi sadece olaydan sonra yapılır", "Çünkü saldırıların tespit edilmesi her zaman imkânsızdır", "O aşama aşıldığında başka koruma fırsatları yetersiz kalabilir", "Çünkü savunma yalnızca ilk aşamada mümkündür", "Çünkü tehdit aktörleri yalnız tek adım kullanır"], correctIndex: 2, explanation: "Derinlemesine savunma gerekir; tek bir katman/aşama aşıldığında yedek koruma fırsatları yetersiz kalır." },
-      { id: 58, question: "Saldırganın belirli bir kurum hakkında önceden araştırma yapıp ona özel plan hazırlaması hangi saldırı türüdür?", options: ["Herkese açık bağlantılara otomatik istek göndermek", "Hedef belirlemeden zararlı dosya dağıtmak", "Geniş kitleye rastgele kimlik avı e-postası göndermek", "Hedefli saldırı", "Çok sayıda rastgele IP adresini taramak"], correctIndex: 3, explanation: "Belirli bir hedef kurum üzerine ön araştırma yapıp özel plan hazırlamak hedefli saldırıdır (targeted attack)." },
-      { id: 59, question: "MITRE ATT&CK'te \"Persistence\" (Kalıcılık) neyi anlatır?", options: ["İlk kez hedefi internette araştırması", "Kurumun raporu ortaklarla paylaşması", "Saldırganın sistemdeki erişimini sürdürebilmesini", "Zararlı dosyayı başka bir mağdura göndermesi", "Saldırganın olay kayıtlarını dışarıya aktarması"], correctIndex: 2, explanation: "Persistence, yeniden başlatma veya kimlik bilgisi değişimine rağmen sistemde erişimi sürdürme yöntemleridir." },
-      { id: 60, question: "Bir saldırgan ilk ele geçirdiği sunucudan başka sunuculara doğru ilerliyorsa ne yapıyordur?", options: ["İlk ağ keşif raporunu yazması", "Yalnız ana sunucunun yedeğini alması", "Güvenlik yazılımını lisanslaması", "Ağ içinde yanal hareket ederek ilerleme", "Tek cihazdaki logları arşivlemesi"], correctIndex: 3, explanation: "Ağ içinde bir sistemden diğer sistemlere sıçrama yanal hareket (Lateral Movement) olarak adlandırılır." },
-      { id: 61, question: "Bir kurum CTI (tehdit istihbaratı) programı başlatmadan önce neyi belirlemelidir?", options: ["İlk raporun hangi biçimde yayımlanacağını", "Hangi güvenlik aracının önce satın alınacağını", "Hangi kullanıcıya, hangi amaç için istihbarat sağlanacağını", "Hangi veri akışlarının ücretsiz olduğunu", "Ağda kaç IP adresi bulunduğunu"], correctIndex: 2, explanation: "Program başlamadan önce istihbaratın kime ve hangi karar/amaç için üretileceği netleştirilmelidir." },
-      { id: 62, question: "NIST siber güvenlik çerçevesindeki \"Recover\" işlevi neyi amaçlar?", options: ["Kimlik bilgilerini ele geçirme yöntemlerini incelemeyi", "Tehdit aktörlerini takip etmeyi", "Saldırıyı ilk kez tespit etmeyi", "Bir olay sonrasında sistem ve hizmetleri yeniden çalışır duruma getirmeyi", "Şüpheli bağlantıları sınıflandırmayı"], correctIndex: 3, explanation: "Recover (Kurtarma), olay sonrasında etkilenen sistem ve hizmetleri normal çalışmaya döndürmeyi amaçlar." },
-      { id: 63, question: "NIST çerçevesindeki \"Detect\" işlevinin Türkçe karşılığı ve amacı hangisidir?", options: ["Protect: Koruyucu önlem uygulamak", "Identify: Varlıkları ve riskleri tanımak", "Tespit etme; şüpheli olayları fark etmek", "Respond: Tespit edilen olaya müdahale etmek", "Recover: Olaydan sonra hizmetleri geri getirmek"], correctIndex: 2, explanation: "Detect (Tespit etme), siber güvenlik olaylarını zamanında fark etmeye yönelik işlevdir." },
-      { id: 64, question: "Bir kurumda tehdit istihbaratı süreçleri yazılıdır ancak işler çoğunlukla elle yürütülmektedir. Bu durum Verisign modelinde hangi düzeye daha yakındır?", options: ["Ad hoc: Süreçlerin plansız ilerlemesi", "Proactive: Risklerin önceden araştırılması", "Optimized: Süreçlerin sürekli iyileştirilmesi", "Formal (Tanımlanmış)", "Automated: Süreçlerin otomatik yürütülmesi"], correctIndex: 3, explanation: "Süreçlerin yazılı/tanımlı olması ama henüz tam otomasyona geçilmemiş olması Formal (Tanımlanmış) düzeydir." },
-      { id: 65, question: "İstihbarat ekibinin gelecekteki tehditleri ve bilgi ihtiyaçlarını önceden düşünmesi hangi yaklaşımdır?", options: ["Initial: Yeni başlayan sınırlı uygulama", "Proactive (Proaktif)", "Reactive: Olaydan sonra tepki verme", "Ad hoc: Gerektikçe plansız çalışma", "Formal: Süreçleri yazılı hâle getirme"], correctIndex: 1, explanation: "Olay yaşanmadan önce tehditleri ve ihtiyaçları öngörerek hazırlık yapmak proaktif yaklaşımdır." },
-      { id: 66, question: "Bir analistin raporunu yöneticinin beklentisine göre değil kanıtlara göre hazırlaması hangi ilkeye uygundur?", options: ["Paylaşılabilirlik: Bilgiyi uygun taraflara iletme", "Güncellik: Eski bilgiyi yenileme", "Nesnellik (Tarafsızlık)", "Gizlilik: Bilgiye erişimi sınırlandırma", "Zamanlılık: Bilgiyi ihtiyaç anında ulaştırma"], correctIndex: 2, explanation: "Kanıtlara dayalı, önyargıdan ve beklenti baskısından uzak raporlama nesnellik (objektiflik) ilkesidir." },
-      { id: 67, question: "Tehdit istihbaratı raporunda sade dil ve hedef kitleye uygun anlatım kullanılması hangi özelliği güçlendirir?", options: ["Bilgilerin düzenli arşivlenmesi", "Saldırı göstergelerinin otomatik toplanması", "Kaynağın puanlanması", "Anlaşılabilirlik ve erişilebilirlik", "Bilginin güvenli biçimde saklanması"], correctIndex: 3, explanation: "Sade ve hedef kitleye uygun anlatım, raporun anlaşılabilirliğini ve karar alıcılar için erişilebilirliğini artırır." },
-      { id: 68, question: "Bir CTI ekibi raporlar sayesinde olayların daha erken fark edildiğini gösteriyorsa neyi ölçüyor demektir?", options: ["Raporların toplam sayısını", "İstihbaratın güvenliğe sağladığı faydayı", "Kullanılan veri kaynaklarının lisans ücretini", "Analistlerin hazırladığı ek dosyaları", "Tehdit göstergelerinin yalnızca sayısını"], correctIndex: 1, explanation: "Tespit süresinin kısalması, istihbaratın güvenlik operasyonlarına sağladığı gerçek faydayı/değeri ölçer." },
-      { id: 69, question: "İstihbarat döngüsünün ilk aşamasında ne yapılır?", options: ["Yanıtlanması gereken sorular ve istihbarat ihtiyaçları belirlenir", "Olay sonrası sistemleri geri yüklemek", "Ham verilerden hemen rapor yayımlamak", "Müdahale önlemlerini tamamlamak", "Raporu kurum dışına dağıtmak"], correctIndex: 0, explanation: "İstihbarat döngüsü her zaman Yönlendirme/İhtiyaç Belirleme aşamasıyla başlar." },
-      { id: 70, question: "Analiz sırasında eksik bilgi fark eden istihbarat uzmanı ne yapmalıdır?", options: ["Yeni kanıt toplamayı reddetmelidir", "Gerekli yeni verileri toplamak için ilgili aşamaya dönmelidir", "Raporda belirsizlikleri gizlemelidir", "Eksik bilgiye rağmen kesin sonuç ilan etmelidir", "İlk varsayımı değiştirmemelidir"], correctIndex: 1, explanation: "İstihbarat döngüsü tekrarlıdır; eksik kanıt fark edildiğinde toplama aşamasına geri dönülür." },
-      { id: 71, question: "Toplanan verilerden anlamlı bir sonuç ve değerlendirme çıkarılması hangi faaliyettir?", options: ["Şüpheli dosyanın yedeklenmesi", "Kullanıcı hesabının kapatılması", "Güvenlik duvarının yeniden başlatılması", "Ham kayıtların saklanması", "Analiz"], correctIndex: 4, explanation: "Verilerin değerlendirilip anlamlı sonuca ve istihbarata dönüştürülmesi analiz faaliyetidir." },
-      { id: 72, question: "Binlerce güvenlik alarmı nedeniyle önemli saldırının gözden kaçması hangi soruna örnektir?", options: ["Çok faktörlü kimlik doğrulama", "Sistem güncellemelerinin tamamlanması", "Bilgi aşırı yüklenmesi", "Kaynak doğrulamanın artması", "Verilerin tekil biçimde sınıflandırılması"], correctIndex: 2, explanation: "Çok fazla alarm/veri nedeniyle kritik bulguların kaçırılması bilgi aşırı yüklenmesidir (alert fatigue / information overload)." },
-      { id: 73, question: "2013 Target veri ihlali, güvenlik ekiplerine hangi önemli dersi verir?", options: ["Üretilen uyarıların doğru yorumlanması ve dikkate alınması gerekir", "Üçüncü taraf erişimleri risk taşımaz", "Yalnızca alarm sayısını artırmak yeterlidir", "Tüm uyarılar değerlendirilmeden kapatılabilir", "Her güvenlik aracı tek başına yeterlidir"], correctIndex: 0, explanation: "Target ihlalinde güvenlik araçları uyarı üretmiş ancak bu uyarılar zamanında dikkate alınıp aksiyon alınmamıştır." },
-      { id: 74, question: "Bir kurumun üst yönetimi için uzun vadeli siber riskleri anlatan rapor hangi istihbarat türüdür?", options: ["Stratejik istihbarat", "Anlık bağlantı kaydı", "Tek bir şüpheli IP bildirimi", "Taktik: Zararlı dosya hashlerinin listelenmesi", "Teknik log incelemesi"], correctIndex: 0, explanation: "Üst yönetime yönelik uzun vadeli eğilim ve risk değerlendirmeleri stratejik istihbarattır." },
-      { id: 75, question: "Yakın dönem güvenlik operasyonlarının planlanmasında daha çok hangi istihbarat türü kullanılır?", options: ["Taktik: Güvenlik göstergelerini paylaşmak", "Tekil antivirüs alarmı", "Finansal bütçe değerlendirmesi", "Stratejik: Uzun vadeli riskleri belirlemek", "Operasyonel istihbarat"], correctIndex: 4, explanation: "Operasyonel istihbarat, yakın dönem kampanyaları ve saldırı hazırlıklarını planlamak için kullanılır." },
-      { id: 76, question: "Zararlı IP adresleri, alan adları ve dosya hashleri en çok hangi istihbarat düzeyinde kullanılır?", options: ["Stratejik: Yönetim için uzun vadeli değerlendirme", "Operasyonel: Kampanya ve tehdit faaliyetlerini anlama", "Sadece kurumsal politika geliştirme", "Genel sektör eğilim raporu", "Taktik istihbarat"], correctIndex: 4, explanation: "IoC'ler (IP, alan adı, dosya hashleri) doğrudan savunma araçlarında kullanılan taktik/teknik istihbarat verileridir." },
-      { id: 77, question: "WannaCry gibi yaygın bir saldırıda zararlı IP ve dosya hashlerinin paylaşılmasının amacı nedir?", options: ["Olay kayıtlarını silmek", "Bulaşmayı daha hızlı tespit edip önlemek", "Zararlı yazılımı yaygınlaştırmak", "Uyarıları kontrol etmeden kapatmak", "Risk değerlendirmesinden vazgeçmek"], correctIndex: 1, explanation: "IoC paylaşımı diğer kurumların aynı saldırıyı hızlıca tespit edip engellemesini sağlar." },
-      { id: 78, question: "\"Deter, Deny, Detect, Delay\" yaklaşımındaki \"Delay\" ne anlama gelir?", options: ["Deter: Caydırmak", "Assess: Değerlendirmek", "Detect: Tespit etmek", "Geciktirmek", "Deny: Engellemek"], correctIndex: 3, explanation: "Delay, saldırganın hedefine ulaşma hızını yavaşlatmak/geciktirmek anlamına gelir." },
-      { id: 79, question: "İsveç Peyniri Modeli'ne göre birden fazla güvenlik katmanının bulunması neden önemlidir?", options: ["Bir katmandaki zayıflık diğer katmanlarla telafi edilebilir", "Katmanlar arasındaki boşlukların önemli olmaması", "İstihbarat toplamaya gerek kalmaması", "Bir güvenlik aracının her olayı durdurması", "Tek katmanlı korumanın her zaman yeterli olması"], correctIndex: 0, explanation: "Her katmanda açıklar (delikler) olabilir; birden fazla katman birindeki zayıflığın diğerleriyle kapatılmasını sağlar." },
-      { id: 80, question: "Bir olaydan sonra müdahale sürecindeki eksiklikleri inceleyip önlem almak neyi sağlar?", options: ["Müdahale planını arşive kaldırmayı", "Olay incelemelerini iptal etmeyi", "Başarısız yöntemleri aynen sürdürmeyi", "Yeni tehditleri hiç izlememeyi", "Gelecekteki olaylara karşı müdahale kabiliyetini geliştirmeyi"], correctIndex: 4, explanation: "Alınan dersler (lessons learned) gelecekteki olaylara müdahale kabiliyetini sürekli geliştirir." },
-      { id: 81, question: "Bir güvenlik iddiası çok sayıda bağımsız olaydan elde edilen kanıtla destekleniyorsa genellikle ne olur?", options: ["Kanıtların doğruluğunun hiç kontrol edilmediği", "İncelenen olay sayısının sonucu etkilemediği", "Değerlendirmenin dayanağı güçlenir", "Tek kaynaktaki bilginin her zaman üstün olduğu", "Bütün raporların aynı güven değerine sahip olduğu"], correctIndex: 2, explanation: "Bağımsız ve çoklu kanıtlar analitik değerlendirmenin dayanağını ve güven düzeyini güçlendirir." },
-      { id: 82, question: "Tek bir siber olayın incelenmesiyle hazırlanan rapor neden dikkatli yorumlanmalıdır?", options: ["Çünkü olayın hangi gün yaşandığı bilinemez", "Çünkü tüm saldırılar aynı yöntemle gerçekleşir", "Çünkü her tekil rapor mutlaka yanlış hazırlanır", "Bulgular yalnızca sınırlı sayıda olaya dayanır", "Çünkü teknik kayıt içermez"], correctIndex: 3, explanation: "Tekil olaylara dayanan bulgular sınırlı bir resmi gösterdiği için genelleme yaparken dikkatli olunmalıdır." },
-      { id: 83, question: "Amirallik Kodunda (Admiralty Code) \"A1\" hangi durumu ifade eder?", options: ["Bilginin mutlaka gizli olduğunu", "Bir olayın birinci aşamada olduğunu", "Kaynağın tamamen güvenilir, bilginin tamamen inandırıcı olması", "Yalnızca paylaşım izni verildiğini", "Kaynağın belirsiz, bilginin doğrulanamaz olduğunu"], correctIndex: 2, explanation: "Amirallik Kodunda A = tamamen güvenilir kaynak, 1 = diğer bağımsız kaynaklarca doğrulanmış/tamamen inandırıcı bilgi." },
-      { id: 84, question: "Amirallik Kodunda harf ve rakamın ayrı kullanılması neyi sağlar?", options: ["Saldırının teknikleriyle kullanılan zararlıyı eşleştirmeyi", "Tespit zamanıyla müdahale zamanını ayırmayı", "Olayın önemiyle dosya boyutunu karşılaştırmayı", "Kaynak güvenilirliği ile bilgi inandırıcılığının ayrı puanlanmasını", "Saldırganın kimliğiyle kurbanın sektörünü kodlamayı"], correctIndex: 3, explanation: "Harf kaynağın güvenilirliğini (A–F), rakam ise bilginin inandırıcılığını (1–6) ayrı ayrı puanlar." },
-      { id: 85, question: "İstihbarat raporunda \"yüksek güvenle değerlendiriyoruz\" ifadesi ne anlama gelir?", options: ["Sonucun güçlü kanıtlara ve iyi desteklenen analize dayandığını", "İddianın kanıtsız ve rastgele yazıldığını", "Analistin kişisel tahminine dayandığını", "Kaynağın güvenilirliğinin bilinmediğini", "Konuyla ilgili hiçbir doğrulama yapılmadığını"], correctIndex: 0, explanation: "Yüksek güven düzeyi, sonucun kaliteli, tutarlı ve iyi desteklenmiş kanıtlara dayandığını gösterir." },
-      { id: 86, question: "İstihbarat raporunda güven düzeyinin belirtilmesi neden önemlidir?", options: ["Kaynak incelemesini gereksiz kılar", "Okuyucunun sonucun ne kadar güçlü desteklendiğini anlamasını sağlar", "Saldırı olasılığını sıfıra indirir", "Tüm raporları kesin bilgiye dönüştürür", "Her tehdidin kim tarafından yapıldığını belirler"], correctIndex: 1, explanation: "Güven düzeyi karar alıcının, değerlendirmenin ne kadar sağlam kanıta dayandığını tartmasını sağlar." },
-      { id: 87, question: "Beş haber sitesi aynı tek kaynaktan aldığı bilgiyi yayımlıyor. Bunları beş bağımsız kaynak sanmak hangi hatadır?", options: ["Taktik istihbarat paylaşımı", "Olayın teknik analizle incelenmesi", "Kanıtın zaman çizelgesine eklenmesi", "Dairesel raporlama", "Kaynağın bağımsız biçimde doğrulanması"], correctIndex: 3, explanation: "Aynı kaynaktan beslenen birden fazla yayını bağımsız doğrulama sanmak dairesel raporlama (circular reporting) hatasıdır." },
-      { id: 88, question: "Bir saldırganın başka bir grubu suçlu göstermek için sahte izler bırakmasına ne ad verilir?", options: ["Tehdit avcılığı: Gizli saldırı izlerini araştırmak", "Olay müdahalesi: Saldırıyı durdurmak", "Güvenlik yaması: Bilinen açığı düzeltmek", "Tedarik zinciri saldırısı: Sağlayıcı üzerinden yayılmak", "False flag (yanlış bayrak)"], correctIndex: 4, explanation: "Attribution'ı yanıltmak ve başka bir aktörü suçlu göstermek için sahte iz bırakmaya false flag denir." },
-      { id: 89, question: "Aynı zamanlarda yaşanan iki farklı saldırıyı yeterli kanıt olmadan tek kampanya saymak hangi hataya yol açabilir?", options: ["Belirsizliklerin raporda açıklanması", "Yanlış ilişkilendirme ve hatalı çıkarım", "Kaynakların birbirinden bağımsız doğrulanması", "Hipotezlerin kanıtla karşılaştırılması", "Olayların zaman çizelgesine göre incelenmesi"], correctIndex: 1, explanation: "Sadece zaman benzerliğine bakmak yanlış ilişkilendirme (misattribution) ve hatalı çıkarıma yol açar." },
-      { id: 90, question: "TLP:RED işaretli bir tehdit bilgisi nasıl paylaşılmalıdır?", options: ["Yalnızca belirtilen sınırlı kişiler veya görüşme kapsamında", "TLP:AMBER: Belirlenmiş sınırlar içinde paylaşmak", "Genel kamuya açık duyuruda yayımlamak", "TLP:GREEN: Topluluk içinde paylaşmak", "TLP:CLEAR: Kamuya açık paylaşım"], correctIndex: 0, explanation: "TLP:RED en kısıtlı düzeydir; yalnızca toplantı/görüşme kapsamındaki belirli katılımcılarla sınırlıdır." },
-      { id: 91, question: "TLP:GREEN bilgisinin paylaşımı için uygun yaklaşım hangisidir?", options: ["TLP:CLEAR gibi kamuya açık olarak yayımlanabilir", "İlgili topluluk içinde paylaşılabilir, kamuya açık yayımlanmaz", "Dağıtım kuralları belirtilmeden herkese gönderilir", "Mutlaka tüm sosyal medya kanallarında yayımlanır", "TLP:RED gibi sadece görüşmedeki kişilerle sınırlıdır"], correctIndex: 1, explanation: "TLP:GREEN bilgisi sektör/ilgili topluluk içinde paylaşılabilir ancak halka açık kanallarda yayımlanmaz." },
-      { id: 92, question: "TLP:AMBER işaretli rapor nasıl ele alınmalıdır?", options: ["Paylaşım kurum ve gerekli, izin verilen taraflarla sınırlandırılmalıdır", "TLP:CLEAR gibi serbestçe dağıtılabilir", "Herkesin erişimine açık olmalıdır", "TLP:RED gibi hiçbir kurumsal paylaşıma izin vermez", "Kısıtlama gerekmeden her dış ortağa gönderilebilir"], correctIndex: 0, explanation: "TLP:AMBER paylaşımı kurum ve bilmesi gereken izinli taraflarla sınırlandırır." },
-      { id: 93, question: "Başka bir kuruluşun hazırladığı tehdit raporunu kullanmadan önce ne kontrol edilmelidir?", options: ["Sadece raporun kaç kişiye ulaştığı", "Yalnızca raporun uzunluğu ve görsel sayısı", "Kaynağın güvenilirliği, bilginin güncelliği ve kurum için uygunluğu", "Sadece raporu yayımlayan şirketin büyüklüğü", "Yalnızca kullanılan teknik terim sayısı"], correctIndex: 2, explanation: "Dış raporlarda kaynak güvenilirliği, güncellik ve kurumun kendi ortamına uygunluğu kontrol edilmelidir." },
-      { id: 94, question: "Heartbleed açığı için yama yapıldıktan sonra neden anahtar ve parolalar da kontrol edilebilir?", options: ["Açık üzerinden daha önce hassas bilgiler ele geçirilmiş olabilir", "Anahtarlar hiçbir zaman ele geçirilemez", "Yama hiçbir olay kaydını etkilemez", "Yama bütün eski parolaları otomatik günceller", "Yama yalnızca performans iyileştirmesidir"], correctIndex: 0, explanation: "Yama gelecekteki sızıntıyı önler ancak yama öncesinde ele geçirilmiş olabilecek anahtar/parolaların yenilenmesi gerekir." },
-      { id: 95, question: "Stratejik tehdit raporlarında birden fazla olayın incelenmesi neden yararlıdır?", options: ["Her olay için aynı önlemin yeterli olduğunu gösterir", "Teknik kanıt ihtiyacını tamamen ortadan kaldırır", "Gelecekteki tüm saldırıları kesin olarak tahmin eder", "Tüm saldırıların tek bir aktörce yapıldığını kanıtlar", "Uzun vadeli tehdit eğilimlerini görmeye yardımcı olur"], correctIndex: 4, explanation: "Çoklu olay analizi uzun vadeli eğilimleri (trendleri) ve sistematik riskleri görmeyi sağlar." },
-      { id: 96, question: "Bir siber olayın zaman çizelgesi (timeline) neden hazırlanır?", options: ["Tüm güvenlik uyarılarını topluca kapatmak için", "Saldırının adımlarını ve olayların sırasını görmek için", "Farklı kaynakların güvenilirliğini yok saymak için", "Olayın yalnızca son belirtisini kaydetmek için", "Saldırı aşamalarını karşılaştırmadan karar vermek için"], correctIndex: 1, explanation: "Zaman çizelgesi saldırının başlangıcını, adımlarını ve kronolojik sırasını net biçimde ortaya koyar." },
-      { id: 97, question: "\"Beş Neden\" (5 Whys) yönteminin amacı nedir?", options: ["İlk açıklamayı sorgulamadan kabul etmek", "Güvenlik sistemlerini beş defa yeniden başlatmak", "Beş ayrı güvenlik ürünü seçmek", "Sorunun sonuçlarını temel nedenle karıştırmak", "Sorunun görünen belirtisi yerine temel nedenini bulmak"], correctIndex: 4, explanation: "5 Whys (Beş Neden), yüzeydeki belirti yerine sorunun kök nedenine (root cause) inmeyi amaçlar." },
-      { id: 98, question: "Honeypot (bal küpü) sistemi neden kurulabilir?", options: ["Sistemlere otomatik güvenlik yaması kurmak için", "Bütün ağ verilerini kalıcı olarak silmek için", "Sadece normal kullanıcı bağlantılarını hızlandırmak için", "Saldırgan davranışlarını gözlemleyip bilgi toplamak için", "Kurum içi erişim izinlerini yönetmek için"], correctIndex: 3, explanation: "Honeypot, saldırganları çekip taktik, teknik ve araçlarını gözlemlemek için kurulan tuzak sistemdir." },
-      { id: 99, question: "Honeypot ile canary arasındaki temel fark hangisidir?", options: ["İkisi de yalnızca saldırı sonrası yedek alır", "Honeypot sadece ağ trafiğini şifreler", "Honeypot saldırganı gözlemlemeye, canary şüpheli erişimi haber vermeye yarar", "Canary yalnızca düzenli antivirüs taraması yapar", "İkisi de doğrudan koruma duvarı kurallarını yönetir"], correctIndex: 2, explanation: "Honeypot saldırgan davranışını gözlemler; canary (belirteç/dosya) ise yetkisiz erişildiğinde erken uyarı üretir." },
-      { id: 100, question: "Canary dosyasına beklenmedik erişim bildirimi gelirse ilk ne yapılmalıdır?", options: ["Uyarı incelemeden bütün kullanıcıları engellemelidir", "Uyarının her zaman saldırı olduğunu kesin kabul etmelidir", "Olay kaydı tutulmadan canary dosyası silinmelidir", "Aynı uyarılar her koşulda kapatılmalıdır", "Bildirim incelenmeli, erişimin yetkili olup olmadığı araştırılmalıdır"], correctIndex: 4, explanation: "İlk adım bildirimi doğrulamak ve erişimin yetkili/yanlış pozitif mi yoksa gerçek bir saldırı mı olduğunu araştırmaktır." },
-      { id: 101, question: "\"Gör, Anla, Paylaş, Kullan\" modelinde \"Anla\" aşaması neyi ifade eder?", options: ["Yalnızca dosyaları arşivlemek", "Toplanan bilgiyi inceleyip anlamlı hâle getirmeyi", "Gör: İlgili bilgileri toplamak", "Paylaş: Bulguları ilgili kişilere aktarmak", "Kullan: Bilgiye dayalı önlem almak"], correctIndex: 1, explanation: "\"Anla\" aşaması toplanan verilerin analiz edilip anlamlı hâle getirilmesini ifade eder." },
-      { id: 102, question: "İstihbaratın \"Kullan\" aşamasında ne beklenir?", options: ["Raporun sadece biçimlendirilmesi", "Bilgiye dayanılarak bir karar veya güvenlik önlemi alınması", "Kaynağın hiç incelenmemesi", "Raporun analiz edilmeden arşivlenmesi", "Verinin yalnız depolanması"], correctIndex: 1, explanation: "\"Kullan\" aşaması, üretilen istihbaratın karara veya somut güvenlik önlemine dönüştürülmesidir." },
-      { id: 103, question: "F3EAD modelinde \"Find\" (Bul) aşamasında ne yapılır?", options: ["Finish: Hedefe müdahale etmek", "Analyse: Bulguları değerlendirmek", "Disseminate: İstihbaratı paylaşmak", "İlgili tehdit veya hedef belirlenir", "Fix: Hedefi konumlandırıp doğrulamak"], correctIndex: 3, explanation: "F3EAD modelinde Find, ilgili tehdit veya hedefin tespit/belirleme aşamasıdır." },
-      { id: 104, question: "F3EAD modelinde \"Finish\" aşamasına hangisi örnek olabilir?", options: ["Find: Tehdidi belirlemek", "Fix: Hedefi doğrulamak", "Analyse: Bulguları yorumlamak", "Disseminate: Sonuçları paylaşmak", "Tespit edilen tehdide müdahale edilip zararlı etkinliğin durdurulması"], correctIndex: 4, explanation: "Finish, doğrulanan tehdide müdahale edilip etkisizleştirildiği/durdurulduğu aşamadır." },
-      { id: 105, question: "F3EAD modelinde \"Exploit\" adımı neyi amaçlar?", options: ["Disseminate: Raporu ilgili tarafa aktarmak", "Müdahale edilen hedeften kanıt ve yeni bilgi elde etmek", "Find: Hedefi ilk kez belirlemek", "Fix: Hedefi konumlandırmak", "Finish: Tehdide müdahale etmek"], correctIndex: 1, explanation: "Exploit, müdahale edilen hedeften yeni kanıt, IoC ve istihbarat elde etmeyi amaçlar." },
-      { id: 106, question: "D3A modelinde planlama ve karar verme neden önemlidir?", options: ["Kanıtların karar aşamasında göz ardı edilmesi", "Önceliklerin hiç belirlenmemesi", "Kararların yalnızca müdahale bittikten sonra verilmesi", "Hangi hedefe, ne zaman ve nasıl müdahale edileceğini belirlemek için", "Her hedefe aynı işlemin uygulanması"], correctIndex: 3, explanation: "D3A'daki Decide (Karar) aşaması kaynakları önceliklendirip ne zaman ve nasıl müdahale edileceğini belirler." },
-      { id: 107, question: "D3A modelindeki \"Assess\" (Değerlendir) aşamasında ne yapılır?", options: ["Detect: Şüpheli faaliyeti tespit etmek", "Deliver: Görevi ilgili ekibe iletmek", "Find: Hedefi araştırmak", "Müdahalenin işe yarayıp yaramadığı kontrol edilir", "Decide: Kararı ve öncelikleri belirlemek"], correctIndex: 3, explanation: "Assess (Değerlendir), uygulanan müdahalenin etkinliğinin kontrol edildiği geri bildirim aşamasıdır." },
-      { id: 108, question: "MOSCOW yönteminde \"Must Have\" neyi anlatır?", options: ["Should Have: Önemli ancak zorunlu olmayan", "Could Have: Olursa faydalı", "Kesinlikle gerekli gereksinimi", "Won't Have: Şimdilik kapsam dışı", "Nice to Have: Ek yarar sağlayabilecek"], correctIndex: 2, explanation: "Must Have, proje veya istihbarat görevi için olmazsa olmaz, kesinlikle gerekli gereksinimdir." },
-      { id: 109, question: "MOSCOW yönteminde \"Could Have\" gereksinimleri nasıl değerlendirilir?", options: ["Mandatory: Zorunlu gereksinim", "Faydalıdır; ancak olmaması projenin temel amacını engellemez", "Must Have: Olmazsa olmaz", "Should Have: Yüksek öncelikli", "Won't Have: Bu aşamada yapılmayacak"], correctIndex: 1, explanation: "Could Have, ek fayda sağlayan ancak eksikliğinde temel amacı engellemeyen önceliktir." },
-      { id: 110, question: "BLUF tekniğinde raporun başına hangi bilgi konur?", options: ["Rapora ayrıntılı tarihçeyle başlamak", "Önerileri en sona saklamak", "Önce bütün ham logları eklemek", "Ana sonucu yalnız eklerde açıklamak", "En önemli sonuç veya ana mesaj"], correctIndex: 4, explanation: "BLUF (Bottom Line Up Front), karar alıcının vakit kaybetmemesi için en önemli sonucu raporun en başına koyar." },
-      { id: 111, question: "İstihbarat raporunda doğrulanmış olay ile analistin tahmini neden ayrılmalıdır?", options: ["Kaynakları hiç belirtmemek", "Kanıtları silip yalnız sonucu vermek", "Gerçek kanıtla yorumun karıştırılmaması için", "Belirsizlikleri hiç göstermemek", "Bütün yorumları kesin veri olarak sunmak"], correctIndex: 2, explanation: "Doğrulanmış olgularla analitik yorumların/tahminlerin ayrılması raporun şeffaflığı ve güvenilirliği için şarttır." },
-      { id: 112, question: "CIDR gösterimi siber araştırmalarda hangi bilgiyi belirtmek için kullanılır?", options: ["Dosya hash değerini", "Tehdit paylaşımı sınıfını", "Bir zararlının yazılım sürümünü", "Bir IP adresi veya ağın adres aralığını", "Olayın oluş saatini"], correctIndex: 3, explanation: "CIDR (ör. 192.168.1.0/24) IP adres bloklarını ve ağ aralıklarını tanımlamak için kullanılır." },
-      { id: 113, question: "Passive DNS kayıtları neyi araştırmada yararlıdır?", options: ["Alan adlarının geçmişte hangi IP adreslerine yönlendiğini", "IP adreslerinin fiziksel konumunu kesinleştirmek", "Alan adlarının yalnız güncel sahibini belirlemek", "Dosyanın zararlı kodunu tek başına çözmek", "Kullanıcıların oturum şifrelerini görüntülemek"], correctIndex: 0, explanation: "Passive DNS, alan adları ve IP adresleri arasındaki tarihsel eşleşme geçmişini incelemeye yarar." },
-      { id: 114, question: "Tehdit avcılığı (Threat Hunting) hangi çalışma biçimidir?", options: ["Alarm beklemeden şüpheli davranışlara ilişkin iz aramak", "Her IP adresini saldırgan kabul etmek", "Saldırgan araştırmasını tamamen dışarıdan beklemek", "Yalnız otomatik alarmları kapatmak", "Sadece saldırıdan sonra yedek geri yüklemek"], correctIndex: 0, explanation: "Threat Hunting, otomatik güvenlik alarmlarını beklemeden ağda proaktif olarak gizli tehdit izleri aramaktır." },
-      { id: 115, question: "Bir kullanıcı hesabının normalin çok üzerinde sayıda dosya okuması hangi analiz yaklaşımıyla dikkat çekebilir?", options: ["Yalnız adres listesini düzenleme", "Standart güvenlik yaması kurma", "Ağ hızını ölçme", "Sadece yazılım sürümü kontrolü", "Anormal davranış analizi"], correctIndex: 4, explanation: "Normal kullanım profilinden sapan aşırı dosya okuma gibi durumlar anormal davranış analiziyle yakalanır." },
-      { id: 116, question: "UEBA sistemleri hangi yaklaşımı kullanır?", options: ["Yalnız bilinen zararlı dosyaları imzayla tarar", "Sadece kullanıcı şifrelerinin uzunluğunu denetler", "Kullanıcı ve cihazların normal davranışını mevcut davranışla karşılaştırır", "Bütün kullanıcıların aynı davranışı sergilediğini varsayar", "Yalnız servislerin açık portlarını listeler"], correctIndex: 2, explanation: "UEBA (User and Entity Behavior Analytics), kullanıcı ve cihazların temel davranış profiliyle güncel hareketlerini kıyaslar." },
-      { id: 117, question: "SGAM gibi yapılandırılmış analizde yeni kanıt mevcut görüşle çelişiyorsa ne yapılmalıdır?", options: ["Yeni kanıt değerlendirilip mevcut görüş yeniden gözden geçirilmelidir", "Sadece hipotezi doğrulayan bilgiler kullanılmalıdır", "Mevcut hipotez her durumda korunmalıdır", "Yeni kanıt hiçbir şekilde ele alınmamalıdır", "Çelişki rapordan çıkarılmalıdır"], correctIndex: 0, explanation: "Yapılandırılmış analizde çelişkili kanıtlar görmezden gelinmez; mevcut görüş/hipotez yeniden değerlendirilir." },
-      { id: 118, question: "ACH (Rakip Hipotezler Analizi) yönteminde doğru yaklaşım hangisidir?", options: ["Yalnız kendi görüşünü destekleyen kanıtları toplamak", "Tutarsızlıkları değerlendirmeden raporlamak", "Birden fazla olası açıklamayı karşılaştırıp aksi yöndeki kanıtları da incelemek", "İlk bulunan hipotezi kesin kabul etmek", "Alternatif açıklamaları incelememek"], correctIndex: 2, explanation: "ACH, alternatif hipotezleri karşılaştırıp onları çürüten (aksi yöndeki) kanıtlara odaklanarak önyargıyı azaltır." },
-      { id: 119, question: "STIX ve TAXII arasındaki temel fark hangisidir?", options: ["STIX bir güvenlik alarmıdır, TAXII bir IP sınıfıdır", "STIX yalnız dosya hashidir, TAXII zararlı alan adıdır", "STIX olayın zamanı, TAXII olayın önem seviyesidir", "STIX paylaşım kanalıdır, TAXII tehdit göstergesi türüdür", "STIX tehdit bilgisini yapılandırır; TAXII bu bilginin paylaşımını sağlar"], correctIndex: 4, explanation: "STIX tehdit istihbaratının standart veri biçimi/yapısıdır; TAXII ise bu bilginin iletim/paylaşım protokolüdür." },
-      { id: 120, question: "Tehdit istihbaratı paylaşılmadan önce hangi kontrol yapılmalıdır?", options: ["Kişisel, hassas veya saldırgana yarar sağlayabilecek bilgiler ayıklanmalıdır", "Bütün ham veriler kontrol edilmeden paylaşılmalıdır", "Kaynağın paylaşım kısıtları göz ardı edilmelidir", "Kişisel bilgiler rapora aynen eklenmelidir", "Tehdit aktörlerine fayda sağlayabilecek ayrıntılar açıklanmalıdır"], correctIndex: 0, explanation: "Paylaşım öncesi sanitization/de-identification yapılarak kişisel, hassas ve saldırgana yarayacak bilgiler ayıklanmalıdır." }
-    ];
+mocks_json = json.dumps(mocks, ensure_ascii=False)
+
+new_script = f"""    const MOCK_BANKS = {mocks_json};
+    const MOCK_ORDER = ['deneme_1', 'deneme_2', 'deneme_3', 'deneme_4'];
 
     const LETTERS = ['A', 'B', 'C', 'D', 'E'];
 
-    const state = {
-      deck: [],
-      currentIdx: 0,
-      viewMode: 'single',
-      paletteOpen: false,
-      retrySubset: false,
-      showSummary: false
-    };
-
-    function shuffle(arr) {
+    function shuffle(arr) {{
       const a = arr.slice();
-      for (let i = a.length - 1; i > 0; i--) {
+      for (let i = a.length - 1; i > 0; i--) {{
         const j = Math.floor(Math.random() * (i + 1));
         const tmp = a[i];
         a[i] = a[j];
         a[j] = tmp;
-      }
+      }}
       return a;
-    }
+    }}
 
-    function buildDeck(sourceQuestions) {
-      return shuffle(sourceQuestions).map((q) => {
-        const wrappedOptions = q.options.map((text, idx) => ({
+    function buildDeck(sourceQuestions) {{
+      return shuffle(sourceQuestions).map((q) => {{
+        const wrappedOptions = q.options.map((text, idx) => ({{
           text,
           isCorrect: idx === q.correctIndex
-        }));
-        return {
+        }}));
+        return {{
           id: q.id,
           question: q.question,
           options: shuffle(wrappedOptions),
           explanation: q.explanation,
           selectedIdx: null
-        };
-      });
-    }
+        }};
+      }});
+    }}
 
-    function showToast(msg) {
+    function makeMockState(items) {{
+      return {{
+        deck: buildDeck(items),
+        currentIdx: 0,
+        viewMode: 'single',
+        paletteOpen: false,
+        retrySubset: false,
+        showSummary: false
+      }};
+    }}
+
+    const app = {{
+      activeMock: 'deneme_1',
+      mocks: {{
+        deneme_1: makeMockState(MOCK_BANKS.deneme_1.items),
+        deneme_2: makeMockState(MOCK_BANKS.deneme_2.items),
+        deneme_3: makeMockState(MOCK_BANKS.deneme_3.items),
+        deneme_4: makeMockState(MOCK_BANKS.deneme_4.items)
+      }}
+    }};
+
+    function getState() {{
+      return app.mocks[app.activeMock];
+    }}
+
+    function showToast(msg) {{
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.add('show');
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
-    }
+    }}
 
-    function getCounts() {
+    function getCounts() {{
+      const state = getState();
       let correct = 0;
       let wrong = 0;
-      for (const q of state.deck) {
+      for (const q of state.deck) {{
         if (q.selectedIdx === null) continue;
         if (q.options[q.selectedIdx].isCorrect) correct++;
         else wrong++;
-      }
+      }}
       const total = state.deck.length;
       const answered = correct + wrong;
-      return { correct, wrong, answered, left: total - answered, total };
-    }
+      return {{ correct, wrong, answered, left: total - answered, total }};
+    }}
 
-    function updateHeader() {
-      const { correct, wrong, answered, left, total } = getCounts();
-      document.getElementById('statCorrect').textContent = `Doğru: ${correct}`;
-      document.getElementById('statWrong').textContent = `Yanlış: ${wrong}`;
-      document.getElementById('statLeft').textContent = `Kalan: ${left}`;
+    function updateHeader() {{
+      const state = getState();
+      const title = MOCK_BANKS[app.activeMock].title;
+      const {{ correct, wrong, answered, left, total }} = getCounts();
+      document.getElementById('statCorrect').textContent = `Doğru: ${{correct}}`;
+      document.getElementById('statWrong').textContent = `Yanlış: ${{wrong}}`;
+      document.getElementById('statLeft').textContent = `Kalan: ${{left}}`;
 
       const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
-      document.getElementById('progressFill').style.width = `${pct}%`;
-      document.getElementById('progressText').textContent = `${answered} / ${total}`;
+      document.getElementById('progressFill').style.width = `${{pct}}%`;
+      document.getElementById('progressText').textContent = `${{answered}} / ${{total}}`;
 
       const retryBtn = document.getElementById('btnRetryWrong');
       retryBtn.style.display = wrong > 0 ? 'inline-flex' : 'none';
-      if (wrong > 0) retryBtn.textContent = `Yanlışları Çöz (${wrong})`;
+      if (wrong > 0) retryBtn.textContent = `Yanlışları Çöz (${{wrong}})`;
 
       const sub = document.getElementById('modeSubtitle');
       sub.textContent = state.retrySubset
-        ? `Yanlış tekrarı: ${total} soru • Sorular ve şıklar karışık`
-        : `${total} soru • Her yeniden çözümde sorular ve şıklar karışır`;
+        ? `${{title}} • Yanlış tekrarı: ${{total}} soru`
+        : `${{title}} • ${{total}} soru • Her yeniden çözümde sorular ve şıklar karışır`;
 
       document.getElementById('btnModeSingle').classList.toggle('active', state.viewMode === 'single');
       document.getElementById('btnModeList').classList.toggle('active', state.viewMode === 'list');
-    }
 
-    function escapeHtml(str) {
+      document.querySelectorAll('#mockTabs .mock-tab').forEach((btn) => {{
+        btn.classList.toggle('active', btn.dataset.mock === app.activeMock);
+      }});
+    }}
+
+    function escapeHtml(str) {{
       return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
-    }
+    }}
 
-    function renderQuestionCard(q, index) {
+    function renderQuestionCard(q, index) {{
+      const state = getState();
       const answered = q.selectedIdx !== null;
       const isUserCorrect = answered && q.options[q.selectedIdx].isCorrect;
       const correctIdx = q.options.findIndex((o) => o.isCorrect);
       const correctLetter = LETTERS[correctIdx];
 
-      const optionsHtml = q.options.map((opt, optIdx) => {
+      const optionsHtml = q.options.map((opt, optIdx) => {{
         const letter = LETTERS[optIdx];
         let cls = 'option-btn';
         let tag = '';
 
-        if (answered) {
-          if (opt.isCorrect) {
+        if (answered) {{
+          if (opt.isCorrect) {{
             cls += ' is-correct';
             tag = `<span class="opt-tag">✓ Doğru Cevap</span>`;
-          } else if (optIdx === q.selectedIdx) {
+          }} else if (optIdx === q.selectedIdx) {{
             cls += ' is-wrong';
             tag = `<span class="opt-tag">✕ Seçiminiz</span>`;
-          } else {
+          }} else {{
             cls += ' is-dimmed';
-          }
-        }
+          }}
+        }}
 
         return `
           <button
             type="button"
-            class="${cls}"
-            data-qidx="${index}"
-            data-oidx="${optIdx}"
-            ${answered ? 'disabled' : ''}
+            class="${{cls}}"
+            data-qidx="${{index}}"
+            data-oidx="${{optIdx}}"
+            ${{answered ? 'disabled' : ''}}
           >
-            <span class="opt-letter">${letter}</span>
-            <span class="opt-label">${escapeHtml(opt.text)}</span>
-            ${tag}
+            <span class="opt-letter">${{letter}}</span>
+            <span class="opt-label">${{escapeHtml(opt.text)}}</span>
+            ${{tag}}
           </button>
         `;
-      }).join('');
+      }}).join('');
 
       let feedbackHtml = '';
-      if (answered) {
+      if (answered) {{
         feedbackHtml = `
-          <div class="feedback-box ${isUserCorrect ? 'correct' : 'wrong'}">
+          <div class="feedback-box ${{isUserCorrect ? 'correct' : 'wrong'}}">
             <div class="feedback-head">
-              ${isUserCorrect ? '✓ Tebrikler, doğru cevap!' : '✕ Yanlış cevap.'}
+              ${{isUserCorrect ? '✓ Tebrikler, doğru cevap!' : '✕ Yanlış cevap.'}}
             </div>
-            ${!isUserCorrect ? `<div class="feedback-correct-answer">Doğru cevap: ${correctLetter}) ${escapeHtml(q.options[correctIdx].text)}</div>` : ''}
-            <div>${escapeHtml(q.explanation)}</div>
+            ${{!isUserCorrect ? `<div class="feedback-correct-answer">Doğru cevap: ${{correctLetter}}) ${{escapeHtml(q.options[correctIdx].text)}}</div>` : ''}}
+            <div>${{escapeHtml(q.explanation)}}</div>
           </div>
         `;
-      }
+      }}
 
       return `
-        <article class="question-card" id="card-${index}">
+        <article class="question-card" id="card-${{index}}">
           <div class="q-meta">
-            <span class="q-badge">Soru ${index + 1} / ${state.deck.length}</span>
-            <span class="q-orig">Belge no: #${q.id}</span>
+            <span class="q-badge">Soru ${{index + 1}} / ${{state.deck.length}}</span>
+            <span class="q-orig">Belge no: #${{q.id}}</span>
           </div>
-          <div class="q-text">${escapeHtml(q.question)}</div>
+          <div class="q-text">${{escapeHtml(q.question)}}</div>
           <div class="options-list">
-            ${optionsHtml}
+            ${{optionsHtml}}
           </div>
-          ${feedbackHtml}
+          ${{feedbackHtml}}
         </article>
       `;
-    }
+    }}
 
-    function renderSummaryCard() {
-      const { correct, wrong, total } = getCounts();
+    function renderSummaryCard() {{
+      const {{ correct, wrong, total }} = getCounts();
       const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
       const msg =
         pct >= 90 ? 'Harika sonuç! Konulara çok hâkimsin.' :
@@ -770,227 +284,870 @@
 
       return `
         <section class="summary-card">
-          <div class="summary-title">Test Tamamlandı</div>
-          <div class="summary-score">%${pct}</div>
-          <div class="summary-sub">${msg}</div>
+          <div class="summary-title">${{escapeHtml(MOCK_BANKS[app.activeMock].title)}} Tamamlandı</div>
+          <div class="summary-score">%${{pct}}</div>
+          <div class="summary-sub">${{msg}}</div>
           <div class="summary-grid">
-            <div class="summary-box c"><div class="num">${correct}</div><div class="lbl">Doğru</div></div>
-            <div class="summary-box w"><div class="num">${wrong}</div><div class="lbl">Yanlış</div></div>
-            <div class="summary-box"><div class="num">${total}</div><div class="lbl">Toplam</div></div>
+            <div class="summary-box c"><div class="num">${{correct}}</div><div class="lbl">Doğru</div></div>
+            <div class="summary-box w"><div class="num">${{wrong}}</div><div class="lbl">Yanlış</div></div>
+            <div class="summary-box"><div class="num">${{total}}</div><div class="lbl">Toplam</div></div>
           </div>
           <div class="summary-actions">
-            ${wrong > 0 ? `<button type="button" class="btn btn-primary" id="btnSummaryRetryWrong">Yanlışları Karıştır &amp; Çöz (${wrong})</button>` : ''}
-            <button type="button" class="btn ${wrong === 0 ? 'btn-primary' : ''}" id="btnSummaryRestartAll">Tüm Testi Karıştır &amp; Çöz</button>
+            ${{wrong > 0 ? `<button type="button" class="btn btn-primary" id="btnSummaryRetryWrong">Yanlışları Çöz (${{wrong}})</button>` : ''}}
+            <button type="button" class="btn ${{wrong === 0 ? 'btn-primary' : ''}}" id="btnSummaryRestartAll">Denemeyi Karıştır &amp; Çöz</button>
             <button type="button" class="btn" id="btnSummaryReview">Sorulara Göz At</button>
           </div>
         </section>
       `;
-    }
+    }}
 
-    function renderPalette() {
-      const dots = state.deck.map((q, i) => {
+    function renderPalette() {{
+      const state = getState();
+      const dots = state.deck.map((q, i) => {{
         let cls = 'p-dot';
         if (i === state.currentIdx && state.viewMode === 'single') cls += ' current';
-        if (q.selectedIdx !== null) {
+        if (q.selectedIdx !== null) {{
           cls += q.options[q.selectedIdx].isCorrect ? ' correct' : ' wrong';
-        }
-        return `<button type="button" class="${cls}" data-jump="${i}">${i + 1}</button>`;
-      }).join('');
+        }}
+        return `<button type="button" class="${{cls}}" data-jump="${{i}}">${{i + 1}}</button>`;
+      }}).join('');
 
       return `
         <div class="palette-toggle-row">
           <button type="button" class="btn" id="btnTogglePalette">
-            ${state.paletteOpen ? 'Soru Haritasını Gizle' : 'Soru Haritasını Göster'} (${state.deck.length})
+            ${{state.paletteOpen ? 'Soru Haritasını Gizle' : 'Soru Haritasını Göster'}} (${{state.deck.length}})
           </button>
           <span class="hint-text">Kısayol: A–E veya 1–5 seç • ← → geçiş</span>
         </div>
-        <div class="palette-panel ${state.paletteOpen ? '' : 'hidden'}" id="palettePanel">
-          <div class="palette-grid">${dots}</div>
+        <div class="palette-panel ${{state.paletteOpen ? '' : 'hidden'}}" id="palettePanel">
+          <div class="palette-grid">${{dots}}</div>
         </div>
       `;
-    }
+    }}
 
-    function render() {
+    function render() {{
       updateHeader();
+      const state = getState();
       const container = document.getElementById('mainContainer');
 
-      if (state.showSummary) {
+      if (state.showSummary) {{
         container.innerHTML = renderSummaryCard();
         const rw = document.getElementById('btnSummaryRetryWrong');
         if (rw) rw.addEventListener('click', retryWrongQuestions);
         document.getElementById('btnSummaryRestartAll').addEventListener('click', restartAll);
-        document.getElementById('btnSummaryReview').addEventListener('click', () => {
+        document.getElementById('btnSummaryReview').addEventListener('click', () => {{
           state.showSummary = false;
           state.viewMode = 'list';
           render();
-        });
+        }});
         return;
-      }
+      }}
 
-      if (state.viewMode === 'single') {
+      if (state.viewMode === 'single') {{
         const q = state.deck[state.currentIdx];
-        const { left } = getCounts();
+        const {{ left }} = getCounts();
         const isFirst = state.currentIdx === 0;
         const isLast = state.currentIdx === state.deck.length - 1;
 
         container.innerHTML = `
-          ${renderPalette()}
-          ${renderQuestionCard(q, state.currentIdx)}
+          ${{renderPalette()}}
+          ${{renderQuestionCard(q, state.currentIdx)}}
           <div class="nav-row">
-            <button type="button" class="btn" id="btnPrev" ${isFirst ? 'disabled' : ''}>← Önceki</button>
-            ${left === 0
+            <button type="button" class="btn" id="btnPrev" ${{isFirst ? 'disabled' : ''}}>← Önceki</button>
+            ${{left === 0
               ? `<button type="button" class="btn btn-primary" id="btnFinish">Sonucu Gör</button>`
-              : `<button type="button" class="btn btn-primary" id="btnNext" ${isLast ? 'disabled' : ''}>Sonraki →</button>`
-            }
+              : `<button type="button" class="btn btn-primary" id="btnNext" ${{isLast ? 'disabled' : ''}}>Sonraki →</button>`
+            }}
           </div>
         `;
 
-        document.getElementById('btnTogglePalette').addEventListener('click', () => {
+        document.getElementById('btnTogglePalette').addEventListener('click', () => {{
           state.paletteOpen = !state.paletteOpen;
           render();
-        });
+        }});
 
         const prev = document.getElementById('btnPrev');
-        if (prev) prev.addEventListener('click', () => {
-          if (state.currentIdx > 0) { state.currentIdx--; render(); }
-        });
+        if (prev) prev.addEventListener('click', () => {{
+          if (state.currentIdx > 0) {{ state.currentIdx--; render(); }}
+        }});
 
         const next = document.getElementById('btnNext');
-        if (next) next.addEventListener('click', () => {
-          if (state.currentIdx < state.deck.length - 1) { state.currentIdx++; render(); }
-        });
+        if (next) next.addEventListener('click', () => {{
+          if (state.currentIdx < state.deck.length - 1) {{ state.currentIdx++; render(); }}
+        }});
 
         const fin = document.getElementById('btnFinish');
-        if (fin) fin.addEventListener('click', () => {
+        if (fin) fin.addEventListener('click', () => {{
           state.showSummary = true;
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          window.scrollTo({{ top: 0, behavior: 'smooth' }});
           render();
-        });
-      } else {
-        const { left } = getCounts();
+        }});
+      }} else {{
+        const {{ left }} = getCounts();
         const listHtml = state.deck.map((q, i) => renderQuestionCard(q, i)).join('');
-        container.innerHTML = `${left === 0 ? renderSummaryCard() : ''}${listHtml}`;
-        if (left === 0) {
+        container.innerHTML = `${{left === 0 ? renderSummaryCard() : ''}}${{listHtml}}`;
+        if (left === 0) {{
           const rw = document.getElementById('btnSummaryRetryWrong');
           if (rw) rw.addEventListener('click', retryWrongQuestions);
           const ra = document.getElementById('btnSummaryRestartAll');
           if (ra) ra.addEventListener('click', restartAll);
           const rev = document.getElementById('btnSummaryReview');
           if (rev) rev.style.display = 'none';
-        }
-      }
-    }
+        }}
+      }}
+    }}
 
-    function selectOption(qIdx, oIdx) {
+    function selectOption(qIdx, oIdx) {{
+      const state = getState();
       const q = state.deck[qIdx];
       if (!q || q.selectedIdx !== null) return;
       if (oIdx < 0 || oIdx >= q.options.length) return;
       q.selectedIdx = oIdx;
 
-      if (state.viewMode === 'list') {
-        const oldCard = document.getElementById(`card-${qIdx}`);
-        if (oldCard) {
+      if (state.viewMode === 'list') {{
+        const oldCard = document.getElementById(`card-${{qIdx}}`);
+        if (oldCard) {{
           const wrapper = document.createElement('div');
           wrapper.innerHTML = renderQuestionCard(q, qIdx);
           oldCard.replaceWith(wrapper.firstElementChild);
-        }
+        }}
         updateHeader();
         if (getCounts().left === 0) render();
-      } else {
+      }} else {{
         render();
-      }
-    }
+      }}
+    }}
 
-    function restartAll() {
+    function restartAll() {{
+      const state = getState();
       state.retrySubset = false;
       state.showSummary = false;
-      state.deck = buildDeck(RAW_QUESTIONS);
+      state.deck = buildDeck(MOCK_BANKS[app.activeMock].items);
       state.currentIdx = 0;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({{ top: 0, behavior: 'smooth' }});
       render();
-      showToast('Sorular ve şıklar yeniden karıştırıldı!');
-    }
+      showToast(`${{MOCK_BANKS[app.activeMock].title}} karıştırıldı.`);
+    }}
 
-    function retryWrongQuestions() {
-      const wrongIds = new Set(
-        state.deck
-          .filter((q) => q.selectedIdx !== null && !q.options[q.selectedIdx].isCorrect)
-          .map((q) => q.id)
+    function retryWrongQuestions() {{
+      const state = getState();
+      const wrongCards = state.deck.filter(
+        (q) => q.selectedIdx !== null && !q.options[q.selectedIdx].isCorrect
       );
-      if (wrongIds.size === 0) return;
-      const subset = RAW_QUESTIONS.filter((q) => wrongIds.has(q.id));
+      if (wrongCards.length === 0) return;
+
+      // Seçili yanlış kartları doğrudan alıp yeniden karıştır (listede arama yok)
+      const wrongDeck = shuffle(wrongCards).map((q) => ({{
+        id: q.id,
+        question: q.question,
+        options: shuffle(q.options.map((o) => ({{ text: o.text, isCorrect: o.isCorrect }}))),
+        explanation: q.explanation,
+        selectedIdx: null
+      }}));
+
       state.retrySubset = true;
       state.showSummary = false;
-      state.deck = buildDeck(subset);
+      state.deck = wrongDeck;
       state.currentIdx = 0;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({{ top: 0, behavior: 'smooth' }});
       render();
-      showToast(`${subset.length} yanlış soru karıştırıldı.`);
-    }
+      showToast(`${{wrongDeck.length}} yanlış soru önünüze getirildi.`);
+    }}
 
-    function applyTheme(dark) {
+    function applyTheme(dark) {{
       document.body.classList.toggle('dark', dark);
       document.getElementById('iconSun').style.display = dark ? 'block' : 'none';
       document.getElementById('iconMoon').style.display = dark ? 'none' : 'block';
-      try { localStorage.setItem('cti_quiz_theme', dark ? 'dark' : 'light'); } catch (e) {}
-    }
+      try {{ localStorage.setItem('cti_quiz_theme', dark ? 'dark' : 'light'); }} catch (e) {{}}
+    }}
 
-    document.getElementById('mainContainer').addEventListener('click', (e) => {
+    document.getElementById('mockTabs').addEventListener('click', (e) => {{
+      const tab = e.target.closest('.mock-tab');
+      if (!tab) return;
+      const key = tab.dataset.mock;
+      if (!MOCK_BANKS[key] || key === app.activeMock) return;
+      app.activeMock = key;
+      window.scrollTo({{ top: 0, behavior: 'smooth' }});
+      render();
+    }});
+
+    document.getElementById('mainContainer').addEventListener('click', (e) => {{
       const optBtn = e.target.closest('.option-btn');
-      if (optBtn && !optBtn.disabled) {
+      if (optBtn && !optBtn.disabled) {{
         selectOption(Number(optBtn.dataset.qidx), Number(optBtn.dataset.oidx));
         return;
-      }
+      }}
 
       const jumpBtn = e.target.closest('[data-jump]');
-      if (jumpBtn) {
+      if (jumpBtn) {{
+        const state = getState();
         state.currentIdx = Number(jumpBtn.dataset.jump);
         state.viewMode = 'single';
         render();
-      }
-    });
+      }}
+    }});
 
     document.getElementById('btnRestart').addEventListener('click', restartAll);
     document.getElementById('btnRetryWrong').addEventListener('click', retryWrongQuestions);
 
-    document.getElementById('btnModeSingle').addEventListener('click', () => {
+    document.getElementById('btnModeSingle').addEventListener('click', () => {{
+      const state = getState();
       state.showSummary = false;
       state.viewMode = 'single';
       render();
-    });
+    }});
 
-    document.getElementById('btnModeList').addEventListener('click', () => {
+    document.getElementById('btnModeList').addEventListener('click', () => {{
+      const state = getState();
       state.showSummary = false;
       state.viewMode = 'list';
       render();
-    });
+    }});
 
-    document.getElementById('btnTheme').addEventListener('click', () => {
+    document.getElementById('btnTheme').addEventListener('click', () => {{
       applyTheme(!document.body.classList.contains('dark'));
-    });
+    }});
 
-    document.addEventListener('keydown', (e) => {
+    document.addEventListener('keydown', (e) => {{
+      const state = getState();
       if (state.viewMode !== 'single' || state.showSummary) return;
       if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
 
       const key = e.key.toLowerCase();
-      if (key === 'arrowright') {
-        if (state.currentIdx < state.deck.length - 1) { state.currentIdx++; render(); }
-      } else if (key === 'arrowleft') {
-        if (state.currentIdx > 0) { state.currentIdx--; render(); }
-      } else if (['1', '2', '3', '4', '5'].includes(key)) {
+      if (key === 'arrowright') {{
+        if (state.currentIdx < state.deck.length - 1) {{ state.currentIdx++; render(); }}
+      }} else if (key === 'arrowleft') {{
+        if (state.currentIdx > 0) {{ state.currentIdx--; render(); }}
+      }} else if (['1', '2', '3', '4', '5'].includes(key)) {{
         selectOption(state.currentIdx, Number(key) - 1);
-      } else if (['a', 'b', 'c', 'd', 'e'].includes(key)) {
+      }} else if (['a', 'b', 'c', 'd', 'e'].includes(key)) {{
         selectOption(state.currentIdx, key.charCodeAt(0) - 97);
-      }
-    });
+      }}
+    }});
 
-    try {
+    try {{
       if (localStorage.getItem('cti_quiz_theme') === 'dark') applyTheme(true);
-    } catch (e) {}
+    }} catch (e) {{}}
 
-    state.deck = buildDeck(RAW_QUESTIONS);
     render();
   </script>
 </body>
-</html>
+</html>"""
+
+html = html[:s_idx] + new_script + html[e_idx:]
+out_name = "siber_tehdit_istihbarat_denemeler.html"
+with open(out_name, "w", encoding="utf-8") as f:
+    f.write(html)
+
+print("Wrote", out_name, "bytes:", len(html.encode("utf-8")))
+
+Kod çıkışı
+Traceback (most recent call last):
+  File "<xbox-string>", line 13, in <module>
+    proc = subprocess.run(
+  File "subprocess.py", line 503, in run
+    with Popen(*popenargs, **kwargs) as process:
+  File "subprocess.py", line 971, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "subprocess.py", line 1863, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'node'
+
+Python
+import json, re
+
+with open("siber_tehdit_istihbarat.html", "r", encoding="utf-8") as f:
+    src = f.read()
+
+m = re.search(r"const RAW_QUESTIONS = (\[.*?\]);", src, re.S)
+assert m, "RAW_QUESTIONS not found"
+raw_js = m.group(1)
+
+# Convert JS object keys to JSON double-quoted keys (outside strings)
+def js_to_json(s):
+    out = []
+    i, n = 0, len(s)
+    in_str = False
+    quote = ''
+    while i < n:
+        ch = s[i]
+        if in_str:
+            out.append(ch)
+            if ch == '\\' and i + 1 < n:
+                out.append(s[i+1])
+                i += 2
+                continue
+            if ch == quote:
+                in_str = False
+            i += 1
+        else:
+            if ch in ('"', "'"):
+                if ch == "'":
+                    # convert single-quoted string to double-quoted
+                    out.append('"')
+                    j = i + 1
+                    while j < n:
+                        c = s[j]
+                        if c == '\\' and j + 1 < n:
+                            nxt = s[j+1]
+                            if nxt == "'":
+                                out.append("'")
+                            elif nxt == '"':
+                                out.append('\\"')
+                            else:
+                                out.append('\\' + nxt)
+                            j += 2
+                            continue
+                        if c == '"':
+                            out.append('\\"')
+                        elif c == "'":
+                            break
+                        else:
+                            out.append(c)
+                        j += 1
+                    out.append('"')
+                    i = j + 1
+                    continue
+                in_str = True
+                quote = ch
+                out.append(ch)
+                i += 1
+            elif ch.isalpha() or ch == '_':
+                j = i
+                while j < n and (s[j].isalnum() or s[j] == '_'):
+                    j += 1
+                ident = s[i:j]
+                k = j
+                while k < n and s[k].isspace():
+                    k += 1
+                if k < n and s[k] == ':':
+                    out.append('"' + ident + '"')
+                else:
+                    out.append(ident)
+                i = j
+            else:
+                out.append(ch)
+                i += 1
+    res = ''.join(out)
+    # Remove trailing commas before ] or }
+    res = re.sub(r',\s*([\]}])', r'\1', res)
+    return res
+
+raw_questions = json.loads(js_to_json(raw_js))
+assert len(raw_questions) == 120, f"Expected 120, got {len(raw_questions)}"
+
+mocks = {
+    "deneme_1": {"title": "Deneme 1", "items": raw_questions[0:30]},
+    "deneme_2": {"title": "Deneme 2", "items": raw_questions[30:60]},
+    "deneme_3": {"title": "Deneme 3", "items": raw_questions[60:90]},
+    "deneme_4": {"title": "Deneme 4", "items": raw_questions[90:120]},
+}
+
+html = src
+html = html.replace(
+    "<title>Siber Tehdit İstihbaratı — 120 Soruluk Etkileşimli Test</title>",
+    "<title>Siber Tehdit İstihbaratı — 4 Deneme (120 Soru)</title>",
+    1,
+)
+html = html.replace(
+    '<div class="brand-sub" id="modeSubtitle">120 soru • Her yeniden çözümde sorular ve şıklar karışır</div>',
+    '<div class="brand-sub" id="modeSubtitle">Deneme 1 • 30 soru • Her yeniden çözümde sorular ve şıklar karışır</div>',
+    1,
+)
+
+old_stats_css = """    .progress-text { font-size: 12px; color: var(--text-soft); white-space: nowrap; min-width: 68px; text-align: right; }"""
+new_stats_css = """    .progress-text { font-size: 12px; color: var(--text-soft); white-space: nowrap; min-width: 68px; text-align: right; }
+
+    .mock-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-top: 2px;
+    }
+    .mock-tab {
+      padding: 6px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .mock-tab:hover { border-color: var(--accent); color: var(--text); }
+    .mock-tab.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }"""
+assert old_stats_css in html
+html = html.replace(old_stats_css, new_stats_css, 1)
+
+old_header_end = """      </div>
+    </div>
+  </header>"""
+new_header_end = """      </div>
+
+      <nav class="mock-tabs" id="mockTabs" aria-label="Denemeler">
+        <button type="button" class="mock-tab active" data-mock="deneme_1">Deneme 1</button>
+        <button type="button" class="mock-tab" data-mock="deneme_2">Deneme 2</button>
+        <button type="button" class="mock-tab" data-mock="deneme_3">Deneme 3</button>
+        <button type="button" class="mock-tab" data-mock="deneme_4">Deneme 4</button>
+      </nav>
+    </div>
+  </header>"""
+assert old_header_end in html
+html = html.replace(old_header_end, new_header_end, 1)
+
+old_script_start = """    const RAW_QUESTIONS = ["""
+old_script_end = """    state.deck = buildDeck(RAW_QUESTIONS);
+    render();
+  </script>"""
+s_idx = html.index(old_script_start)
+e_idx = html.index(old_script_end) + len(old_script_end)
+
+mocks_json = json.dumps(mocks, ensure_ascii=False)
+
+new_script = f"""    const MOCK_BANKS = {mocks_json};
+    const MOCK_ORDER = ['deneme_1', 'deneme_2', 'deneme_3', 'deneme_4'];
+
+    const LETTERS = ['A', 'B', 'C', 'D', 'E'];
+
+    function shuffle(arr) {{
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {{
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = a[i];
+        a[i] = a[j];
+        a[j] = tmp;
+      }}
+      return a;
+    }}
+
+    function buildDeck(sourceQuestions) {{
+      return shuffle(sourceQuestions).map((q) => {{
+        const wrappedOptions = q.options.map((text, idx) => ({{
+          text,
+          isCorrect: idx === q.correctIndex
+        }}));
+        return {{
+          id: q.id,
+          question: q.question,
+          options: shuffle(wrappedOptions),
+          explanation: q.explanation,
+          selectedIdx: null
+        }};
+      }});
+    }}
+
+    function makeMockState(items) {{
+      return {{
+        deck: buildDeck(items),
+        currentIdx: 0,
+        viewMode: 'single',
+        paletteOpen: false,
+        retrySubset: false,
+        showSummary: false
+      }};
+    }}
+
+    const app = {{
+      activeMock: 'deneme_1',
+      mocks: {{
+        deneme_1: makeMockState(MOCK_BANKS.deneme_1.items),
+        deneme_2: makeMockState(MOCK_BANKS.deneme_2.items),
+        deneme_3: makeMockState(MOCK_BANKS.deneme_3.items),
+        deneme_4: makeMockState(MOCK_BANKS.deneme_4.items)
+      }}
+    }};
+
+    function getState() {{
+      return app.mocks[app.activeMock];
+    }}
+
+    function showToast(msg) {{
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }}
+
+    function getCounts() {{
+      const state = getState();
+      let correct = 0;
+      let wrong = 0;
+      for (const q of state.deck) {{
+        if (q.selectedIdx === null) continue;
+        if (q.options[q.selectedIdx].isCorrect) correct++;
+        else wrong++;
+      }}
+      const total = state.deck.length;
+      const answered = correct + wrong;
+      return {{ correct, wrong, answered, left: total - answered, total }};
+    }}
+
+    function updateHeader() {{
+      const state = getState();
+      const title = MOCK_BANKS[app.activeMock].title;
+      const {{ correct, wrong, answered, left, total }} = getCounts();
+      document.getElementById('statCorrect').textContent = `Doğru: ${{correct}}`;
+      document.getElementById('statWrong').textContent = `Yanlış: ${{wrong}}`;
+      document.getElementById('statLeft').textContent = `Kalan: ${{left}}`;
+
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+      document.getElementById('progressFill').style.width = `${{pct}}%`;
+      document.getElementById('progressText').textContent = `${{answered}} / ${{total}}`;
+
+      const retryBtn = document.getElementById('btnRetryWrong');
+      retryBtn.style.display = wrong > 0 ? 'inline-flex' : 'none';
+      if (wrong > 0) retryBtn.textContent = `Yanlışları Çöz (${{wrong}})`;
+
+      const sub = document.getElementById('modeSubtitle');
+      sub.textContent = state.retrySubset
+        ? `${{title}} • Yanlış tekrarı: ${{total}} soru`
+        : `${{title}} • ${{total}} soru • Her yeniden çözümde sorular ve şıklar karışır`;
+
+      document.getElementById('btnModeSingle').classList.toggle('active', state.viewMode === 'single');
+      document.getElementById('btnModeList').classList.toggle('active', state.viewMode === 'list');
+
+      document.querySelectorAll('#mockTabs .mock-tab').forEach((btn) => {{
+        btn.classList.toggle('active', btn.dataset.mock === app.activeMock);
+      }});
+    }}
+
+    function escapeHtml(str) {{
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }}
+
+    function renderQuestionCard(q, index) {{
+      const state = getState();
+      const answered = q.selectedIdx !== null;
+      const isUserCorrect = answered && q.options[q.selectedIdx].isCorrect;
+      const correctIdx = q.options.findIndex((o) => o.isCorrect);
+      const correctLetter = LETTERS[correctIdx];
+
+      const optionsHtml = q.options.map((opt, optIdx) => {{
+        const letter = LETTERS[optIdx];
+        let cls = 'option-btn';
+        let tag = '';
+
+        if (answered) {{
+          if (opt.isCorrect) {{
+            cls += ' is-correct';
+            tag = `<span class="opt-tag">✓ Doğru Cevap</span>`;
+          }} else if (optIdx === q.selectedIdx) {{
+            cls += ' is-wrong';
+            tag = `<span class="opt-tag">✕ Seçiminiz</span>`;
+          }} else {{
+            cls += ' is-dimmed';
+          }}
+        }}
+
+        return `
+          <button
+            type="button"
+            class="${{cls}}"
+            data-qidx="${{index}}"
+            data-oidx="${{optIdx}}"
+            ${{answered ? 'disabled' : ''}}
+          >
+            <span class="opt-letter">${{letter}}</span>
+            <span class="opt-label">${{escapeHtml(opt.text)}}</span>
+            ${{tag}}
+          </button>
+        `;
+      }}).join('');
+
+      let feedbackHtml = '';
+      if (answered) {{
+        feedbackHtml = `
+          <div class="feedback-box ${{isUserCorrect ? 'correct' : 'wrong'}}">
+            <div class="feedback-head">
+              ${{isUserCorrect ? '✓ Tebrikler, doğru cevap!' : '✕ Yanlış cevap.'}}
+            </div>
+            ${{!isUserCorrect ? `<div class="feedback-correct-answer">Doğru cevap: ${{correctLetter}}) ${{escapeHtml(q.options[correctIdx].text)}}</div>` : ''}}
+            <div>${{escapeHtml(q.explanation)}}</div>
+          </div>
+        `;
+      }}
+
+      return `
+        <article class="question-card" id="card-${{index}}">
+          <div class="q-meta">
+            <span class="q-badge">Soru ${{index + 1}} / ${{state.deck.length}}</span>
+            <span class="q-orig">Belge no: #${{q.id}}</span>
+          </div>
+          <div class="q-text">${{escapeHtml(q.question)}}</div>
+          <div class="options-list">
+            ${{optionsHtml}}
+          </div>
+          ${{feedbackHtml}}
+        </article>
+      `;
+    }}
+
+    function renderSummaryCard() {{
+      const {{ correct, wrong, total }} = getCounts();
+      const pct = total > 0 ? Math.round((correct / total) * 100) : 0;
+      const msg =
+        pct >= 90 ? 'Harika sonuç! Konulara çok hâkimsin.' :
+        pct >= 75 ? 'Çok iyi gidiyorsun, birkaç tekrar daha tamamdır.' :
+        pct >= 50 ? 'İyi bir temel var; yanlışları tekrar çözmek hızlı katkı sağlar.' :
+        'Başlangıç için güzel pratik. Yanlışlara odaklanıp tekrar deneyebilirsin.';
+
+      return `
+        <section class="summary-card">
+          <div class="summary-title">${{escapeHtml(MOCK_BANKS[app.activeMock].title)}} Tamamlandı</div>
+          <div class="summary-score">%${{pct}}</div>
+          <div class="summary-sub">${{msg}}</div>
+          <div class="summary-grid">
+            <div class="summary-box c"><div class="num">${{correct}}</div><div class="lbl">Doğru</div></div>
+            <div class="summary-box w"><div class="num">${{wrong}}</div><div class="lbl">Yanlış</div></div>
+            <div class="summary-box"><div class="num">${{total}}</div><div class="lbl">Toplam</div></div>
+          </div>
+          <div class="summary-actions">
+            ${{wrong > 0 ? `<button type="button" class="btn btn-primary" id="btnSummaryRetryWrong">Yanlışları Çöz (${{wrong}})</button>` : ''}}
+            <button type="button" class="btn ${{wrong === 0 ? 'btn-primary' : ''}}" id="btnSummaryRestartAll">Denemeyi Karıştır &amp; Çöz</button>
+            <button type="button" class="btn" id="btnSummaryReview">Sorulara Göz At</button>
+          </div>
+        </section>
+      `;
+    }}
+
+    function renderPalette() {{
+      const state = getState();
+      const dots = state.deck.map((q, i) => {{
+        let cls = 'p-dot';
+        if (i === state.currentIdx && state.viewMode === 'single') cls += ' current';
+        if (q.selectedIdx !== null) {{
+          cls += q.options[q.selectedIdx].isCorrect ? ' correct' : ' wrong';
+        }}
+        return `<button type="button" class="${{cls}}" data-jump="${{i}}">${{i + 1}}</button>`;
+      }}).join('');
+
+      return `
+        <div class="palette-toggle-row">
+          <button type="button" class="btn" id="btnTogglePalette">
+            ${{state.paletteOpen ? 'Soru Haritasını Gizle' : 'Soru Haritasını Göster'}} (${{state.deck.length}})
+          </button>
+          <span class="hint-text">Kısayol: A–E veya 1–5 seç • ← → geçiş</span>
+        </div>
+        <div class="palette-panel ${{state.paletteOpen ? '' : 'hidden'}}" id="palettePanel">
+          <div class="palette-grid">${{dots}}</div>
+        </div>
+      `;
+    }}
+
+    function render() {{
+      updateHeader();
+      const state = getState();
+      const container = document.getElementById('mainContainer');
+
+      if (state.showSummary) {{
+        container.innerHTML = renderSummaryCard();
+        const rw = document.getElementById('btnSummaryRetryWrong');
+        if (rw) rw.addEventListener('click', retryWrongQuestions);
+        document.getElementById('btnSummaryRestartAll').addEventListener('click', restartAll);
+        document.getElementById('btnSummaryReview').addEventListener('click', () => {{
+          state.showSummary = false;
+          state.viewMode = 'list';
+          render();
+        }});
+        return;
+      }}
+
+      if (state.viewMode === 'single') {{
+        const q = state.deck[state.currentIdx];
+        const {{ left }} = getCounts();
+        const isFirst = state.currentIdx === 0;
+        const isLast = state.currentIdx === state.deck.length - 1;
+
+        container.innerHTML = `
+          ${{renderPalette()}}
+          ${{renderQuestionCard(q, state.currentIdx)}}
+          <div class="nav-row">
+            <button type="button" class="btn" id="btnPrev" ${{isFirst ? 'disabled' : ''}}>← Önceki</button>
+            ${{left === 0
+              ? `<button type="button" class="btn btn-primary" id="btnFinish">Sonucu Gör</button>`
+              : `<button type="button" class="btn btn-primary" id="btnNext" ${{isLast ? 'disabled' : ''}}>Sonraki →</button>`
+            }}
+          </div>
+        `;
+
+        document.getElementById('btnTogglePalette').addEventListener('click', () => {{
+          state.paletteOpen = !state.paletteOpen;
+          render();
+        }});
+
+        const prev = document.getElementById('btnPrev');
+        if (prev) prev.addEventListener('click', () => {{
+          if (state.currentIdx > 0) {{ state.currentIdx--; render(); }}
+        }});
+
+        const next = document.getElementById('btnNext');
+        if (next) next.addEventListener('click', () => {{
+          if (state.currentIdx < state.deck.length - 1) {{ state.currentIdx++; render(); }}
+        }});
+
+        const fin = document.getElementById('btnFinish');
+        if (fin) fin.addEventListener('click', () => {{
+          state.showSummary = true;
+          window.scrollTo({{ top: 0, behavior: 'smooth' }});
+          render();
+        }});
+      }} else {{
+        const {{ left }} = getCounts();
+        const listHtml = state.deck.map((q, i) => renderQuestionCard(q, i)).join('');
+        container.innerHTML = `${{left === 0 ? renderSummaryCard() : ''}}${{listHtml}}`;
+        if (left === 0) {{
+          const rw = document.getElementById('btnSummaryRetryWrong');
+          if (rw) rw.addEventListener('click', retryWrongQuestions);
+          const ra = document.getElementById('btnSummaryRestartAll');
+          if (ra) ra.addEventListener('click', restartAll);
+          const rev = document.getElementById('btnSummaryReview');
+          if (rev) rev.style.display = 'none';
+        }}
+      }}
+    }}
+
+    function selectOption(qIdx, oIdx) {{
+      const state = getState();
+      const q = state.deck[qIdx];
+      if (!q || q.selectedIdx !== null) return;
+      if (oIdx < 0 || oIdx >= q.options.length) return;
+      q.selectedIdx = oIdx;
+
+      if (state.viewMode === 'list') {{
+        const oldCard = document.getElementById(`card-${{qIdx}}`);
+        if (oldCard) {{
+          const wrapper = document.createElement('div');
+          wrapper.innerHTML = renderQuestionCard(q, qIdx);
+          oldCard.replaceWith(wrapper.firstElementChild);
+        }}
+        updateHeader();
+        if (getCounts().left === 0) render();
+      }} else {{
+        render();
+      }}
+    }}
+
+    function restartAll() {{
+      const state = getState();
+      state.retrySubset = false;
+      state.showSummary = false;
+      state.deck = buildDeck(MOCK_BANKS[app.activeMock].items);
+      state.currentIdx = 0;
+      window.scrollTo({{ top: 0, behavior: 'smooth' }});
+      render();
+      showToast(`${{MOCK_BANKS[app.activeMock].title}} karıştırıldı.`);
+    }}
+
+    function retryWrongQuestions() {{
+      const state = getState();
+      const wrongCards = state.deck.filter(
+        (q) => q.selectedIdx !== null && !q.options[q.selectedIdx].isCorrect
+      );
+      if (wrongCards.length === 0) return;
+
+      // Seçili yanlış kartları doğrudan alıp yeniden karıştır (listede arama yok)
+      const wrongDeck = shuffle(wrongCards).map((q) => ({{
+        id: q.id,
+        question: q.question,
+        options: shuffle(q.options.map((o) => ({{ text: o.text, isCorrect: o.isCorrect }}))),
+        explanation: q.explanation,
+        selectedIdx: null
+      }}));
+
+      state.retrySubset = true;
+      state.showSummary = false;
+      state.deck = wrongDeck;
+      state.currentIdx = 0;
+      window.scrollTo({{ top: 0, behavior: 'smooth' }});
+      render();
+      showToast(`${{wrongDeck.length}} yanlış soru önünüze getirildi.`);
+    }}
+
+    function applyTheme(dark) {{
+      document.body.classList.toggle('dark', dark);
+      document.getElementById('iconSun').style.display = dark ? 'block' : 'none';
+      document.getElementById('iconMoon').style.display = dark ? 'none' : 'block';
+      try {{ localStorage.setItem('cti_quiz_theme', dark ? 'dark' : 'light'); }} catch (e) {{}}
+    }}
+
+    document.getElementById('mockTabs').addEventListener('click', (e) => {{
+      const tab = e.target.closest('.mock-tab');
+      if (!tab) return;
+      const key = tab.dataset.mock;
+      if (!MOCK_BANKS[key] || key === app.activeMock) return;
+      app.activeMock = key;
+      window.scrollTo({{ top: 0, behavior: 'smooth' }});
+      render();
+    }});
+
+    document.getElementById('mainContainer').addEventListener('click', (e) => {{
+      const optBtn = e.target.closest('.option-btn');
+      if (optBtn && !optBtn.disabled) {{
+        selectOption(Number(optBtn.dataset.qidx), Number(optBtn.dataset.oidx));
+        return;
+      }}
+
+      const jumpBtn = e.target.closest('[data-jump]');
+      if (jumpBtn) {{
+        const state = getState();
+        state.currentIdx = Number(jumpBtn.dataset.jump);
+        state.viewMode = 'single';
+        render();
+      }}
+    }});
+
+    document.getElementById('btnRestart').addEventListener('click', restartAll);
+    document.getElementById('btnRetryWrong').addEventListener('click', retryWrongQuestions);
+
+    document.getElementById('btnModeSingle').addEventListener('click', () => {{
+      const state = getState();
+      state.showSummary = false;
+      state.viewMode = 'single';
+      render();
+    }});
+
+    document.getElementById('btnModeList').addEventListener('click', () => {{
+      const state = getState();
+      state.showSummary = false;
+      state.viewMode = 'list';
+      render();
+    }});
+
+    document.getElementById('btnTheme').addEventListener('click', () => {{
+      applyTheme(!document.body.classList.contains('dark'));
+    }});
+
+    document.addEventListener('keydown', (e) => {{
+      const state = getState();
+      if (state.viewMode !== 'single' || state.showSummary) return;
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+
+      const key = e.key.toLowerCase();
+      if (key === 'arrowright') {{
+        if (state.currentIdx < state.deck.length - 1) {{ state.currentIdx++; render(); }}
+      }} else if (key === 'arrowleft') {{
+        if (state.currentIdx > 0) {{ state.currentIdx--; render(); }}
+      }} else if (['1', '2', '3', '4', '5'].includes(key)) {{
+        selectOption(state.currentIdx, Number(key) - 1);
+      }} else if (['a', 'b', 'c', 'd', 'e'].includes(key)) {{
+        selectOption(state.currentIdx, key.charCodeAt(0) - 97);
+      }}
+    }});
+
+    try {{
+      if (localStorage.getItem('cti_quiz_theme') === 'dark') applyTheme(true);
+    }} catch (e) {{}}
+
+    render();
+  </script>
+</body>
+</html>"""
