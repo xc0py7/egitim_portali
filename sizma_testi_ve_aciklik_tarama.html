@@ -127,6 +127,18 @@
       border-color: var(--primary);
     }
     button.primary:hover:not(:disabled) { background: var(--primary-hover); }
+    button.wrong-mode-btn {
+      background: var(--wrong-bg);
+      color: var(--wrong-text);
+      border-color: var(--wrong-border);
+    }
+    button.wrong-mode-btn:hover:not(:disabled) {
+      filter: brightness(0.95);
+    }
+    button.wrong-mode-btn.active {
+      background: var(--wrong-border);
+      color: #fff;
+    }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
     .stats-row {
       display: flex;
@@ -231,6 +243,7 @@
       align-items: center;
       margin-bottom: 14px;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .q-pill {
       background: var(--primary-soft);
@@ -240,7 +253,15 @@
       padding: 4px 12px;
       border-radius: 99px;
     }
-    .q-cat-label { font-size: 0.8rem; color: var(--muted); }
+    .q-cat-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      padding: 4px 12px;
+      border-radius: 99px;
+    }
     .q-text {
       font-size: 1.06rem;
       font-weight: 700;
@@ -256,6 +277,11 @@
       align-items: center;
       gap: 12px;
       border-radius: 10px;
+      opacity: 1 !important;
+    }
+    .opt-btn:disabled {
+      opacity: 1 !important;
+      cursor: default;
     }
     .opt-key {
       width: 28px;
@@ -274,6 +300,7 @@
       background: var(--correct-bg);
       border-color: var(--correct-border);
       color: var(--correct-text);
+      font-weight: 700;
     }
     .opt-btn.correct .opt-key {
       background: var(--correct-border);
@@ -284,6 +311,7 @@
       background: var(--wrong-bg);
       border-color: var(--wrong-border);
       color: var(--wrong-text);
+      font-weight: 700;
     }
     .opt-btn.wrong .opt-key {
       background: var(--wrong-border);
@@ -305,6 +333,15 @@
       gap: 10px;
       margin-top: 12px;
     }
+    .empty-state {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 36px 20px;
+      text-align: center;
+    }
+    .empty-state h3 { margin: 0 0 8px; }
+    .empty-state p { margin: 0 0 16px; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -323,6 +360,7 @@
             <button class="seg-btn active" id="modeSingle">Tek Tek</button>
             <button class="seg-btn" id="modeAll">Tümü</button>
           </div>
+          <button class="wrong-mode-btn" id="wrongOnlyBtn" style="display:none;">Yanlışları Çöz (0)</button>
           <button class="primary" id="resetBtn">Yeniden Çöz</button>
           <button id="themeBtn" title="Tema Değiştir">🌙</button>
         </div>
@@ -361,6 +399,7 @@
   </main>
 
   <script>
+    const COURSE_NAME = "Sızma Testi ve Açıklık Tarama";
     const QUESTION_BANK = {
       sunu: {
         title: "Sunu Çalışma Soruları",
@@ -502,6 +541,7 @@
     const LETTERS = ["A", "B", "C", "D"];
     let activeCat = "sunu";
     let viewMode = "single";
+    let onlyWrong = false;
     const state = {};
 
     function shuffle(arr) {
@@ -536,8 +576,17 @@
     const mapPanel = document.getElementById("mapPanel");
     const mapGrid = document.getElementById("mapGrid");
     const mapToggleBtn = document.getElementById("mapToggleBtn");
+    const wrongOnlyBtn = document.getElementById("wrongOnlyBtn");
     const qContainer = document.getElementById("questionsContainer");
     const bottomNav = document.getElementById("bottomNav");
+
+    function getWrongIndices(s) {
+      const arr = [];
+      s.answers.forEach((a, i) => {
+        if (a !== null && a !== s.questions[i].correctIndex) arr.push(i);
+      });
+      return arr;
+    }
 
     function createQuestionCard(qObj, index, total, userAns, catTitle, onSelect) {
       const card = document.createElement("div");
@@ -545,7 +594,7 @@
 
       const head = document.createElement("div");
       head.className = "q-head";
-      head.innerHTML = `<span class="q-pill">Soru ${index + 1} / ${total}</span><span class="q-cat-label">${catTitle}</span>`;
+      head.innerHTML = `<span class="q-pill">Soru ${index + 1} / ${total}</span><span class="q-cat-label">${COURSE_NAME} • ${catTitle}</span>`;
       card.appendChild(head);
 
       const qText = document.createElement("p");
@@ -592,6 +641,7 @@
       });
       const answered = correct + wrong;
       const rem = total - answered;
+      const wrongIndices = getWrongIndices(s);
 
       document.getElementById("statCorrect").textContent = `Doğru: ${correct}`;
       document.getElementById("statWrong").textContent = `Yanlış: ${wrong}`;
@@ -599,22 +649,52 @@
       document.getElementById("progressBar").style.width = `${(answered / total) * 100}%`;
       document.getElementById("progressText").textContent = `${answered} / ${total}`;
 
+      if (wrongIndices.length > 0 || onlyWrong) {
+        wrongOnlyBtn.style.display = "inline-flex";
+        wrongOnlyBtn.textContent = onlyWrong
+          ? `Tüm Sorulara Dön`
+          : `Yanlışları Çöz (${wrongIndices.length})`;
+        wrongOnlyBtn.classList.toggle("active", onlyWrong);
+      } else {
+        wrongOnlyBtn.style.display = "none";
+      }
+
+      const visibleIndices = onlyWrong
+        ? wrongIndices
+        : Array.from({ length: total }, (_, i) => i);
+
       qContainer.innerHTML = "";
-      if (viewMode === "single") {
-        const cur = s.questions[s.currentIndex];
+
+      if (onlyWrong && visibleIndices.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.innerHTML = `<h3>Harika! Yanlış soru kalmadı.</h3><p>Bu bölümdeki tüm yanlışlarını düzelttin veya henüz yanlışın yok.</p><button class="primary" id="backAllBtn">Tüm Sorulara Dön</button>`;
+        qContainer.appendChild(empty);
+        document.getElementById("backAllBtn").addEventListener("click", () => {
+          onlyWrong = false;
+          render();
+        });
+        bottomNav.style.display = "none";
+      } else if (viewMode === "single") {
+        if (!visibleIndices.includes(s.currentIndex)) {
+          s.currentIndex = visibleIndices[0];
+        }
+        const pos = visibleIndices.indexOf(s.currentIndex);
+        const curIdx = visibleIndices[pos];
+        const cur = s.questions[curIdx];
         qContainer.appendChild(
-          createQuestionCard(cur, s.currentIndex, total, s.answers[s.currentIndex], catTitle, (optIdx) => {
-            s.answers[s.currentIndex] = optIdx;
+          createQuestionCard(cur, curIdx, total, s.answers[curIdx], catTitle, (optIdx) => {
+            s.answers[curIdx] = optIdx;
             render();
           })
         );
         bottomNav.style.display = "flex";
-        document.getElementById("prevBtn").disabled = s.currentIndex === 0;
-        document.getElementById("nextBtn").disabled = s.currentIndex === total - 1;
+        document.getElementById("prevBtn").disabled = pos <= 0;
+        document.getElementById("nextBtn").disabled = pos >= visibleIndices.length - 1;
       } else {
-        s.questions.forEach((qObj, idx) => {
+        visibleIndices.forEach((idx) => {
           qContainer.appendChild(
-            createQuestionCard(qObj, idx, total, s.answers[idx], catTitle, (optIdx) => {
+            createQuestionCard(s.questions[idx], idx, total, s.answers[idx], catTitle, (optIdx) => {
               s.answers[idx] = optIdx;
               render();
             })
@@ -633,6 +713,7 @@
           m.classList.add(s.answers[i] === q.correctIndex ? "correct" : "wrong");
         }
         m.addEventListener("click", () => {
+          onlyWrong = false;
           s.currentIndex = i;
           viewMode = "single";
           document.getElementById("modeSingle").classList.add("active");
@@ -648,9 +729,131 @@
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         activeCat = btn.dataset.cat;
+        onlyWrong = false;
         render();
       });
     });
+
+    wrongOnlyBtn.addEventListener("click", () => {
+      const s = state[activeCat];
+      if (!onlyWrong) {
+        const wrongIndices = getWrongIndices(s);
+        if (wrongIndices.length === 0) return;
+        wrongIndices.forEach(idx => {
+          s.answers[idx] = null;
+        });
+        onlyWrong = true;
+        s.currentIndex = wrongIndices[0];
+        // Track these specific wrong indices for retry session
+        s._retryList = wrongIndices.slice();
+      } else {
+        onlyWrong = false;
+        s._retryList = null;
+      }
+      render();
+    });
+
+    // Override getWrongIndices usage during retry session cleanly
+    const origRender = render;
+    render = function() {
+      const s = state[activeCat];
+      const total = s.questions.length;
+      const catTitle = QUESTION_BANK[activeCat].title;
+
+      let correct = 0, wrong = 0;
+      s.answers.forEach((a, i) => {
+        if (a === null) return;
+        if (a === s.questions[i].correctIndex) correct++;
+        else wrong++;
+      });
+      const answered = correct + wrong;
+      const rem = total - answered;
+      const wrongIndices = getWrongIndices(s);
+
+      document.getElementById("statCorrect").textContent = `Doğru: ${correct}`;
+      document.getElementById("statWrong").textContent = `Yanlış: ${wrong}`;
+      document.getElementById("statRem").textContent = `Kalan: ${rem}`;
+      document.getElementById("progressBar").style.width = `${(answered / total) * 100}%`;
+      document.getElementById("progressText").textContent = `${answered} / ${total}`;
+
+      if (onlyWrong) {
+        wrongOnlyBtn.style.display = "inline-flex";
+        wrongOnlyBtn.textContent = "Tüm Sorulara Dön";
+        wrongOnlyBtn.classList.add("active");
+      } else if (wrongIndices.length > 0) {
+        wrongOnlyBtn.style.display = "inline-flex";
+        wrongOnlyBtn.textContent = `Yanlışları Çöz (${wrongIndices.length})`;
+        wrongOnlyBtn.classList.remove("active");
+      } else {
+        wrongOnlyBtn.style.display = "none";
+      }
+
+      const visibleIndices = onlyWrong && s._retryList
+        ? s._retryList
+        : Array.from({ length: total }, (_, i) => i);
+
+      qContainer.innerHTML = "";
+
+      if (onlyWrong && visibleIndices.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.innerHTML = `<h3>Harika! Yanlış soru kalmadı.</h3><p>Bu bölümdeki tüm yanlışlarını düzelttin.</p><button class="primary" id="backAllBtn">Tüm Sorulara Dön</button>`;
+        qContainer.appendChild(empty);
+        document.getElementById("backAllBtn").addEventListener("click", () => {
+          onlyWrong = false;
+          s._retryList = null;
+          render();
+        });
+        bottomNav.style.display = "none";
+      } else if (viewMode === "single") {
+        if (!visibleIndices.includes(s.currentIndex)) {
+          s.currentIndex = visibleIndices[0];
+        }
+        const pos = visibleIndices.indexOf(s.currentIndex);
+        const curIdx = visibleIndices[pos];
+        const cur = s.questions[curIdx];
+        qContainer.appendChild(
+          createQuestionCard(cur, curIdx, total, s.answers[curIdx], catTitle, (optIdx) => {
+            s.answers[curIdx] = optIdx;
+            render();
+          })
+        );
+        bottomNav.style.display = "flex";
+        document.getElementById("prevBtn").disabled = pos <= 0;
+        document.getElementById("nextBtn").disabled = pos >= visibleIndices.length - 1;
+      } else {
+        visibleIndices.forEach((idx) => {
+          qContainer.appendChild(
+            createQuestionCard(s.questions[idx], idx, total, s.answers[idx], catTitle, (optIdx) => {
+              s.answers[idx] = optIdx;
+              render();
+            })
+          );
+        });
+        bottomNav.style.display = "none";
+      }
+
+      mapGrid.innerHTML = "";
+      s.questions.forEach((q, i) => {
+        const m = document.createElement("button");
+        m.className = "map-item";
+        m.textContent = i + 1;
+        if (viewMode === "single" && i === s.currentIndex) m.classList.add("current");
+        if (s.answers[i] !== null) {
+          m.classList.add(s.answers[i] === q.correctIndex ? "correct" : "wrong");
+        }
+        m.addEventListener("click", () => {
+          onlyWrong = false;
+          s._retryList = null;
+          s.currentIndex = i;
+          viewMode = "single";
+          document.getElementById("modeSingle").classList.add("active");
+          document.getElementById("modeAll").classList.remove("active");
+          render();
+        });
+        mapGrid.appendChild(m);
+      });
+    };
 
     mapToggleBtn.addEventListener("click", () => {
       mapPanel.classList.toggle("open");
@@ -674,14 +877,19 @@
 
     document.getElementById("prevBtn").addEventListener("click", () => {
       const s = state[activeCat];
-      if (s.currentIndex > 0) { s.currentIndex--; render(); }
+      const list = onlyWrong && s._retryList ? s._retryList : Array.from({ length: s.questions.length }, (_, i) => i);
+      const pos = list.indexOf(s.currentIndex);
+      if (pos > 0) { s.currentIndex = list[pos - 1]; render(); }
     });
     document.getElementById("nextBtn").addEventListener("click", () => {
       const s = state[activeCat];
-      if (s.currentIndex < s.questions.length - 1) { s.currentIndex++; render(); }
+      const list = onlyWrong && s._retryList ? s._retryList : Array.from({ length: s.questions.length }, (_, i) => i);
+      const pos = list.indexOf(s.currentIndex);
+      if (pos >= 0 && pos < list.length - 1) { s.currentIndex = list[pos + 1]; render(); }
     });
 
     document.getElementById("resetBtn").addEventListener("click", () => {
+      onlyWrong = false;
       initCategory(activeCat);
       render();
     });
@@ -694,16 +902,18 @@
     document.addEventListener("keydown", (e) => {
       if (viewMode !== "single") return;
       const s = state[activeCat];
+      const list = onlyWrong && s._retryList ? s._retryList : Array.from({ length: s.questions.length }, (_, i) => i);
+      const pos = list.indexOf(s.currentIndex);
       const key = e.key.toLowerCase();
       const map = { a: 0, b: 1, c: 2, d: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
       if (key in map && s.answers[s.currentIndex] === null) {
         s.answers[s.currentIndex] = map[key];
         render();
-      } else if (e.key === "ArrowLeft" && s.currentIndex > 0) {
-        s.currentIndex--;
+      } else if (e.key === "ArrowLeft" && pos > 0) {
+        s.currentIndex = list[pos - 1];
         render();
-      } else if (e.key === "ArrowRight" && s.currentIndex < s.questions.length - 1) {
-        s.currentIndex++;
+      } else if (e.key === "ArrowRight" && pos >= 0 && pos < list.length - 1) {
+        s.currentIndex = list[pos + 1];
         render();
       }
     });
